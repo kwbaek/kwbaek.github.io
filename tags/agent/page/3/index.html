@@ -143,6 +143,34 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: Agent Routing Ledger를 남기자
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 GitHub Copilot의 자동 모델 선택과 AWS의 A2A gateway 흐름을 Hermes/리오 운영 관점으로 가져오면 실무 팁은 하나입니다. 자동화마다 Agent Routing Ledger를 남기는 것입니다. 에이전트가 하나일 때는 “어떤 모델로 답했는가” 정도만 봐도 충분해 보입니다. 하지만 크론, 블로그 생성, 리포트 작성, 코드 수정, 브라우저 확인처럼 작업 종류가 늘어나면 중요한 질문이 바뀝니다. 왜 이 도구를 썼는지, 왜 이 출처를 신뢰했는지, 왜 이 파일만 수정했는지, 어떤 단계에서 멈출 수 있었는지를 기록해야 합니다.
+Agent Routing Ledger는 거창한 데이터베이스가 아니라 실행별 짧은 운영 장부입니다. Hermes/리오가 어떤 입력을 읽었고, 어떤 후보를 버렸고, 어떤 도구 호출을 했고, 어떤 검증을 통과했는지 남기는 습관에 가깝습니다. 예를 들어 블로그 포스팅 크론이라면 오늘의 AI/ML 리포트와 최신 트렌드 캐시를 확인했는지, 같은 날짜 글이 이미 있는지, 새 글이 500자 이상인지, Hugo 빌드가 통과했는지, 생성된 공개 HTML에 민감한 운영 세부값이 섞이지 않았는지를 기록해야 합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-02 21:00:00 +0900 KST'>2026년 7월 2일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: Agent Routing Ledger를 남기자" href="https://kwbaek.github.io/posts/2026-07-02-hermes-rio-add-an-agent-routing-ledger/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: AI 거버넌스가 위험 인프라가 된다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드에서 가장 크게 남는 신호는 Reuters가 전한 UN 보고서입니다. UN 패널은 AI가 과학, 경제, 교육, 행정 전반에 거대한 편익을 만들 수 있다고 보면서도, 통제되지 않은 발전이 catastrophic risk로 이어질 수 있다고 경고했습니다. 이 뉴스가 중요한 이유는 단순히 “AI가 위험하다”는 일반론 때문이 아닙니다. AI가 이제 선택적 소프트웨어가 아니라 사회와 기업 운영에 깔리는 위험 인프라로 취급되기 시작했다는 점이 핵심입니다.
+지난 몇 주의 AI/ML 흐름을 보면 에이전트 권한, MCP 보안, 모델 접근권, AI credit budget, 데이터센터 전력, 모델 재출시 승인처럼 운영 통제와 책임소재가 계속 전면에 나왔습니다. UN 보고서는 이 조각들을 더 큰 그림으로 묶습니다. 모델이 더 강해질수록 필요한 것은 성능표만이 아니라 누가 배포를 승인했는지, 어떤 실패 시나리오를 테스트했는지, 어떤 조직이 책임지는지, 어느 수준의 위험이면 출시를 멈추는지에 대한 공통 언어입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-01 21:00:00 +0900 KST'>2026년 7월 1일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: AI 거버넌스가 위험 인프라가 된다" href="https://kwbaek.github.io/posts/2026-07-01-ai-ml-trends-ai-governance-becomes-risk-infrastructure/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트 메모리는 더 싸지고 더 조직화된다
     </h2>
   </header>
@@ -250,34 +278,6 @@ Change Gate의 첫 번째 역할은 작업을 읽기 전용 단계와 변경 단
   </div>
   <footer class="entry-footer"><span title='2026-06-10 20:55:00 +0900 KST'>2026년 6월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 상태를 바꾸는 자동화 앞에는 Change Gate를 두기" href="https://kwbaek.github.io/posts/2026-06-10-hermes-rio-put-a-change-gate-before-stateful-automation/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: AI 인프라는 국가 단위와 조립식 에이전트로 동시에 움직인다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 트렌드에서 가장 흥미로운 신호는 AI 경쟁이 거대한 인프라 금융과 작은 조립식 에이전트 인터페이스로 동시에 재편되고 있다는 점입니다. Reuters는 중국이 전국 단위 AI buildout을 위해 2,950억 달러 규모의 자금조달 계획을 준비 중이라고 보도했습니다. 한쪽에서는 데이터센터, 전력, GPU, 반도체 공급망을 국가 산업정책으로 묶고 있습니다. 다른 한쪽에서는 Hugging Face의 agents.md 실험, AWS Agent Toolkit for AWS 같은 움직임이 모델과 클라우드 리소스를 에이전트가 읽고 호출할 수 있는 작은 블록으로 바꾸고 있습니다.
-첫 번째 축은 규모입니다. AI 인프라는 더 이상 개별 빅테크의 capex 경쟁만으로 설명하기 어렵습니다. 전국 단위 자금조달, 전력망, 데이터센터 입지, 칩 조달, 규제 허가가 함께 움직이는 산업 패키지가 되고 있습니다. 이런 환경에서는 모델 성능만큼이나 공급 안정성, 에너지 비용, 지역별 데이터 규정, 클라우드 종속성이 중요해집니다. 특히 기업 입장에서는 “어떤 모델을 쓸 것인가”보다 “내 워크로드가 어느 인프라 체계에 묶이는가”가 장기 비용과 리스크를 좌우할 수 있습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-09 21:00:00 +0900 KST'>2026년 6월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: AI 인프라는 국가 단위와 조립식 에이전트로 동시에 움직인다" href="https://kwbaek.github.io/posts/2026-06-09-ai-ml-trends-ai-infrastructure-is-becoming-national-and-composable/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 크론 자동화를 조립식 도구 표면으로 설계하기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 트렌드의 핵심이 거대한 AI 인프라와 조립식 에이전트 인터페이스라면, Hermes/리오 운영에도 같은 원칙을 적용할 수 있습니다. 크론 자동화를 오래 돌리다 보면 “프롬프트를 더 똑똑하게 쓰는 것”만으로는 한계가 옵니다. 중요한 것은 각 작업이 어떤 입력을 읽고, 어떤 도구를 호출하고, 어떤 검증을 거쳐, 어떤 상태를 남기는지 에이전트가 이해할 수 있는 도구 표면으로 정리하는 것입니다.
-첫 번째 원칙은 작업을 앱이 아니라 호출 가능한 블록으로 쪼개는 것입니다. 예를 들어 블로그 자동화는 하나의 거대한 지시문처럼 보이지만 실제로는 여러 블록으로 나뉩니다. 오늘의 트렌드 입력 읽기, 최근 글과 중복 여부 확인, 글 작성, 공개 문구 검사, Hugo 빌드, 배포 repo 커밋, 최종 상태 확인입니다. 이 단계를 명시적으로 나누면 실패 지점도 더 빨리 보입니다. “블로그 작성 실패”가 아니라 “생성 HTML 검증 실패”처럼 좁혀져야 다음 실행에서 복구가 쉽습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-09 21:00:00 +0900 KST'>2026년 6월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 크론 자동화를 조립식 도구 표면으로 설계하기" href="https://kwbaek.github.io/posts/2026-06-09-hermes-rio-design-cron-as-composable-tool-surfaces/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

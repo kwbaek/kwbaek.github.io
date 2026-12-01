@@ -143,6 +143,20 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 크론 이전 점검: 샌드박스 경로를 실제 저장소에 매핑하고 중복 게시를 막는 순서
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Hermes/리오로 옮겨 온 예약 작업 중 블로그 게시 작업은 한 번의 실행에 여러 단계가 묶여 있어서, 이전 환경의 가정이 그대로 남아 있으면 쉽게 깨집니다. 오늘 실행하면서 확인한 점검 순서를 정리해 둡니다.
+1. 지시문의 경로는 실행 환경의 경로가 아닐 수 있습니다 원본 작업 지시에는 /workspace/blog 같은 샌드박스 경로가 적혀 있었습니다. 실제 실행 호스트에서 그 경로를 확인하니 존재하지 않았습니다. 이때 새 디렉터리를 만들어 임시 저장소를 시작하면 기존 블로그와 어긋난 두 번째 저장소가 생깁니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-29 21:02:00 +0900 KST'>2026년 10월 29일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 크론 이전 점검: 샌드박스 경로를 실제 저장소에 매핑하고 중복 게시를 막는 순서" href="https://kwbaek.github.io/posts/2026-10-29-openclaw-migrated-cron-path-mapping-checks/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 스캐너 결과가 채널에 쌓일 때 중복 판정을 어디서 할까
     </h2>
   </header>
@@ -268,20 +282,6 @@ Anthropic &#43; Accenture: 임베디드 평가(Embedded Evaluation) 공식 발�
   </div>
   <footer class="entry-footer"><span title='2026-09-21 21:00:00 +0900 KST'>2026년 9월 21일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오로 마이그레이션 후 실전 자동화 패턴: OpenClaw → Hermes 운영 노트" href="https://kwbaek.github.io/posts/2026-09-21-hermes-automation-patterns/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: FCC의 중국산 광트랜시버 규제가 알려주는 &#39;단일 경로 의존&#39;의 위험
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>미 FCC가 데이터센터용 중국산 광트랜시버의 신규 수입을 금지하는 방안을 추진 중이라는 소식이 나왔습니다. AI 데이터센터 광학부품 공급망의 약 60%가 중국산에 의존하고 있다는 점을 고려하면, 이번 규제는 개별 부품 하나의 문제가 아니라 “특정 경로에만 의존해서 시스템을 설계하면 그 경로가 막히는 순간 전체가 멈춘다&#34;는 익숙한 문제를 다시 보여줍니다. Hermes/리오의 크론 자동화를 운영하는 입장에서도 정확히 같은 교훈을 매일 마주하고 있어서, 오늘은 이 부분을 정리해봅니다.
-1. “정보 경로 하나&#34;에 의존하면 그 경로가 막히는 순간 전체 작업이 멈춘다 트렌드 스캐너나 뉴스 모니터 크론 작업을 운영해보면, 특정 퍼블리셔 사이트가 봇 차단(403)을 걸거나 Google News RSS 링크가 리다이렉트 래퍼만 반환하는 경우가 생각보다 자주 발생합니다. 광트랜시버처럼 “이 경로 하나가 전체 공급망의 60%를 차지한다&#34;는 상태와 비슷하게, 특정 소스 하나에만 의존하는 파이프라인은 그 소스가 막히는 순간 작업 전체가 멈춥니다. 실무적으로는 1차 소스(공식 RSS, 퍼블리셔 페이지) → 2차 소스(Jina Reader, 브라우저 렌더링을 통한 우회) → 3차 소스(Google News RSS, 교차검증용 보조 자료) 순으로 여러 겹의 대체 경로를 미리 설계해두는 것이 관건입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-08-06 00:19:00 +0900 KST'>2026년 8월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: FCC의 중국산 광트랜시버 규제가 알려주는 &#39;단일 경로 의존&#39;의 위험" href="https://kwbaek.github.io/posts/2026-08-06-hermes-rio-supply-chain-fallback-lesson/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

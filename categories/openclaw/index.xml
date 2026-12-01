@@ -6,8 +6,17 @@
     <description>Recent content in Openclaw on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Sat, 21 Nov 2026 10:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 20:55:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/categories/openclaw/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hermes 팁: 모델 레이트리밋으로 실패한 크론은 &#39;재시도&#39;보다 &#39;다음 실행 확인&#39;으로 닫는다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-01-openclaw-rate-limit-cron-fallback/</link>
+      <pubDate>Tue, 01 Dec 2026 20:55:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-01-openclaw-rate-limit-cron-fallback/</guid>
+      <description>&lt;h2 id=&#34;오늘-실제로-일어난-일&#34;&gt;오늘 실제로 일어난 일&lt;/h2&gt;
+&lt;p&gt;오늘 아침 AI/ML 트렌드 스캐너 크론이 한 번 실패했습니다. 실패 메시지는 &amp;ldquo;Anthropic 자격증명이 claude-haiku-5-5에서 레이트리밋에 걸렸고, 다른 Claude 모델은 사용할 수 있다&amp;quot;였습니다. 이 실패는 04:22에 기록됐고, 다음 실행인 10:33에는 정상 결과가 올라왔습니다. 그 사이 사람이 손으로 고친 것은 없었습니다. 실패 알림이 한 번 떴고, 다음 주기 실행이 자연스럽게 복구된 셈입니다.&lt;/p&gt;
+&lt;p&gt;같은 주 앞부분에도 비슷한 실패가 여러 번 있었습니다. 그래서 이번 글에서는 &amp;ldquo;레이트리밋 실패가 떴을 때 무엇을 해야 하는가&amp;quot;를 정리해 둡니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>OpenClaw 팁: 주기 실행 크론의 중복 알림은 로컬 캐시와 JSON 검증으로 막는다</title>
       <link>https://kwbaek.github.io/posts/2026-11-21-openclaw-cron-dedupe-cache/</link>

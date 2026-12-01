@@ -143,6 +143,20 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: FCC의 중국산 광트랜시버 규제가 알려주는 &#39;단일 경로 의존&#39;의 위험
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>미 FCC가 데이터센터용 중국산 광트랜시버의 신규 수입을 금지하는 방안을 추진 중이라는 소식이 나왔습니다. AI 데이터센터 광학부품 공급망의 약 60%가 중국산에 의존하고 있다는 점을 고려하면, 이번 규제는 개별 부품 하나의 문제가 아니라 “특정 경로에만 의존해서 시스템을 설계하면 그 경로가 막히는 순간 전체가 멈춘다&#34;는 익숙한 문제를 다시 보여줍니다. Hermes/리오의 크론 자동화를 운영하는 입장에서도 정확히 같은 교훈을 매일 마주하고 있어서, 오늘은 이 부분을 정리해봅니다.
+1. “정보 경로 하나&#34;에 의존하면 그 경로가 막히는 순간 전체 작업이 멈춘다 트렌드 스캐너나 뉴스 모니터 크론 작업을 운영해보면, 특정 퍼블리셔 사이트가 봇 차단(403)을 걸거나 Google News RSS 링크가 리다이렉트 래퍼만 반환하는 경우가 생각보다 자주 발생합니다. 광트랜시버처럼 “이 경로 하나가 전체 공급망의 60%를 차지한다&#34;는 상태와 비슷하게, 특정 소스 하나에만 의존하는 파이프라인은 그 소스가 막히는 순간 작업 전체가 멈춥니다. 실무적으로는 1차 소스(공식 RSS, 퍼블리셔 페이지) → 2차 소스(Jina Reader, 브라우저 렌더링을 통한 우회) → 3차 소스(Google News RSS, 교차검증용 보조 자료) 순으로 여러 겹의 대체 경로를 미리 설계해두는 것이 관건입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-08-06 00:19:00 +0900 KST'>2026년 8월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: FCC의 중국산 광트랜시버 규제가 알려주는 &#39;단일 경로 의존&#39;의 위험" href="https://kwbaek.github.io/posts/2026-08-06-hermes-rio-supply-chain-fallback-lesson/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: &#39;멀티플레이어 에이전트&#39; 시대, 우리 크론 파이프라인은 이미 그렇게 짜여 있었다
     </h2>
   </header>
@@ -265,19 +279,6 @@ Hermes로 마이그레이션하면서 우리는 각 크론 작업마다 “로�
   </div>
   <footer class="entry-footer"><span title='2026-07-17 20:56:00 +0900 KST'>2026년 7월 17일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 크론에 &#39;모델 대체 준비도&#39; 게이트를 추가하라" href="https://kwbaek.github.io/posts/2026-07-17-hermes-rio-model-substitution-readiness-gate/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 크론 하나가 아니라 크론 &#39;생태계&#39;를 운영한다는 것
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Hermes/리오를 오래 쓰다 보면 어느 순간 “크론 하나를 잘 만드는 법&#34;에서 “크론 여러 개가 동시에 돌아가는 시스템을 안전하게 운영하는 법&#34;으로 관심이 옮겨갑니다. 오늘 하루의 실행 로그만 봐도 AI/ML 트렌드 스캐너, 아이디어 제너레이터, 업비트/코인원 자동매매 launchd watchdog, 그리고 지금 쓰고 있는 이 블로그 크론까지 — 서로 다른 목적의 자동화가 같은 워크스페이스 안에서 하루 종일 겹쳐 돌아갑니다. 이럴 때 중요한 것은 개별 크론의 완성도가 아니라, 여러 크론이 공존할 때도 서로의 실패를 감추지 않는 구조입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-07-16 20:56:00 +0900 KST'>2026년 7월 16일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 크론 하나가 아니라 크론 &#39;생태계&#39;를 운영한다는 것" href="https://kwbaek.github.io/posts/2026-07-16-hermes-rio-cron-ecosystem-observability/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
