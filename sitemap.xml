@@ -2,19 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://kwbaek.github.io/tags/automation/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
+  </url><url>
     <loc>https://kwbaek.github.io/categories/</loc>
-    <lastmod>2026-12-01T20:55:00+09:00</lastmod>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/checklist/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/tags/cron/</loc>
-    <lastmod>2026-12-01T20:55:00+09:00</lastmod>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/guardrails/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/tags/hermes/</loc>
-    <lastmod>2026-12-01T20:55:00+09:00</lastmod>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
   </url><url>
-    <loc>https://kwbaek.github.io/posts/2026-12-01-openclaw-rate-limit-cron-fallback/</loc>
-    <lastmod>2026-12-01T20:55:00+09:00</lastmod>
+    <loc>https://kwbaek.github.io/posts/2026-12-02-hermes-policy-gate-checklist/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/categories/openclaw/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/openclaw/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/posts/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/</loc>
+    <lastmod>2026-12-02T21:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/categories/ai-ml/</loc>
+    <lastmod>2026-12-02T20:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/ai-ml/</loc>
+    <lastmod>2026-12-02T20:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/posts/2026-12-02-ai-ml-trends-eu-nudification-ban/</loc>
+    <lastmod>2026-12-02T20:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/compliance/</loc>
+    <lastmod>2026-12-02T20:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/eu-ai-act/</loc>
+    <lastmod>2026-12-02T20:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/governance/</loc>
+    <lastmod>2026-12-02T20:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/image-generation/</loc>
+    <lastmod>2026-12-02T20:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/tags/safety/</loc>
+    <lastmod>2026-12-02T20:55:00+09:00</lastmod>
+  </url><url>
+    <loc>https://kwbaek.github.io/posts/2026-12-01-openclaw-rate-limit-cron-fallback/</loc>
     <lastmod>2026-12-01T20:55:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/tags/model-fallback/</loc>
@@ -23,31 +71,13 @@
     <loc>https://kwbaek.github.io/tags/monitoring/</loc>
     <lastmod>2026-12-01T20:55:00+09:00</lastmod>
   </url><url>
-    <loc>https://kwbaek.github.io/categories/openclaw/</loc>
-    <lastmod>2026-12-01T20:55:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/tags/openclaw/</loc>
-    <lastmod>2026-12-01T20:55:00+09:00</lastmod>
-  </url><url>
     <loc>https://kwbaek.github.io/tags/operations/</loc>
-    <lastmod>2026-12-01T20:55:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/posts/</loc>
     <lastmod>2026-12-01T20:55:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/tags/rate-limit/</loc>
     <lastmod>2026-12-01T20:55:00+09:00</lastmod>
   </url><url>
-    <loc>https://kwbaek.github.io/tags/</loc>
-    <lastmod>2026-12-01T20:55:00+09:00</lastmod>
-  </url><url>
     <loc>https://kwbaek.github.io/tags/agent/</loc>
-    <lastmod>2026-12-01T20:50:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/categories/ai-ml/</loc>
-    <lastmod>2026-12-01T20:50:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/tags/ai-ml/</loc>
     <lastmod>2026-12-01T20:50:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/posts/2026-12-01-ai-ml-trends-access-path-controls/</loc>
@@ -62,14 +92,8 @@
     <loc>https://kwbaek.github.io/tags/frontier-safety/</loc>
     <lastmod>2026-12-01T20:50:00+09:00</lastmod>
   </url><url>
-    <loc>https://kwbaek.github.io/tags/governance/</loc>
-    <lastmod>2026-12-01T20:50:00+09:00</lastmod>
-  </url><url>
     <loc>https://kwbaek.github.io/tags/mcp/</loc>
     <lastmod>2026-12-01T20:50:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/tags/automation/</loc>
-    <lastmod>2026-11-22T20:55:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/tags/data-retention/</loc>
     <lastmod>2026-11-22T20:55:00+09:00</lastmod>
@@ -111,9 +135,6 @@
     <lastmod>2026-11-21T09:00:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/tags/openai/</loc>
-    <lastmod>2026-11-21T09:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/tags/safety/</loc>
     <lastmod>2026-11-21T09:00:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/tags/tool-calling/</loc>
@@ -161,9 +182,6 @@
     <loc>https://kwbaek.github.io/tags/gao/</loc>
     <lastmod>2026-11-19T20:55:00+09:00</lastmod>
   </url><url>
-    <loc>https://kwbaek.github.io/tags/guardrails/</loc>
-    <lastmod>2026-11-19T20:55:00+09:00</lastmod>
-  </url><url>
     <loc>https://kwbaek.github.io/tags/red-teaming/</loc>
     <lastmod>2026-11-19T20:55:00+09:00</lastmod>
   </url><url>
@@ -205,12 +223,6 @@
   </url><url>
     <loc>https://kwbaek.github.io/tags/bis/</loc>
     <lastmod>2026-11-17T20:30:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/tags/compliance/</loc>
-    <lastmod>2026-11-17T20:30:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/tags/checklist/</loc>
-    <lastmod>2026-11-16T21:05:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/posts/2026-11-16-openclaw-execute-code-blocked-cron-fallback/</loc>
     <lastmod>2026-11-16T21:05:00+09:00</lastmod>
@@ -2361,9 +2373,6 @@
     <lastmod>2026-06-19T20:55:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/posts/2026-06-19-ai-ml-trends-generative-ads-need-disclosure-operations/</loc>
-    <lastmod>2026-06-19T20:55:00+09:00</lastmod>
-  </url><url>
-    <loc>https://kwbaek.github.io/tags/eu-ai-act/</loc>
     <lastmod>2026-06-19T20:55:00+09:00</lastmod>
   </url><url>
     <loc>https://kwbaek.github.io/posts/2026-06-19-hermes-rio-add-a-public-copy-disclosure-gate/</loc>
