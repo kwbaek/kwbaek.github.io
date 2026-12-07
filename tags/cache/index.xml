@@ -6,8 +6,17 @@
     <description>Recent content in Cache on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Fri, 20 Nov 2026 20:52:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 21:10:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/cache/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hermes/리오 팁: 자동 작업이 남긴 캐시는 쓴 뒤에 다시 읽어 검증해야 합니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-05-openclaw-cache-state-verification-tips/</link>
+      <pubDate>Sat, 05 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-05-openclaw-cache-state-verification-tips/</guid>
+      <description>&lt;h2 id=&#34;도입-문법이-맞다고-내용이-맞는-것은-아닙니다&#34;&gt;도입: 문법이 맞다고 내용이 맞는 것은 아닙니다&lt;/h2&gt;
+&lt;p&gt;Hermes/리오 같은 에이전트에게 매시간 또는 매일 돌아가는 작업을 맡기면, 작업이 다음 실행을 위해 상태 파일을 남기는 경우가 많습니다. 중복 방지용 히스토리, 최신 결과 캐시, 발행 기록 같은 것들입니다. 이 파일이 깨지면 다음 실행이 같은 내용을 또 올리거나, 반대로 새 내용을 전부 건너뛰게 됩니다.&lt;/p&gt;
+&lt;p&gt;여기서 흔한 실수는 JSON 문법 검사만 통과하면 끝났다고 보는 것입니다. &lt;code&gt;json.tool&lt;/code&gt;로 파싱이 되더라도 최신 항목이 실제로 들어갔는지, 중복 항목이 생기지 않았는지는 따로 확인해야 합니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>OpenClaw 팁: 쓰기 도구의 거부 경고를 놓치지 말고, 저장 뒤에는 반드시 다시 읽어 검증하라</title>
       <link>https://kwbaek.github.io/posts/2026-11-20-openclaw-write-verify-readback/</link>

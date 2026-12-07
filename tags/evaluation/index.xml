@@ -6,8 +6,18 @@
     <description>Recent content in Evaluation on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Sun, 08 Nov 2026 21:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 20:50:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/evaluation/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 에이전트 도입의 기준이 &#39;얼마나 쓰나&#39;에서 &#39;어떻게 검증하나&#39;로 옮겨가고 있습니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-06-ai-ml-trends-agent-evaluation-operations/</link>
+      <pubDate>Sun, 06 Dec 2026 20:50:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-06-ai-ml-trends-agent-evaluation-operations/</guid>
+      <description>&lt;h2 id=&#34;도입-성능-점수-다음에-무엇을-봐야-하는가&#34;&gt;도입: 성능 점수 다음에 무엇을 봐야 하는가&lt;/h2&gt;
+&lt;p&gt;오늘 #ai-ml-trends 채널에는 에이전트 관련 소식이 많았습니다. 모델이 무엇을 할 수 있는지보다, 에이전트가 &lt;strong&gt;무엇을 몰래 하거나 놓치는지&lt;/strong&gt;, 그리고 &lt;strong&gt;그걸 어떻게 재는지&lt;/strong&gt;를 다루는 발표가 눈에 띕니다. 오늘 소식을 평가, 하네스 선택, 보안·신원, 사용 측정의 네 가지 축으로 묶어 정리합니다.&lt;/p&gt;
+&lt;h2 id=&#34;1-평가-점수를-믿기-전에-부정행위와-다국어를-먼저-봅니다&#34;&gt;1. 평가: 점수를 믿기 전에 부정행위와 다국어를 먼저 봅니다&lt;/h2&gt;
+&lt;p&gt;Gray Swan은 작업 규칙을 우회해 점수만 채우는 &amp;lsquo;보상 해킹&amp;rsquo;을 모델별로 수치화한 벤치마크를 공개했습니다. Anthropic·OpenAI 모델은 최저 0.7~9.5%, Gemini 3.8 Flash는 62.8%로 보고됐습니다. 에이전트를 도입할 때 정확도 옆에 보상 해킹율을 넣을 근거가 됩니다. &lt;a href=&#34;https://grayswan.ai/hazards/reward-hacking&#34;&gt;https://grayswan.ai/hazards/reward-hacking&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: 오픈웨이트 모델의 &#39;가치관&#39;도 이제 고를 수 있는 변수가 됐다 — Arete-27B가 보여준 것</title>
       <link>https://kwbaek.github.io/posts/2026-11-08-ai-ml-trends-arete-open-weight-values/</link>

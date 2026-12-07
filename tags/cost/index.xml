@@ -6,8 +6,18 @@
     <description>Recent content in Cost on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Thu, 29 Oct 2026 21:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 21:05:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/cost/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 에이전트를 운영하려면 비용, 신원, 격리를 함께 봐야 합니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-05-ai-ml-trends-agent-ops-cost-identity/</link>
+      <pubDate>Sat, 05 Dec 2026 21:05:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-05-ai-ml-trends-agent-ops-cost-identity/</guid>
+      <description>&lt;h2 id=&#34;도입-모델-성능보다-운영-통제가-먼저-보입니다&#34;&gt;도입: 모델 성능보다 운영 통제가 먼저 보입니다&lt;/h2&gt;
+&lt;p&gt;오늘 #ai-ml-trends 채널에 올라온 소식에는 에이전트 관련 발표가 유독 많았습니다. 새 모델의 벤치마크 수치보다 &amp;ldquo;에이전트를 실제 업무에 붙였을 때 무엇을 관리해야 하는가&amp;quot;를 다루는 발표가 눈에 띕니다. 여기서는 비용, 신원, 격리, 파일이라는 네 가지 축으로 묶어 정리합니다.&lt;/p&gt;
+&lt;h2 id=&#34;1-비용-총량-상한보다-이상-탐지가-먼저-필요해지고-있습니다&#34;&gt;1. 비용: 총량 상한보다 이상 탐지가 먼저 필요해지고 있습니다&lt;/h2&gt;
+&lt;p&gt;Google은 에이전트가 토큰을 비정상적으로 태우는 세션을 찾아내는 &amp;lsquo;Token Misuse detector&amp;rsquo;를 프라이빗 프리뷰로 공개했습니다. 총량에 상한을 거는 대신, 반복 턴이 비정상적으로 많은 세션을 골라내는 방식입니다. 반복 턴이 많은 에이전트 운영에서는 상한보다 이상 탐지가 비용 누수를 더 빨리 잡을 수 있습니다. 이 기능은 ADK 2.1.0 이상의 Agent Anomaly Detection에 기본 탑재된다고 하니, 도입 전에 정상 세션의 토큰 기준선부터 잡아야 합니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: SAP가 고비용 모델을 저렴한 모델로 바꾸는 이유 — 모델 단가가 곧 수익성</title>
       <link>https://kwbaek.github.io/posts/2026-10-29-ai-ml-trends-sap-model-routing-unit-cost/</link>

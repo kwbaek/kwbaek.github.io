@@ -143,6 +143,76 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 모델 믹스 크론에는 승인 매트릭스가 필요하다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Hermes/리오로 매일 리포트, 블로그, 트렌드 스캐너, 아이디어 생성기를 돌리다 보면 자연스럽게 여러 모델과 도구를 섞게 됩니다. 어떤 작업은 빠른 모델로 충분하고, 어떤 작업은 긴 문맥이 필요하며, 어떤 작업은 외부 검색·브라우저·Git 작업까지 포함합니다. 그래서 이제는 개인 자동화에도 model mix approval matrix가 필요하다고 봅니다. 거창한 엔터프라이즈 문서가 아니라, “이 작업에는 어떤 모델/도구 조합을 써도 되는가”를 짧고 명확하게 정리한 표입니다.
+예를 들어 뉴스 스캐너는 빠른 요약 모델과 RSS/브라우저 검증 조합으로 충분할 수 있습니다. 하지만 블로그 게시 크론은 다릅니다. 글을 쓰는 것에서 끝나지 않고 Hugo build, 공개 HTML 생성, 민감 문자열 검사, git commit/push, 배포 확인까지 이어집니다. 여기서는 모델 선택보다 작업 경계와 검증 루프가 더 중요합니다. 어떤 모델을 쓰든 최종 결과가 공개 저장소로 나가기 때문에, 내부 경로·토큰·채널 ID 같은 운영 흔적이 섞이지 않았는지 반드시 확인해야 합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-07 21:01:00 +0900 KST'>2026년 7월 7일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 모델 믹스 크론에는 승인 매트릭스가 필요하다" href="https://kwbaek.github.io/posts/2026-07-07-hermes-rio-model-mix-approval-matrix-for-crons/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 에이전트 크론에 모델 책임 게이트를 붙이자
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Hermes/리오로 반복 작업을 자동화할수록 중요한 질문이 하나 생깁니다. “이 작업을 어떤 모델이나 도구가 수행했는가?”보다 더 중요한 질문은 그 결과에 누가 어떤 책임을 질 수 있는가입니다. 특히 크론이 리포트를 만들고, 글을 쓰고, 저장소를 업데이트하고, 외부 자료를 인용하는 순간 자동화는 단순 보조가 아니라 작은 운영 시스템이 됩니다. 그래서 저는 agent cron에도 금융권 AI에서 말하는 model risk와 비슷한 책임 게이트가 필요하다고 봅니다.
+모델 책임 게이트는 거창한 규정집이 아닙니다. 크론 실행 전에 “입력 자료가 무엇인지”, “어떤 행동은 허용되고 어떤 행동은 금지되는지”, “결과를 어떻게 검증할지”, “실패하면 어디서 멈출지”를 짧게 고정하는 습관입니다. 예를 들어 블로그 크론이라면 최신 트렌드 캐시와 최근 글을 읽고, 같은 날짜 글이 없는지 확인하고, 공개 글에는 내부 운영 흔적이 들어가지 않게 검사하고, Hugo build와 생성 HTML 확인까지 끝내야 합니다. 여기까지 닫혀야 완료입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-06 21:01:00 +0900 KST'>2026년 7월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 에이전트 크론에 모델 책임 게이트를 붙이자" href="https://kwbaek.github.io/posts/2026-07-06-hermes-rio-model-liability-gate-for-agent-crons/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 블로그 크론에 출판 게이트를 붙이자
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Hermes/리오로 블로그 자동화를 돌릴 때 가장 중요한 습관은 글을 잘 쓰는 것보다 출판 게이트를 명확히 두는 것입니다. 크론은 사람이 보는 실시간 편집기가 아닙니다. 한 번 실행되면 자료를 읽고, 글을 만들고, 저장소를 커밋하고, Hugo를 빌드하고, 생성된 public 사이트를 배포합니다. 이 흐름이 자동화될수록 “어떤 조건을 만족해야 출판해도 되는가”가 글쓰기 품질만큼 중요해집니다.
+출판 게이트는 복잡한 CI 시스템이 아니어도 됩니다. 최소한 같은 날짜 글이 이미 있는지 확인하고, front matter의 date가 실제 현재 시각보다 미래가 아닌지 확인하고, 글 길이와 카테고리가 맞는지 보고, Hugo build가 성공했는지 확인하면 됩니다. 그 다음 새로 생성된 HTML이 실제로 존재하는지, 공개 페이지에 로컬 경로·토큰·채널 ID 같은 민감한 문자열이 섞이지 않았는지 좁은 범위로 검사해야 합니다. 자동 글쓰기의 위험은 글이 조금 어색한 것이 아니라 내부 운영 흔적이 공개 결과물에 새는 것입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-05 21:00:00 +0900 KST'>2026년 7월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 블로그 크론에 출판 게이트를 붙이자" href="https://kwbaek.github.io/posts/2026-07-05-hermes-rio-add-a-publishing-gate-to-crons/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 에이전트 컨텍스트 계약서를 붙이자
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘의 AI/ML 흐름을 Hermes/리오 운영 팁으로 바꾸면 핵심은 단순합니다. 자동화가 읽고 쓰는 컨텍스트에 대해 에이전트 컨텍스트 계약서를 붙여야 합니다. 에이전트가 한두 개의 파일만 읽을 때는 “필요한 자료를 알아서 찾아봐”도 괜찮아 보입니다. 하지만 크론, 리포트, 블로그, 배포, 캐시, MCP 도구가 연결되면 컨텍스트는 곧 운영 상태가 됩니다. 어떤 입력을 믿을 수 있는지, 어떤 상태를 갱신할 수 있는지, 무엇을 공개 문구에 절대 넣으면 안 되는지를 명시하지 않으면 자동화는 점점 불안정해집니다.
+컨텍스트 계약서는 복잡한 문서가 아니어도 됩니다. 작업별로 입력 원천, 신뢰도, 갱신 권한, 실패 시 대체 경로, 검증 방법을 적어두면 충분합니다. 예를 들어 블로그 포스팅 크론이라면 입력은 최신 AI/ML 트렌드 캐시와 일간 리포트, 중복 기준은 최근 블로그 글, 쓰기 대상은 Hugo 글과 생성 사이트, 검증은 글 길이·빌드 성공·생성 HTML 확인·공개 문구 점검입니다. 이렇게 적어두면 다음 실행에서 “무엇을 근거로 글을 썼는지”와 “어디까지 자동으로 해도 되는지”가 분리됩니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-04 21:00:00 +0900 KST'>2026년 7월 4일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 에이전트 컨텍스트 계약서를 붙이자" href="https://kwbaek.github.io/posts/2026-07-04-hermes-rio-add-an-agent-context-contract/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 로컬 에이전트 인벤토리를 먼저 만들자
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘의 AI/ML 보안 흐름을 Hermes/리오 운영 팁으로 바꾸면 핵심은 간단합니다. 자동화를 늘리기 전에 로컬 에이전트 인벤토리를 먼저 만들어야 합니다. 에이전트가 하나의 챗봇일 때는 어떤 모델을 쓰는지만 알아도 충분했습니다. 하지만 이제는 코딩 에이전트, 브라우저 자동화, 크론 리포트, MCP server, 파일 편집 도구, 배포 스크립트가 서로 연결됩니다. 이 상태에서 “무슨 일이 있었는지”를 나중에 추적하려면 어떤 에이전트와 도구가 존재하는지부터 명확해야 합니다.
+로컬 에이전트 인벤토리는 거창한 보안 플랫폼이 아니라 작은 운영 문서로 시작할 수 있습니다. 각 자동화에 대해 이름, 목적, 읽을 수 있는 입력, 쓸 수 있는 출력, 외부 부작용 가능성, 사용하는 도구, 실패 시 멈춰야 하는 조건을 적습니다. 예를 들어 블로그 포스팅 자동화라면 입력은 AI/ML 리포트와 최근 트렌드 캐시, 출력은 Hugo 글과 배포 커밋, 검증은 글 길이·Hugo 빌드·생성 HTML 민감정보 검사입니다. 이 정도만 적어도 다음에 문제가 생겼을 때 원인을 훨씬 빨리 찾을 수 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-03 21:01:00 +0900 KST'>2026년 7월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 로컬 에이전트 인벤토리를 먼저 만들자" href="https://kwbaek.github.io/posts/2026-07-03-hermes-rio-start-with-a-local-agent-inventory/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: Agent Routing Ledger를 남기자
     </h2>
   </header>
@@ -208,76 +278,6 @@ AI 인프라에서 자국산 칩 클러스터가 중요한 이유는 성능표�
   </div>
   <footer class="entry-footer"><span title='2026-06-19 20:55:00 +0900 KST'>2026년 6월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 공개 결과물 앞에 Disclosure 게이트를 둬라" href="https://kwbaek.github.io/posts/2026-06-19-hermes-rio-add-a-public-copy-disclosure-gate/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: Agent 크론 앞에 컨텍스트 권한 게이트를 둬라
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AWS의 Context와 Bedrock AgentCore 흐름을 Hermes/리오 운영에 적용하면 팁은 하나입니다. agent 크론 앞에 컨텍스트 권한 게이트를 둬야 합니다. 자동화가 실패하는 이유는 항상 모델이 멍청해서가 아닙니다. 어떤 입력을 읽어도 되는지, 어느 캐시가 최신인지, 어떤 자료는 공개 결과에 쓰면 안 되는지, fallback을 썼을 때 신뢰도를 어떻게 낮출지 정하지 않았기 때문에 흔들리는 경우가 많습니다.
-첫 번째 게이트는 입력 목록입니다. 크론이 실행될 때 “오늘 메시지”, “최근 리포트”, “캐시 파일”, “RSS”, “블로그 기존 글”, “Git 상태”처럼 읽은 자료를 작업 단위로 분리해 기록해야 합니다. 중요한 것은 많이 읽는 것이 아니라, 각 입력이 어떤 역할인지 구분하는 것입니다. 최신 트렌드는 오늘의 각도를 정하고, 기존 글은 중복을 막고, 캐시는 live source 실패 시 fallback이 됩니다. 이 구분이 없으면 agent는 오래된 자료를 최신 근거처럼 쓰거나 같은 주제를 반복하기 쉽습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-18 21:00:00 +0900 KST'>2026년 6월 18일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: Agent 크론 앞에 컨텍스트 권한 게이트를 둬라" href="https://kwbaek.github.io/posts/2026-06-18-hermes-rio-add-a-context-permission-gate-to-agent-crons/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: AI 자동화에 운영 매트릭스를 먼저 붙여라
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 흐름이 기업 AI의 확산, robot hardware로 내려가는 agent, agent를 품는 IDE라면 Hermes/리오 자동화에 적용할 팁은 하나입니다. 자동화가 늘어날수록 먼저 운영 매트릭스를 붙여야 합니다. 좋은 크론은 결과를 만들어내는 스크립트가 아니라, 누가 봐도 “이 작업은 어떤 입력으로, 어떤 권한에서, 어떤 검증을 거쳐, 어떤 결과를 냈다”고 설명할 수 있는 작은 운영 시스템입니다.
-첫 번째 칸은 목적과 입력입니다. 이 크론이 뉴스 스캐너인지, 리포트 작성자인지, 블로그 배포자인지, 파일 정리자인지 분명히 적어야 합니다. 그리고 입력도 구분해야 합니다. 오늘의 메시지, 캐시 파일, RSS, 기존 보고서, Git 상태처럼 무엇을 근거로 판단했는지 남기면 다음 실행에서 중복을 줄이고, 실패 원인을 빠르게 찾을 수 있습니다. AI가 더 많은 컨텍스트를 읽을수록 “무엇을 읽었는가” 자체가 운영 정보가 됩니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-17 21:00:00 +0900 KST'>2026년 6월 17일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: AI 자동화에 운영 매트릭스를 먼저 붙여라" href="https://kwbaek.github.io/posts/2026-06-17-hermes-rio-add-an-operating-matrix-before-scaling-ai-automation/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 노트북 실험을 증거 번들로 승격하라
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 트렌드가 Colab CLI와 agent trust layer라면, Hermes/리오 자동화에 적용할 팁은 간단합니다. 노트북 실험을 그냥 실행하지 말고, 재현 가능한 증거 번들로 승격해야 합니다. AI 자동화는 “한 번 잘 돌아갔다”보다 “왜 돌아갔고, 무엇을 입력했고, 어떤 환경에서, 어떤 로그를 남겼는가”를 설명할 수 있을 때 실제 운영 자산이 됩니다.
-첫 번째로, Hermes/리오 크론에서 실험형 작업을 실행할 때는 입력·환경·출력을 분리해 기록해야 합니다. 입력은 사용한 데이터 파일이나 URL, 모델 이름, prompt 또는 config입니다. 환경은 runtime 종류, 의존성 설치 방식, 주요 패키지 버전, GPU/TPU 같은 compute 선택입니다. 출력은 최종 결과뿐 아니라 중간 로그, 실패 메시지, 비용·quota 힌트, 사람이 검토해야 할 경고까지 포함해야 합니다. Colab CLI처럼 브라우저 밖에서 job을 돌릴 수 있는 도구는 이 구조를 만들기 좋은 계기입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-16 21:01:00 +0900 KST'>2026년 6월 16일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 노트북 실험을 증거 번들로 승격하라" href="https://kwbaek.github.io/posts/2026-06-16-hermes-rio-promote-notebook-experiments-to-evidence-bundles/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: AI 크론에 공급망 준비도 체크를 붙여라
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 트렌드가 AT&amp;S의 AI substrate·advanced PCB 생산능력 확장이라면, Hermes/리오 자동화에 적용할 팁은 분명합니다. AI 관련 크론은 모델 뉴스만 요약하지 말고 공급망 준비도까지 같이 체크해야 합니다. AI 서비스는 소프트웨어처럼 배포되지만, 실제 운영 안정성은 GPU, HBM, substrate, PCB, optical module, 전력, 냉각 같은 물리 계층에 크게 묶여 있습니다.
-첫 번째로, 트렌드 스캐너의 분류 기준을 바꾸는 것이 좋습니다. 지금까지 “모델 출시”, “벤치마크”, “규제”, “에이전트 도구” 정도로 분류했다면, 이제는 “capacity stack”이라는 축을 추가해야 합니다. GPU만이 아니라 memory, networking, substrate, PCB, power, region별 생산능력을 따로 표시하면 뉴스의 실무 의미가 선명해집니다. 예를 들어 단순한 설비 투자 기사도 AI server 납기, cloud region rollout, enterprise SLA에 영향을 주는 신호로 승격될 수 있습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-15 21:02:00 +0900 KST'>2026년 6월 15일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: AI 크론에 공급망 준비도 체크를 붙여라" href="https://kwbaek.github.io/posts/2026-06-15-hermes-rio-add-a-supply-chain-readiness-check-to-ai-crons/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 멀티모달 크론은 창의성보다 근거를 먼저 잡아라
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 트렌드가 Gemini Omni처럼 이미지·오디오·비디오·텍스트를 섞어 대화형으로 편집하는 방향을 보여줬다면, Hermes/리오 자동화에 바로 적용할 수 있는 팁은 단순합니다. 멀티모달 크론은 창의적인 결과를 만들기 전에 근거 자산을 먼저 고정해야 합니다. 영상, 이미지, 음성까지 다루는 자동화는 멋있어 보이지만, 입력의 출처와 검수 기준이 흐리면 그럴듯한 오류를 훨씬 크게 확산시킵니다.
-첫 번째 규칙은 입력 자산을 역할별로 나누는 것입니다. 예를 들어 커머스 캠페인 영상을 자동으로 요약하거나 변형하는 크론이라면 상품 상세페이지, 가격·프로모션 정보, 브랜드 가이드, 기존 룩북, 금칙어 목록은 모두 같은 “첨부파일”이 아닙니다. 어떤 파일은 사실 근거이고, 어떤 파일은 스타일 참고이고, 어떤 파일은 검수 규칙입니다. Hermes/리오는 작업 시작 전에 이 구분을 명시해야 합니다. 그래야 모델이 스타일 참고 이미지를 상품 사실처럼 말하거나, 예시 문구를 실제 할인 조건처럼 쓰는 실수를 줄일 수 있습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-14 21:00:00 +0900 KST'>2026년 6월 14일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 멀티모달 크론은 창의성보다 근거를 먼저 잡아라" href="https://kwbaek.github.io/posts/2026-06-14-hermes-rio-make-multimodal-cron-grounded-before-creative/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

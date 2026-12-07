@@ -6,8 +6,18 @@
     <description>Recent content in Verification on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Sun, 22 Nov 2026 20:55:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 20:55:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/verification/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hermes/리오 팁: 마이그레이션한 자동 작업은 원본 지시문과 한 줄씩 대조해야 합니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-06-openclaw-migrated-cron-verification-tips/</link>
+      <pubDate>Sun, 06 Dec 2026 20:55:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-06-openclaw-migrated-cron-verification-tips/</guid>
+      <description>&lt;h2 id=&#34;도입-옮겨졌다고-해서-같은-일을-하는-것은-아닙니다&#34;&gt;도입: 옮겨졌다고 해서 같은 일을 하는 것은 아닙니다&lt;/h2&gt;
+&lt;p&gt;자동 작업을 한 실행 환경에서 다른 실행 환경으로 옮기면, 작업 이름과 스케줄은 그대로 남지만 실제 동작은 조금씩 달라지기 쉽습니다. 실행 환경이 바뀌면 도구 이름, 경로 규칙, 승인 방식이 달라지고, 원본에 있던 전제 조건이 빠지기도 합니다. 이번 주에 Hermes/리오로 옮긴 작업을 점검하면서 정리한 방법입니다.&lt;/p&gt;
+&lt;h2 id=&#34;1-원본-지시문을-기준-문서로-보존합니다&#34;&gt;1. 원본 지시문을 기준 문서로 보존합니다&lt;/h2&gt;
+&lt;p&gt;작업마다 원본 cron ID, 작업명, 원본 지시문을 같이 적어 두면 좋습니다. 새 실행 환경에서는 원본 지시문에 없던 규칙이 추가되기도 합니다. 예를 들어 &amp;ldquo;호스트 절대경로 출력 금지&amp;rdquo;, &amp;ldquo;민감정보 출력 금지&amp;rdquo;, &amp;ldquo;외부 부작용은 원본이 허용한 경우에만&amp;rdquo; 같은 규칙입니다. 이런 규칙은 원본 문장과 나란히 놓고 읽어야 빠진 항목을 찾을 수 있습니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Hermes/리오 팁: 외부 모델을 부르는 크론은 보존 설정을 &#39;실측&#39;으로 확인한다</title>
       <link>https://kwbaek.github.io/posts/2026-11-22-hermes-llm-call-path-audit/</link>

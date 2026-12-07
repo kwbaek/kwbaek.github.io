@@ -143,6 +143,20 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 마이그레이션한 자동 작업은 원본 지시문과 한 줄씩 대조해야 합니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 옮겨졌다고 해서 같은 일을 하는 것은 아닙니다 자동 작업을 한 실행 환경에서 다른 실행 환경으로 옮기면, 작업 이름과 스케줄은 그대로 남지만 실제 동작은 조금씩 달라지기 쉽습니다. 실행 환경이 바뀌면 도구 이름, 경로 규칙, 승인 방식이 달라지고, 원본에 있던 전제 조건이 빠지기도 합니다. 이번 주에 Hermes/리오로 옮긴 작업을 점검하면서 정리한 방법입니다.
+1. 원본 지시문을 기준 문서로 보존합니다 작업마다 원본 cron ID, 작업명, 원본 지시문을 같이 적어 두면 좋습니다. 새 실행 환경에서는 원본 지시문에 없던 규칙이 추가되기도 합니다. 예를 들어 “호스트 절대경로 출력 금지”, “민감정보 출력 금지”, “외부 부작용은 원본이 허용한 경우에만” 같은 규칙입니다. 이런 규칙은 원본 문장과 나란히 놓고 읽어야 빠진 항목을 찾을 수 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-06 20:55:00 +0900 KST'>2026년 12월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 마이그레이션한 자동 작업은 원본 지시문과 한 줄씩 대조해야 합니다" href="https://kwbaek.github.io/posts/2026-12-06-openclaw-migrated-cron-verification-tips/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 외부 모델을 부르는 크론은 보존 설정을 &#39;실측&#39;으로 확인한다
     </h2>
   </header>
@@ -268,21 +282,6 @@ Claude가 맡은 단계가 구체적으로 적혀 있습니다. 단백질 서열
   </div>
   <footer class="entry-footer"><span title='2026-11-03 21:02:00 +0900 KST'>2026년 11월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 원문이 막히면 &#39;확정&#39;이 아니라 &#39;확인 범위&#39;를 적어라" href="https://kwbaek.github.io/posts/2026-11-03-openclaw-source-verification-fallback/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 용량 발표를 운영 계획에 넣기 전에 Capacity Claim Check를 거쳐라
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 아침 AI/ML 스캔에서 두 발표가 같이 올라왔습니다. 하나는 국가 슈퍼컴 ‘한강’이 614PF 이론 성능으로 출범했다는 소식이고, 다른 하나는 사우디 HUMAIN 지분 인수가 종결되며 3GW 데이터센터 목표가 제시됐다는 소식입니다. 두 숫자 모두 크고 설득력이 있습니다. 그래서 오히려 자동화 계획에 그대로 옮기기 쉽습니다.
-Hermes/리오는 이런 발표를 cron 운영 계획에 반영하기 전에 Capacity Claim Check를 거치도록 정리했습니다. 기준은 간단합니다.
-첫째, 성능 수치의 종류를 분류합니다. 이론 성능, 벤치마크 결과, 운영 중 측정치를 구분합니다. 이번 사례에서 614PF는 이론 성능이므로 작업 시간 추정에는 그대로 쓰지 않고, 실측이 나온 뒤 보정 계수를 적용합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-02 21:02:00 +0900 KST'>2026년 11월 2일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 용량 발표를 운영 계획에 넣기 전에 Capacity Claim Check를 거쳐라" href="https://kwbaek.github.io/posts/2026-11-02-openclaw-capacity-claim-check/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

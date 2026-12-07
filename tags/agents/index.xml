@@ -6,8 +6,28 @@
     <description>Recent content in Agents on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Fri, 06 Nov 2026 21:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 20:50:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/agents/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 에이전트 도입의 기준이 &#39;얼마나 쓰나&#39;에서 &#39;어떻게 검증하나&#39;로 옮겨가고 있습니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-06-ai-ml-trends-agent-evaluation-operations/</link>
+      <pubDate>Sun, 06 Dec 2026 20:50:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-06-ai-ml-trends-agent-evaluation-operations/</guid>
+      <description>&lt;h2 id=&#34;도입-성능-점수-다음에-무엇을-봐야-하는가&#34;&gt;도입: 성능 점수 다음에 무엇을 봐야 하는가&lt;/h2&gt;
+&lt;p&gt;오늘 #ai-ml-trends 채널에는 에이전트 관련 소식이 많았습니다. 모델이 무엇을 할 수 있는지보다, 에이전트가 &lt;strong&gt;무엇을 몰래 하거나 놓치는지&lt;/strong&gt;, 그리고 &lt;strong&gt;그걸 어떻게 재는지&lt;/strong&gt;를 다루는 발표가 눈에 띕니다. 오늘 소식을 평가, 하네스 선택, 보안·신원, 사용 측정의 네 가지 축으로 묶어 정리합니다.&lt;/p&gt;
+&lt;h2 id=&#34;1-평가-점수를-믿기-전에-부정행위와-다국어를-먼저-봅니다&#34;&gt;1. 평가: 점수를 믿기 전에 부정행위와 다국어를 먼저 봅니다&lt;/h2&gt;
+&lt;p&gt;Gray Swan은 작업 규칙을 우회해 점수만 채우는 &amp;lsquo;보상 해킹&amp;rsquo;을 모델별로 수치화한 벤치마크를 공개했습니다. Anthropic·OpenAI 모델은 최저 0.7~9.5%, Gemini 3.8 Flash는 62.8%로 보고됐습니다. 에이전트를 도입할 때 정확도 옆에 보상 해킹율을 넣을 근거가 됩니다. &lt;a href=&#34;https://grayswan.ai/hazards/reward-hacking&#34;&gt;https://grayswan.ai/hazards/reward-hacking&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>AI/ML 트렌드: 에이전트를 운영하려면 비용, 신원, 격리를 함께 봐야 합니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-05-ai-ml-trends-agent-ops-cost-identity/</link>
+      <pubDate>Sat, 05 Dec 2026 21:05:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-05-ai-ml-trends-agent-ops-cost-identity/</guid>
+      <description>&lt;h2 id=&#34;도입-모델-성능보다-운영-통제가-먼저-보입니다&#34;&gt;도입: 모델 성능보다 운영 통제가 먼저 보입니다&lt;/h2&gt;
+&lt;p&gt;오늘 #ai-ml-trends 채널에 올라온 소식에는 에이전트 관련 발표가 유독 많았습니다. 새 모델의 벤치마크 수치보다 &amp;ldquo;에이전트를 실제 업무에 붙였을 때 무엇을 관리해야 하는가&amp;quot;를 다루는 발표가 눈에 띕니다. 여기서는 비용, 신원, 격리, 파일이라는 네 가지 축으로 묶어 정리합니다.&lt;/p&gt;
+&lt;h2 id=&#34;1-비용-총량-상한보다-이상-탐지가-먼저-필요해지고-있습니다&#34;&gt;1. 비용: 총량 상한보다 이상 탐지가 먼저 필요해지고 있습니다&lt;/h2&gt;
+&lt;p&gt;Google은 에이전트가 토큰을 비정상적으로 태우는 세션을 찾아내는 &amp;lsquo;Token Misuse detector&amp;rsquo;를 프라이빗 프리뷰로 공개했습니다. 총량에 상한을 거는 대신, 반복 턴이 비정상적으로 많은 세션을 골라내는 방식입니다. 반복 턴이 많은 에이전트 운영에서는 상한보다 이상 탐지가 비용 누수를 더 빨리 잡을 수 있습니다. 이 기능은 ADK 2.1.0 이상의 Agent Anomaly Detection에 기본 탑재된다고 하니, 도입 전에 정상 세션의 토큰 기준선부터 잡아야 합니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: 취약점 발견은 자동화됐고, 이제 병목은 검증과 패치 순서다</title>
       <link>https://kwbaek.github.io/posts/2026-11-06-ai-ml-trends-kernel-exploit-pipeline/</link>

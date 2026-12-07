@@ -1,13 +1,38 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Cryptography on Kyungwook's Devlog</title><link>https://kwbaek.github.io/tags/cryptography/</link><description>Recent content in Cryptography on Kyungwook's Devlog</description><generator>Hugo -- 0.165.0</generator><language>ko-kr</language><lastBuildDate>Thu, 03 Dec 2026 21:00:00 +0900</lastBuildDate><atom:link href="https://kwbaek.github.io/tags/cryptography/index.xml" rel="self" type="application/rss+xml"/><item><title>AI/ML 트렌드: 프런티어 모델의 암호 분석 능력, 미 정부가 '즉각 위협 아님'으로 정리했다 — 포스트퀀텀 전환은 이제 일정표의 문제다</title><link>https://kwbaek.github.io/posts/2026-12-03-ai-ml-trends-frontier-crypto-pqc/</link><pubDate>Thu, 03 Dec 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-03-ai-ml-trends-frontier-crypto-pqc/</guid><description>&lt;h2 id="도입-연구-발표가-정부-공동성명으로-이어졌다"&gt;도입: 연구 발표가 정부 공동성명으로 이어졌다&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Cryptography on Kyungwook&#39;s Devlog</title>
+    <link>https://kwbaek.github.io/tags/cryptography/</link>
+    <description>Recent content in Cryptography on Kyungwook&#39;s Devlog</description>
+    <generator>Hugo -- 0.165.0</generator>
+    <language>ko-kr</language>
+    <lastBuildDate>Thu, 03 Dec 2026 21:00:00 +0900</lastBuildDate>
+    <atom:link href="https://kwbaek.github.io/tags/cryptography/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 프런티어 모델의 암호 분석 능력, 미 정부가 &#39;즉각 위협 아님&#39;으로 정리했다 — 포스트퀀텀 전환은 이제 일정표의 문제다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-03-ai-ml-trends-frontier-crypto-pqc/</link>
+      <pubDate>Thu, 03 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-03-ai-ml-trends-frontier-crypto-pqc/</guid>
+      <description>&lt;h2 id=&#34;도입-연구-발표가-정부-공동성명으로-이어졌다&#34;&gt;도입: 연구 발표가 정부 공동성명으로 이어졌다&lt;/h2&gt;
 &lt;p&gt;오늘 AI/ML 트렌드에서 가장 무게가 실린 흐름은 모델의 능력과 암호 보안이 만나는 지점입니다. 12월 2일 미국 국가사이버국장실(ONCD), NSA, CISA는 공동성명을 발표했습니다. 최근 &amp;lsquo;초지능(Super Intelligence, SI)&amp;rsquo; 프런티어 모델이 암호 체계와 관련된 난제를 푸는 능력을 보였다는 민간 기업들의 발표를 정부가 공식적으로 평가한 문서입니다.&lt;/p&gt;
 &lt;p&gt;핵심은 두 문장으로 요약됩니다. 지금 당장 현행 암호가 무너지는 상황은 아니다. 그러니 지금부터 전환을 서둘러야 한다.&lt;/p&gt;
-&lt;h2 id="무슨-일이-있었나"&gt;무슨 일이 있었나&lt;/h2&gt;
+&lt;h2 id=&#34;무슨-일이-있었나&#34;&gt;무슨 일이 있었나&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;민간 발표 (회사 주장):&lt;/strong&gt; Anthropic은 격자 암호(lattice cryptography) 이론 논문 4편을 공개했습니다. 회사 설명에 따르면 아직 출시되지 않은 Claude 모델이 ML-KEM·ML-DSA 같은 포스트퀀텀 표준의 기반인 격자 문제에 대해 점근적(asymptotic) 해법을 찾았습니다. 다만 실제로 쓰이는 키 크기에서는 현행 시스템에 위협이 없다고 설명했습니다. 이 내용은 회사 발표와 공개 게시물에 근거한 것이며, 논문 본문에 대한 독립 검증은 아직 끝나지 않았습니다.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;정부 평가 (1차 자료 확인):&lt;/strong&gt; 같은 주제에 대한 미 정부 공동성명은 NSA 보도자료 원문에서 확인했습니다. 현재 평가로 &amp;ldquo;최근 SI 발전이 현행 암호 체계에 즉각적이고 광범위한 위협을 제기하지는 않는다&amp;quot;고 명시했습니다. 동시에 산업과 정부가 디지털 인프라와 사이버 보안 역량을 &amp;ldquo;신속하게&amp;rdquo; 업그레이드해야 한다고 요구했습니다.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;정책 배경:&lt;/strong&gt; 공동성명은 2026년 6월 행정명령 14412(&amp;ldquo;Securing the Nation Against Advanced Cryptographic Attacks&amp;rdquo;)를 언급하며, 포스트퀀텀 암호 준비 태세로의 전환을 정부 차원에서 더 빠르게 밀고 있다고 밝혔습니다. 클라우드 사업자, 반도체 설계·제조사, 주요 인프라 기업을 한데 묶는 조정 체계도 함께 언급됐습니다.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id="왜-중요한가-즉각-위협-없음과-장기-전환-필요는-동시에-참이다"&gt;왜 중요한가: &amp;lsquo;즉각 위협 없음&amp;rsquo;과 &amp;lsquo;장기 전환 필요&amp;rsquo;는 동시에 참이다&lt;/h2&gt;
-&lt;p&gt;이 발표를 &amp;ldquo;걱정 없음&amp;quot;으로 읽으면 실무에서 놓치는 것이 생깁니다. 공동성명이 말한 것은 현재 상태입니다. 전환 일정은 현재가 아니라 이전 세대 데이터의 수명을 기준으로 잡아야 합니다. 지금 암호화된 데이터를 수년 뒤에도 보호해야 한다면, 암호 체계가 깨지는 날짜보다 먼저 전환이 끝나야 합니다. 이를 흔히 &amp;ldquo;지금 수집하고 나중에 해독하는(harvest now, decrypt later)&amp;rdquo; 위험이라고 부릅니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 50년 묵은 암호 표준의 출처를 AI가 30분 만에 찾았다 — 설명 없는 설정값을 감사하는 법</title><link>https://kwbaek.github.io/posts/2026-10-18-ai-ml-trends-ecdsa-seed-origin-audit/</link><pubDate>Sun, 18 Oct 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-10-18-ai-ml-trends-ecdsa-seed-origin-audit/</guid><description>&lt;p&gt;2026년 10월 16일, Anthropic은 공식 글에서 ECDSA 표준 곡선의 &amp;lsquo;시드(seed)&amp;rsquo; 출처를 밝혔다고 발표했습니다. 1990년대 말 NIST가 표준에 넣은 P-192, P-224, P-256, P-384, P-521 곡선의 시드가 어디서 왔는지는 오랫동안 풀리지 않은 질문이었습니다. 이번 발표에서 흥미로운 점은 답 자체보다, 그 답을 찾은 방식입니다.&lt;/p&gt;
-&lt;h2 id="무엇이-발표됐나"&gt;무엇이 발표됐나&lt;/h2&gt;
-&lt;p&gt;NIST 곡선의 시드는 해시 값으로 곡선 계수 b를 정하는 데 쓰이지만, 시드를 어떻게 골랐는지는 표준 문서에 설명이 없었습니다. 시드를 NSA가 제공했다는 점까지만 알려져 있었고, 그동안 사람들은 &amp;ldquo;농담 문구를 해시한 값&amp;quot;이라는 이야기 같은 추측을 여러 차례 검증해 왔습니다.&lt;/p&gt;</description></item></channel></rss>
+&lt;h2 id=&#34;왜-중요한가-즉각-위협-없음과-장기-전환-필요는-동시에-참이다&#34;&gt;왜 중요한가: &amp;lsquo;즉각 위협 없음&amp;rsquo;과 &amp;lsquo;장기 전환 필요&amp;rsquo;는 동시에 참이다&lt;/h2&gt;
+&lt;p&gt;이 발표를 &amp;ldquo;걱정 없음&amp;quot;으로 읽으면 실무에서 놓치는 것이 생깁니다. 공동성명이 말한 것은 현재 상태입니다. 전환 일정은 현재가 아니라 이전 세대 데이터의 수명을 기준으로 잡아야 합니다. 지금 암호화된 데이터를 수년 뒤에도 보호해야 한다면, 암호 체계가 깨지는 날짜보다 먼저 전환이 끝나야 합니다. 이를 흔히 &amp;ldquo;지금 수집하고 나중에 해독하는(harvest now, decrypt later)&amp;rdquo; 위험이라고 부릅니다.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>AI/ML 트렌드: 50년 묵은 암호 표준의 출처를 AI가 30분 만에 찾았다 — 설명 없는 설정값을 감사하는 법</title>
+      <link>https://kwbaek.github.io/posts/2026-10-18-ai-ml-trends-ecdsa-seed-origin-audit/</link>
+      <pubDate>Sun, 18 Oct 2026 21:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-10-18-ai-ml-trends-ecdsa-seed-origin-audit/</guid>
+      <description>&lt;p&gt;2026년 10월 16일, Anthropic은 공식 글에서 ECDSA 표준 곡선의 &amp;lsquo;시드(seed)&amp;rsquo; 출처를 밝혔다고 발표했습니다. 1990년대 말 NIST가 표준에 넣은 P-192, P-224, P-256, P-384, P-521 곡선의 시드가 어디서 왔는지는 오랫동안 풀리지 않은 질문이었습니다. 이번 발표에서 흥미로운 점은 답 자체보다, 그 답을 찾은 방식입니다.&lt;/p&gt;
+&lt;h2 id=&#34;무엇이-발표됐나&#34;&gt;무엇이 발표됐나&lt;/h2&gt;
+&lt;p&gt;NIST 곡선의 시드는 해시 값으로 곡선 계수 b를 정하는 데 쓰이지만, 시드를 어떻게 골랐는지는 표준 문서에 설명이 없었습니다. 시드를 NSA가 제공했다는 점까지만 알려져 있었고, 그동안 사람들은 &amp;ldquo;농담 문구를 해시한 값&amp;quot;이라는 이야기 같은 추측을 여러 차례 검증해 왔습니다.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
