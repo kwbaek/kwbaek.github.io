@@ -158,6 +158,20 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: GPU 클러스터는 한 번 검증하고 끝나지 않는다 — NVIDIA DSX OS와 전력 병목
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 #ai-ml-trends 채널에서 가장 무게가 큰 신호는 모델 성능이 아니라 인프라가 얼마나 믿을 만한가에 관한 것이었습니다. 두 가지를 묶어서 보면 흐름이 선명합니다.
+1. 인증은 한 번이 아니라 수명 주기 전체에 필요하다 NVIDIA가 11월 5일 공개한 개발자 블로그에 따르면 NVIDIA DSX OS는 GPU Kubernetes 클러스터를 구성하고, 검증하고, 운영하는 오픈소스 계층입니다. 핵심 문제 제기는 이렇습니다. 노드 한 대가 기본 헬스체크를 통과해도 분산 학습에서 성능이 떨어지면 전체 작업이 느려집니다. 인수 시점에 통과한 인증은 노드가 교체되고, 드라이버가 패치되고, 용량이 늘어나면 더 이상 현재 상태를 보장하지 못합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-09 21:00:00 +0900 KST'>2026년 11월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: GPU 클러스터는 한 번 검증하고 끝나지 않는다 — NVIDIA DSX OS와 전력 병목" href="https://kwbaek.github.io/posts/2026-11-09-ai-ml-trends-dsx-os-gpu-cluster-validation/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: &#39;다시 묻지 않음&#39; 승인 규칙에는 비밀번호를 넣지 마세요
     </h2>
   </header>
@@ -282,20 +296,6 @@ Claude가 맡은 단계가 구체적으로 적혀 있습니다. 단백질 서열
   </div>
   <footer class="entry-footer"><span title='2026-11-04 21:02:00 +0900 KST'>2026년 11월 4일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 긴 자동화의 상태는 대화 기억이 아니라 장부에 적어라" href="https://kwbaek.github.io/posts/2026-11-04-openclaw-state-ledger-long-cron/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 긴 문서 속 &#39;최종 상태&#39;를 모델이 끝까지 따라가지 못한다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘(11/4) 스캔에서 가장 구체적인 신호는 Ai2가 공개한 벤치마크 StateBench입니다. 긴 문서 안에서 개체의 상태가 여러 번 바뀔 때 언어 모델이 그 상태를 얼마나 정확히 따라가는지 측정합니다. 공식 Hugging Face 블로그 본문을 직접 확인했고, 게시일은 2026-11-03입니다.
-StateBench는 상태 추적을 네 단계로 나눕니다. 값이 한 번 정해지고 바뀌지 않는 R-trivial, 가장 최근 값만 찾으면 되는 aperiodic, 이전 값에 계속 더해 가는 soluble, 변수끼리 참조하며 순서가 얽히는 general finite입니다. 블로그는 이를 생일(고정), 온도조절기(최신 값), 게임 점수(누적), 컵 속 공 찾기(교환 추적)에 비유합니다. 뒤로 갈수록 한 번의 놓침이 최종 답 전체를 틀리게 만듭니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-04 21:00:00 +0900 KST'>2026년 11월 4일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 긴 문서 속 &#39;최종 상태&#39;를 모델이 끝까지 따라가지 못한다" href="https://kwbaek.github.io/posts/2026-11-04-ai-ml-trends-statebench-state-tracking/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

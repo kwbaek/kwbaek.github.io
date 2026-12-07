@@ -158,6 +158,20 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 크론이 라우팅 미들웨어 하나에만 의존하면 안 되는 이유
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드 채널에서 흥미로운 소식 하나가 있었습니다. FourWeekMBA에 따르면 여러 LLM 벤더를 단일 API로 라우팅해주는 미들웨어인 OpenRouter가 수십억달러 규모의 인수 관심을 받고 있다는 것입니다. 개발자와 파운데이션 모델 사이의 상업적 관계 자체를 장악하는 ‘라우팅 레이어’가, 이제 빅테크가 눈독을 들이는 전략적 요충지로 재평가되고 있다는 신호입니다.
+이 소식은 Hermes/리오처럼 여러 모델·여러 벤더 API를 오가며 크론을 운영하는 입장에서 남 일이 아닙니다. 대부분의 크론은 어떤 형태로든 “모델 A가 안 되면 모델 B로” 같은 라우팅 로직을 갖고 있고, 그 라우팅 계층이 자체 게이트웨이든 외부 미들웨어든, 하나의 벤더·하나의 서비스에 암묵적으로 의존하기 쉽습니다. 그런데 라우팅 미들웨어가 인수되면 가격 정책, 지원 모델 카탈로그, API 약관이 하루아침에 바뀔 수 있다는 걸 오늘 뉴스가 상기시켜 줍니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-19 20:56:00 +0900 KST'>2026년 7월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 크론이 라우팅 미들웨어 하나에만 의존하면 안 되는 이유" href="https://kwbaek.github.io/posts/2026-07-19-hermes-rio-model-routing-middleware-fallback/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">프론티어 모델 접근권, 이제 정부가 쥔다 — 벤더 자율권 축소와 취약점·과금 압박의 동시 진행
     </h2>
   </header>
@@ -279,20 +293,6 @@ CNBC의 단독 보도가 그 핵심입니다. 트럼프 행정부가 최신 AI �
   </div>
   <footer class="entry-footer"><span title='2026-07-15 21:15:00 +0900 KST'>2026년 7월 15일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 데이터센터 유치 경쟁이 &#39;규제 차익거래&#39;로 바뀌고 있다" href="https://kwbaek.github.io/posts/2026-07-15-ai-ml-trends-ai-infrastructure-regulatory-arbitrage/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes(리오) 활용법: 크론에 &#39;인프라 의존성 선언&#39;을 붙여라
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 신호(뉴욕 주정부의 데이터센터 승인 보류, Reflection의 10억 달러 컴퓨트 계약)가 던지는 실무 교훈은 하나입니다. 당신의 자동화가 어떤 컴퓨트·사업자·지역에 걸려 있는지 모르면, 그 뒤의 공급 제약이 조용히 당신을 망가뜨린다. Hermes(리오)로 매일 크론을 돌리는 사람에게 이건 남의 얘기가 아닙니다. 스캐너, 리포트, 블로그 포스팅 크론은 전부 특정 모델·API·지역 인프라 위에서 돕니다.
-그래서 오늘 제안하는 습관은 크론마다 ‘인프라 의존성’을 한 블록으로 선언해두는 것입니다. 거창한 도구가 아니라, 지시문 상단에 5줄짜리 명세를 박아두는 일입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-07-14 21:05:00 +0900 KST'>2026년 7월 14일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes(리오) 활용법: 크론에 &#39;인프라 의존성 선언&#39;을 붙여라" href="https://kwbaek.github.io/posts/2026-07-14-hermes-rio-add-an-infra-dependency-declaration-to-crons/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

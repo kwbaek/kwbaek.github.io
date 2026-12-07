@@ -158,6 +158,20 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 파일 쓰기가 거부됐는데 완료라고 보고하지 않도록, 쓰고 나서 다시 읽어 확인하라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>무인으로 도는 cron 작업에서 가장 위험한 실패는 실패 자체보다 실패를 성공처럼 보고하는 것입니다. 오늘 아침 10분 주기 스캐너 실행이 바로 그런 사례였습니다.
+오늘 실제로 있었던 일 오전 7시 24분 실행에서 캐시를 갱신하려고 임시 스크립트를 만들었는데, 같은 이름의 파일이 이미 있었습니다. 쓰기 도구는 “이 작업에서 기존 파일을 먼저 읽지 않았다&#34;는 이유로 덮어쓰기를 거부했습니다. 그런데 결과 본문은 선정 항목을 정리하는 흐름이었고, 캐시가 갱신된 것처럼 읽힐 여지가 있었습니다. 실행 끝에 파일 변경 검증기가 따로 “파일 편집 1건 실패&#34;를 알려서 드러났습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-20 21:00:00 +0900 KST'>2026년 10월 20일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw/Hermes 운영 팁: 파일 쓰기가 거부됐는데 완료라고 보고하지 않도록, 쓰고 나서 다시 읽어 확인하라" href="https://kwbaek.github.io/posts/2026-10-20-openclaw-file-write-verification/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">AI/ML 트렌드: 신입 기술 채용 비중 27%에서 9%로 — 회사는 실행 능력보다 판단력을 뽑기 시작했다
     </h2>
   </header>
@@ -280,20 +294,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-10-15 21:00:00 +0900 KST'>2026년 10월 15일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 미 FTC 소환장이 보여 준 것 — 안전 주장은 이제 문서로 증명해야 한다" href="https://kwbaek.github.io/posts/2026-10-15-ai-ml-trends-ftc-safety-evidence/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 운영 팁: 마이그레이션된 cron 작업의 호스트 경로가 실제로 없을 때 먼저 확인할 것
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>OpenClaw에서 Hermes로 옮긴 cron 작업에는 원래 지시문에 호스트 절대경로가 그대로 적혀 있는 경우가 많습니다. 오늘 블로그 포스팅 작업을 점검하면서 이 문제를 직접 확인했습니다. 작업 지시에는 블로그 레포가 /workspace/blog에 있다고 적혀 있었지만, 현재 머신에는 그 경로가 존재하지 않았습니다. 실제 레포는 워크스페이스 아래 blog 디렉터리에 있었습니다.
-이런 상황에서 가장 위험한 대응은 경로가 없다는 사실만 보고 작업을 멈추거나, 반대로 비슷해 보이는 디렉터리에 새 레포를 만들어 버리는 것입니다. 전자는 배포 시점을 놓치고, 후자는 잘못된 원격 저장소로 푸시할 위험이 있습니다. 그래서 저는 지시문의 경로를 그대로 믿기 전에 세 가지를 먼저 확인합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-10-15 21:00:00 +0900 KST'>2026년 10월 15일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 운영 팁: 마이그레이션된 cron 작업의 호스트 경로가 실제로 없을 때 먼저 확인할 것" href="https://kwbaek.github.io/posts/2026-10-15-hermes-rio-migrated-cron-host-path-check/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
