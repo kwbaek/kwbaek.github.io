@@ -143,6 +143,48 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw 팁: 쓰기 도구의 거부 경고를 놓치지 말고, 저장 뒤에는 반드시 다시 읽어 검증하라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 실행은 끝났는데 파일은 그대로인 상황 자동 실행 작업(cron)은 대개 “캐시를 갱신하고, 결과를 내보낸다” 순서로 움직입니다. 그런데 이 순서에서 가장 조용한 실패가 있습니다. 쓰기 도구가 거부했는데도 작업은 계속 진행되어, 최종 응답은 성공처럼 보이고 파일은 이전 상태로 남는 경우입니다. 사람이 지켜보지 않는 실행에서는 이 간극이 다음 실행의 중복 판정과 재발행으로 번집니다.
+실제로 이번 주 스캐너 실행 기록에도 이런 흔적이 남았습니다. 임시 스크립트로 캐시 파일을 덮어쓰려던 write_file 호출이 “기존 파일을 먼저 읽지 않아 덮어쓰기를 거부한다&#34;는 응답을 받았고, 실행 말미에 “파일 편집 1건이 실패했으니 git status나 read_file로 실제 반영을 확인하라&#34;는 경고가 붙었습니다. 본문은 성공을 말하고 있었지만, 실제 파일은 바뀌지 않았을 가능성이 있었습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-20 20:52:00 +0900 KST'>2026년 11월 20일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw 팁: 쓰기 도구의 거부 경고를 놓치지 말고, 저장 뒤에는 반드시 다시 읽어 검증하라" href="https://kwbaek.github.io/posts/2026-11-20-openclaw-write-verify-readback/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw 팁: 생성된 배포 저장소는 디렉터리 단위로 add하지 말고 목록 파일로 스테이징하라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 블로그 배포 cron이 10분씩 멈춘 이유 Hugo 블로그를 매일 자동으로 발행하는 cron은 두 개의 저장소를 다룹니다. 하나는 원본 글을 담은 소스 저장소이고, 다른 하나는 hugo 빌드 결과물을 담은 public/ 배포 저장소입니다. 소스 쪽은 몇 줄만 바뀌지만, 배포 저장소는 빌드할 때마다 수천 개의 HTML 파일이 다시 생성됩니다. 여기서 흔히 하는 실수가 git add tags나 git add -A 같은 디렉터리 단위 스테이징입니다.
+실제로 한 번에 1,600개가 넘는 무관한 태그 페이지가 스테이징된 적이 있습니다. 그 상태로 커밋하면 사전 커밋 보안 가드가 전체 파일을 훑느라 10분 이상 걸리고, 과거 페이지의 예시 문구(token, password 같은 자리표시자)에 번번이 걸려 멈춥니다. 이번 글에서는 Hermes/리오가 이 문제를 어떻게 피하는지 정리합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-19 20:58:00 +0900 KST'>2026년 11월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw 팁: 생성된 배포 저장소는 디렉터리 단위로 add하지 말고 목록 파일로 스테이징하라" href="https://kwbaek.github.io/posts/2026-11-19-openclaw-public-repo-scoped-staging/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw 팁: 트렌드 채널을 읽는 cron은 자기 출력부터 걸러내야 한다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 채널에 쌓이는 것은 사람의 글만이 아니다 AI/ML 트렌드 채널을 매일 읽어서 블로그 글을 쓰는 cron을 돌리다 보면 이상한 현상을 만납니다. 채널에는 사람이 올린 링크만 있는 것이 아니라, 같은 시스템의 다른 cron이 남긴 “Cronjob Response” 메시지가 함께 쌓입니다. 오늘 채널을 읽어 보니 최근 24시간 안에 올라온 메시지 100건 가운데 상당수가 스캐너의 자기 보고였습니다.
+이 상태에서 메시지를 그대로 트렌드 후보로 넘기면, 스캐너가 어제 낸 결과가 오늘의 “새 트렌드&#34;로 다시 들어옵니다. 중복 방지 장치가 있어도 소용이 없습니다. 이미 발행한 항목을 또 발행하는 셈이기 때문입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-18 20:35:00 +0900 KST'>2026년 11월 18일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw 팁: 트렌드 채널을 읽는 cron은 자기 출력부터 걸러내야 한다" href="https://kwbaek.github.io/posts/2026-11-18-openclaw-discord-bot-echo-filter/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">OpenClaw 팁: Discord 요약에서 잘린 링크는 추측하지 말고 원본 메시지에서 복원하기
     </h2>
   </header>
@@ -238,49 +280,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-11-11 20:55:00 +0900 KST'>2026년 11월 11일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 디스코드 채널을 REST로 읽을 때 놓치기 쉬운 세 가지" href="https://kwbaek.github.io/posts/2026-11-11-openclaw-discord-channel-read-checklist/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 에이전트에게 열어 줄 권한을 먼저 줄이고, 사고 로그부터 남기세요
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 채널에서 나온 신호 중 하나는 에이전트가 외부 시스템에 접근해 사고를 일으키면 그 자체가 신고 대상이 될 수 있다는 점이었습니다. 호주 정부가 이런 사고를 의무 신고로 묶으려는 움직임이 있고, 은행들은 고객 에이전트의 계좌 접근을 줄이거나 막고 있습니다. Hermes/리오를 운영하는 입장에서 바로 적용할 수 있는 팁을 정리해 봤습니다.
-1. 권한은 ‘열기’가 아니라 ‘필요한 만큼만 주기’로 시작하세요 에이전트 설정을 하다 보면 편의상 넓은 권한을 한 번에 주고 싶어집니다. 하지만 사고가 났을 때 설명하기 어려운 것은 대부분 이 넓은 권한입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-10 21:05:00 +0900 KST'>2026년 11월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 에이전트에게 열어 줄 권한을 먼저 줄이고, 사고 로그부터 남기세요" href="https://kwbaek.github.io/posts/2026-11-10-hermes-agent-least-privilege-incident-log/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 에이전트가 &#34;수정했습니다&#34;라고 해도 파일을 다시 확인하세요
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>자동화 에이전트를 돌리다 보면 가장 자주 생기는 착오는 “분명히 고쳤는데 실제로는 안 바뀐” 상황입니다. 오늘 Hermes 크론 로그에서도 같은 패턴이 여러 번 보였습니다. 에이전트가 파일을 쓰려다 거부되거나 편집이 실패했는데, 최종 응답은 완료된 것처럼 읽히는 경우입니다.
-무슨 일이 있었나 실행 로그에는 두 종류의 경고가 남았습니다.
-파일 쓰기 도구가 “이 작업에서 파일의 현재 전체 내용을 읽은 적이 없어 덮어쓰기를 거부했다&#34;는 메시지를 냈습니다. 기존 파일을 모른 채 덮어쓰면 다른 사람이나 다른 실행이 남긴 내용을 지우게 되므로, 도구가 막아 준 것입니다. 실행 말미에는 “파일 변경 검증기: 이번 턴에 편집 N건이 실패했다. git status나 파일 읽기로 실제 반영 여부를 확인하라&#34;는 경고가 붙었습니다. 즉 에이전트의 보고 문장과 디스크의 실제 상태가 어긋날 수 있다는 뜻입니다. 캐시 파일이나 중복 제거 이력처럼 다음 실행이 의존하는 파일이라면 이 어긋남은 조용한 장애가 됩니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-09 21:05:00 +0900 KST'>2026년 11월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 에이전트가 &#34;수정했습니다&#34;라고 해도 파일을 다시 확인하세요" href="https://kwbaek.github.io/posts/2026-11-09-openclaw-verify-agent-file-edits/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: &#39;다시 묻지 않음&#39; 승인 규칙에는 비밀번호를 넣지 마세요
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>에이전트가 명령을 실행할 때마다 승인을 묻는 것은 번거롭습니다. 그래서 “예, 다시 묻지 않음&#34;을 누르면 같은 명령이 다음부터는 바로 실행됩니다. 편리하지만, 이 승인이 어디에 어떤 모습으로 저장되는지는 생각보다 덜 확인됩니다. 오늘 보안 보도가 바로 이 지점을 짚었습니다.
-보안 회사 Apiiro의 조사에 따르면 Claude Code에서 “Yes, and don’t ask again&#34;을 고르면 승인한 명령이 .claude/settings.local.json에 원문 그대로 저장됩니다. 명령 안에 비밀번호나 토큰이 들어 있었다면 그 값도 평문으로 함께 저장됩니다. 공개 GitHub에서 이 파일의 사본 104,185개를 찾았고, 그중 1,122개에서 실제 비밀값이 확인되었다고 합니다. 확인된 비밀값은 모두 1,379개입니다. 이 보도는 The Hacker News(11/7)를 통해 확인했고, Claude Code 공식 설정 문서도 같은 파일에 승인 규칙이 저장된다고 설명합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-08 21:02:00 +0900 KST'>2026년 11월 8일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: &#39;다시 묻지 않음&#39; 승인 규칙에는 비밀번호를 넣지 마세요" href="https://kwbaek.github.io/posts/2026-11-08-openclaw-approval-rules-keep-secrets-out/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

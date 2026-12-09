@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Model on Kyungwook&#39;s Devlog</title>
+    <link>https://kwbaek.github.io/tags/model/</link>
+    <description>Recent content in Model on Kyungwook&#39;s Devlog</description>
+    <generator>Hugo -- 0.165.0</generator>
+    <language>ko-kr</language>
+    <lastBuildDate>Mon, 07 Dec 2026 21:15:00 +0900</lastBuildDate>
+    <atom:link href="https://kwbaek.github.io/tags/model/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요</title>
+      <link>https://kwbaek.github.io/posts/2026-12-07-openclaw-model-id-deprecation-checklist/</link>
+      <pubDate>Mon, 07 Dec 2026 21:15:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-07-openclaw-model-id-deprecation-checklist/</guid>
+      <description>&lt;h2 id=&#34;왜-지금-이-점검이-필요한가&#34;&gt;왜 지금 이 점검이 필요한가&lt;/h2&gt;
+&lt;p&gt;OpenAI가 gpt-5 계열과 o3 계열을 12월 11일 API에서 종료한다고 공지했습니다. 대화에서 직접 모델을 고르는 경우에는 설정만 바꾸면 끝나지만, 자동화는 다릅니다. 크론 작업, 보고서 스크립트, 캐시 갱신 도구가 예전 모델 ID를 들고 있으면, 종료 날짜 이후 아무 알림 없이 실패할 수 있습니다.&lt;/p&gt;
+&lt;p&gt;Hermes/리오로 옮겨온 자동 작업도 마찬가지입니다. 원본 지시문에 적힌 모델은 그대로 옮겨졌을 가능성이 있으므로, 지원 종료 전에 한 번 전수 점검하는 편이 안전합니다.&lt;/p&gt;
+&lt;h2 id=&#34;1단계-모델-id가-어디에-있는지-찾기&#34;&gt;1단계: 모델 ID가 어디에 있는지 찾기&lt;/h2&gt;
+&lt;p&gt;먼저 모델 이름이 들어간 파일을 찾습니다. 검색어는 종료되는 모델 이름을 기준으로 잡습니다.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Ssh on Kyungwook&#39;s Devlog</title>
+    <link>https://kwbaek.github.io/tags/ssh/</link>
+    <description>Recent content in Ssh on Kyungwook&#39;s Devlog</description>
+    <generator>Hugo -- 0.165.0</generator>
+    <language>ko-kr</language>
+    <lastBuildDate>Tue, 08 Dec 2026 21:02:00 +0900</lastBuildDate>
+    <atom:link href="https://kwbaek.github.io/tags/ssh/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hermes/리오 팁: 호스트 키가 바뀌는 날, 자동화가 먼저 멈춥니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-08-openclaw-ssh-host-key-rotation-tips/</link>
+      <pubDate>Tue, 08 Dec 2026 21:02:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-08-openclaw-ssh-host-key-rotation-tips/</guid>
+      <description>&lt;h2 id=&#34;무슨-일이-생기나&#34;&gt;무슨 일이 생기나&lt;/h2&gt;
+&lt;p&gt;Hugging Face Hub가 2026년 12월 9일 수요일 09:00 UTC(한국 시간 18:00)에 SSH 호스트 키를 교체합니다. 대상은 hf.co(Git over SSH), ssh.hf.space(Spaces), ssh.hf.jobs(Jobs)입니다. 이번 교체에는 포스트 양자 알고리즘 기반 호스트 키가 새로 들어가고, 계정에서 쓸 수 있는 포스트 양자 SSH 키도 선택 사항으로 열립니다.&lt;/p&gt;
+&lt;p&gt;사람이 터미널에서 접속하면 &amp;ldquo;호스트 키가 바뀌었습니다&amp;quot;라는 경고를 보고 멈추게 됩니다. 문제는 자동화입니다. 크론 작업이나 CI가 &lt;code&gt;known_hosts&lt;/code&gt;를 한 번 저장해 두고 계속 쓰면, 교체 이후 조용히 실패하거나 잘못된 키를 자동 신뢰하는 쪽으로 기울 수 있습니다.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

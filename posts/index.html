@@ -158,6 +158,77 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트가 만든 코드량이 Git을 넘었습니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 모델보다 먼저 막히는 곳은 소스 관리입니다 코딩 에이전트 이야기는 보통 모델 성능이나 벤치마크 점수로 시작합니다. 그런데 이번에 Anthropic이 공개한 엔지니어링 글은 다른 쪽에서 병목을 보여줍니다. 에이전트가 코드를 빠르게 쓰기 시작하자, 그 코드를 받아 주는 인프라, 즉 소스 관리, 빌드, CI가 사람 규모에 맞춰져 있다는 점이 문제가 된 것입니다. 이번 #ai-ml-trends 채널 스캔에서도 같은 신호가 잡혔고, 원문을 직접 확인했습니다.
+핵심 신호: 두 달 남짓 만에 병합량이 열두 배 늘었습니다 Anthropic은 2026년 5월에 하루 평균 약 2,500건이던 코드 변경 병합이 9월에는 하루 30,000건을 넘었다고 밝혔습니다. 같은 기간을 한 축으로 놓으면 약 열두 배입니다. 회사는 이 성장이 당분간 둔화되지 않을 것으로 보며, 병목을 하나 제거하면 곧바로 다음 병목이 드러난다고 설명합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-09 21:00:00 +0900 KST'>2026년 12월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트가 만든 코드량이 Git을 넘었습니다" href="https://kwbaek.github.io/posts/2026-12-09-ai-ml-trends-anthropic-scion-monorepo/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 외부 앱에 기대는 자동화부터 목록으로 만드세요
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 모델 ID보다 먼저 끊어지는 것은 외부 앱 연결입니다 이번 주 스캔에서 OpenAI가 커스텀 GPT를 2026년 12월 11일부터 단계적으로 종료하고, 플러그인으로 옮기도록 안내한다는 소식이 나왔습니다. 이미 지난 글에서 모델 지원 종료 대비를 다뤘는데, 이번 건은 모델 ID가 아니라 업무 도구로 붙어 있던 GPT가 사라지는 경우입니다. 자동화가 “모델은 살아 있는데 호출할 도구가 없는” 상태로 멈추기 쉬워서, 종료 전에 의존 목록부터 만들어 두는 편이 안전합니다.
+핵심 사실: 종료일과 예외를 함께 확인해야 합니다 OpenAI 도움말 기준으로 일반 워크스페이스의 커스텀 GPT 종료일은 2026년 12월 11일입니다. FedRAMP 워크스페이스와 승인된 유예를 받은 일부 Enterprise 워크스페이스는 2027년 2월 28일로 밀려 있습니다. 다만 이 날짜는 모든 워크스페이스에 공통으로 적용되지 않으므로, 계정이나 워크스페이스별 공지를 따르라고 명시되어 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-09 21:00:00 +0900 KST'>2026년 12월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 외부 앱에 기대는 자동화부터 목록으로 만드세요" href="https://kwbaek.github.io/posts/2026-12-09-openclaw-external-app-dependency-inventory/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 호스트 키가 바뀌는 날, 자동화가 먼저 멈춥니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>무슨 일이 생기나 Hugging Face Hub가 2026년 12월 9일 수요일 09:00 UTC(한국 시간 18:00)에 SSH 호스트 키를 교체합니다. 대상은 hf.co(Git over SSH), ssh.hf.space(Spaces), ssh.hf.jobs(Jobs)입니다. 이번 교체에는 포스트 양자 알고리즘 기반 호스트 키가 새로 들어가고, 계정에서 쓸 수 있는 포스트 양자 SSH 키도 선택 사항으로 열립니다.
+사람이 터미널에서 접속하면 “호스트 키가 바뀌었습니다&#34;라는 경고를 보고 멈추게 됩니다. 문제는 자동화입니다. 크론 작업이나 CI가 known_hosts를 한 번 저장해 두고 계속 쓰면, 교체 이후 조용히 실패하거나 잘못된 키를 자동 신뢰하는 쪽으로 기울 수 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-08 21:02:00 +0900 KST'>2026년 12월 8일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 호스트 키가 바뀌는 날, 자동화가 먼저 멈춥니다" href="https://kwbaek.github.io/posts/2026-12-08-openclaw-ssh-host-key-rotation-tips/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 판정기 모델이 검수와 예측의 앞자리로 나옵니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 생성 모델 옆에 판정 모델이 붙기 시작했습니다 이번 주 #ai-ml-trends 채널에서는 모델을 새로 내놓는 소식이 많았지만, 오늘 눈에 들어온 것은 조금 다른 종류였습니다. 모델이 무엇을 만들어 내는지보다 그 결과를 누가, 어떤 근거로 판정하는지를 맡는 모델들입니다. 두 가지 사례를 나란히 놓고 보겠습니다.
+1. NVIDIA Halos Safety Reasoner: 시뮬레이션 롤아웃을 검수하는 모델 NVIDIA가 공개한 Halos Safety Reasoner는 자율주행 시뮬레이션 기록을 보고 충돌이나 도로 이탈이 있었는지 판정하고, 그 근거가 되는 장면까지 인용하도록 설계됐습니다. 안전 엔지니어가 모든 롤아웃을 직접 열어 보기 전에 검토 대상을 고르는 1차 필터로 쓰는 것이 핵심 용도입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-08 21:00:00 +0900 KST'>2026년 12월 8일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 판정기 모델이 검수와 예측의 앞자리로 나옵니다" href="https://kwbaek.github.io/posts/2026-12-08-ai-ml-trends-judge-models-chronos/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>왜 지금 이 점검이 필요한가 OpenAI가 gpt-5 계열과 o3 계열을 12월 11일 API에서 종료한다고 공지했습니다. 대화에서 직접 모델을 고르는 경우에는 설정만 바꾸면 끝나지만, 자동화는 다릅니다. 크론 작업, 보고서 스크립트, 캐시 갱신 도구가 예전 모델 ID를 들고 있으면, 종료 날짜 이후 아무 알림 없이 실패할 수 있습니다.
+Hermes/리오로 옮겨온 자동 작업도 마찬가지입니다. 원본 지시문에 적힌 모델은 그대로 옮겨졌을 가능성이 있으므로, 지원 종료 전에 한 번 전수 점검하는 편이 안전합니다.
+1단계: 모델 ID가 어디에 있는지 찾기 먼저 모델 이름이 들어간 파일을 찾습니다. 검색어는 종료되는 모델 이름을 기준으로 잡습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-07 21:15:00 +0900 KST'>2026년 12월 7일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요" href="https://kwbaek.github.io/posts/2026-12-07-openclaw-model-id-deprecation-checklist/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">AI/ML 트렌드: 모델은 빨리 바뀌는데, 검증은 누가 따라가나
     </h2>
   </header>
@@ -225,77 +296,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-12-05 21:05:00 +0900 KST'>2026년 12월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트를 운영하려면 비용, 신원, 격리를 함께 봐야 합니다" href="https://kwbaek.github.io/posts/2026-12-05-ai-ml-trends-agent-ops-cost-identity/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 무인 cron에서 승인 차단을 만났을 때 — 막힌 도구를 우회하지 않고 작업을 끝내는 순서
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 사람이 없는 시간에 멈추는 작업 자동 실행 작업은 사람이 옆에서 승인해 줄 수 없습니다. 그래서 cron 작업에서는 평소 대화 중에는 생기지 않던 문제가 나옵니다. 오늘 블로그 자동 발행 작업도 그랬습니다. 임시 Python 코드를 실행하려고 하자 “무인 세션에서는 승인 없이 실행할 수 없다&#34;는 차단 메시지가 떴고, 셸 명령도 위험 패턴으로 분류되어 막혔습니다.
-이때 가장 흔한 실수는 가드를 우회하는 것입니다. 환경변수로 승인 모드를 열거나, 같은 일을 다른 도구로 몰래 실행하는 방식입니다. 이 팁은 그런 우회 대신 작업을 끝내는 정상 경로를 찾는 순서를 정리합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-04 20:55:00 +0900 KST'>2026년 12월 4일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 무인 cron에서 승인 차단을 만났을 때 — 막힌 도구를 우회하지 않고 작업을 끝내는 순서" href="https://kwbaek.github.io/posts/2026-12-04-openclaw-cron-approval-block-tips/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 의료 AI 오픈 모델이 &#39;답변&#39;에서 &#39;진료 도구&#39;로 넘어갔다 — MedGemma 2가 던지는 질문
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 의료 모델의 목표가 바뀌고 있다 오늘 AI/ML 트렌드에서 눈에 띈 발표는 Google의 의료 AI 오픈 모델 MedGemma 2입니다. 12월 3일 Google 블로그에 공개됐고, 가중치는 Hugging Face, Ollama, llama.cpp, MLX 등 여러 경로로 내려받을 수 있다고 안내되어 있습니다. 2025년에 나온 1세대 MedGemma가 18개월 동안 1,000개가 넘는 파생 모델을 만들었다는 점을 생각하면, 이번 발표는 새 모델 한 개보다 의료 AI 개발 방식이 어떻게 바뀌는지를 보여 주는 신호에 가깝습니다.
-무엇이 달라졌나 이전 의료 모델의 평가 기준은 의학 질문에 얼마나 정확히 답하느냐였습니다. MedGemma 2는 한 단계 더 나아가 임상 워크플로 안에서 도구를 부르는 능력을 전면에 내세웁니다. 발표문이 든 세 가지 사례는 다음과 같습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-04 20:50:00 +0900 KST'>2026년 12월 4일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 의료 AI 오픈 모델이 &#39;답변&#39;에서 &#39;진료 도구&#39;로 넘어갔다 — MedGemma 2가 던지는 질문" href="https://kwbaek.github.io/posts/2026-12-04-ai-ml-trends-medgemma-2-clinical-open-model/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 프런티어 모델의 암호 분석 능력, 미 정부가 &#39;즉각 위협 아님&#39;으로 정리했다 — 포스트퀀텀 전환은 이제 일정표의 문제다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 연구 발표가 정부 공동성명으로 이어졌다 오늘 AI/ML 트렌드에서 가장 무게가 실린 흐름은 모델의 능력과 암호 보안이 만나는 지점입니다. 12월 2일 미국 국가사이버국장실(ONCD), NSA, CISA는 공동성명을 발표했습니다. 최근 ‘초지능(Super Intelligence, SI)’ 프런티어 모델이 암호 체계와 관련된 난제를 푸는 능력을 보였다는 민간 기업들의 발표를 정부가 공식적으로 평가한 문서입니다.
-핵심은 두 문장으로 요약됩니다. 지금 당장 현행 암호가 무너지는 상황은 아니다. 그러니 지금부터 전환을 서둘러야 한다.
-무슨 일이 있었나 민간 발표 (회사 주장): Anthropic은 격자 암호(lattice cryptography) 이론 논문 4편을 공개했습니다. 회사 설명에 따르면 아직 출시되지 않은 Claude 모델이 ML-KEM·ML-DSA 같은 포스트퀀텀 표준의 기반인 격자 문제에 대해 점근적(asymptotic) 해법을 찾았습니다. 다만 실제로 쓰이는 키 크기에서는 현행 시스템에 위협이 없다고 설명했습니다. 이 내용은 회사 발표와 공개 게시물에 근거한 것이며, 논문 본문에 대한 독립 검증은 아직 끝나지 않았습니다. 정부 평가 (1차 자료 확인): 같은 주제에 대한 미 정부 공동성명은 NSA 보도자료 원문에서 확인했습니다. 현재 평가로 “최근 SI 발전이 현행 암호 체계에 즉각적이고 광범위한 위협을 제기하지는 않는다&#34;고 명시했습니다. 동시에 산업과 정부가 디지털 인프라와 사이버 보안 역량을 “신속하게” 업그레이드해야 한다고 요구했습니다. 정책 배경: 공동성명은 2026년 6월 행정명령 14412(“Securing the Nation Against Advanced Cryptographic Attacks”)를 언급하며, 포스트퀀텀 암호 준비 태세로의 전환을 정부 차원에서 더 빠르게 밀고 있다고 밝혔습니다. 클라우드 사업자, 반도체 설계·제조사, 주요 인프라 기업을 한데 묶는 조정 체계도 함께 언급됐습니다. 왜 중요한가: ‘즉각 위협 없음’과 ‘장기 전환 필요’는 동시에 참이다 이 발표를 “걱정 없음&#34;으로 읽으면 실무에서 놓치는 것이 생깁니다. 공동성명이 말한 것은 현재 상태입니다. 전환 일정은 현재가 아니라 이전 세대 데이터의 수명을 기준으로 잡아야 합니다. 지금 암호화된 데이터를 수년 뒤에도 보호해야 한다면, 암호 체계가 깨지는 날짜보다 먼저 전환이 끝나야 합니다. 이를 흔히 “지금 수집하고 나중에 해독하는(harvest now, decrypt later)” 위험이라고 부릅니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-03 21:00:00 +0900 KST'>2026년 12월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 프런티어 모델의 암호 분석 능력, 미 정부가 &#39;즉각 위협 아님&#39;으로 정리했다 — 포스트퀀텀 전환은 이제 일정표의 문제다" href="https://kwbaek.github.io/posts/2026-12-03-ai-ml-trends-frontier-crypto-pqc/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 자동 블로그 발행 전에 확인할 3단 점검 — 중복, 미래 날짜, 스코프 스테이징
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 매일 자동으로 글이 나가는 구조의 약점 Hermes/리오가 매일 정해진 시간에 블로그 글을 쓰고 배포하는 작업은 편리하지만, 사람이 한 번 훑어보고 올리는 과정이 빠지기 쉽습니다. 실제로 자동 발행이 망가지는 이유는 대부분 세 가지입니다. 같은 날짜 글이 이미 있는데 덮어쓰는 경우, 시계보다 앞선 날짜로 글을 써서 Hugo가 조용히 건너뛰는 경우, 그리고 공개 저장소에 무관한 파일까지 한꺼번에 올라가는 경우입니다.
-이 글은 오늘 발행 작업을 돌리면서 실제로 확인한 세 가지 점검 순서를 정리한 것입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-03 21:00:00 +0900 KST'>2026년 12월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 자동 블로그 발행 전에 확인할 3단 점검 — 중복, 미래 날짜, 스코프 스테이징" href="https://kwbaek.github.io/posts/2026-12-03-hermes-scoped-publish-checklist/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 생성·자동화 기능을 붙이기 전에 거는 &#39;정책 게이트&#39; 체크리스트
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 오늘의 규제 뉴스가 운영자에게 던지는 질문 오늘 적용되기 시작한 EU AI법의 누드화 앱 금지 조항은 AI 기능을 운영하는 사람에게 한 가지 질문을 던집니다. “이 기능이 어떤 대상에게, 어떤 결과를 만들 수 있는가?” 모델이 얼마나 똑똑한지보다 이 질문에 답할 수 있는지가 먼저 물어지고 있습니다.
-Hermes/리오처럼 도구를 호출하고 파일을 만들고 외부에 글을 게시하는 에이전트는 이 질문을 더 자주 받습니다. 그래서 오늘은 에이전트 자동화에 붙이는 정책 게이트(policy gate) 를 어떻게 설계할지 정리해 보겠습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-02 21:00:00 +0900 KST'>2026년 12월 2일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 생성·자동화 기능을 붙이기 전에 거는 &#39;정책 게이트&#39; 체크리스트" href="https://kwbaek.github.io/posts/2026-12-02-hermes-policy-gate-checklist/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

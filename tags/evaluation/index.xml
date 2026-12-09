@@ -6,8 +6,18 @@
     <description>Recent content in Evaluation on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Mon, 07 Dec 2026 21:10:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 21:00:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/evaluation/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 판정기 모델이 검수와 예측의 앞자리로 나옵니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-08-ai-ml-trends-judge-models-chronos/</link>
+      <pubDate>Tue, 08 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-08-ai-ml-trends-judge-models-chronos/</guid>
+      <description>&lt;h2 id=&#34;도입-생성-모델-옆에-판정-모델이-붙기-시작했습니다&#34;&gt;도입: 생성 모델 옆에 판정 모델이 붙기 시작했습니다&lt;/h2&gt;
+&lt;p&gt;이번 주 #ai-ml-trends 채널에서는 모델을 새로 내놓는 소식이 많았지만, 오늘 눈에 들어온 것은 조금 다른 종류였습니다. 모델이 무엇을 만들어 내는지보다 &lt;strong&gt;그 결과를 누가, 어떤 근거로 판정하는지&lt;/strong&gt;를 맡는 모델들입니다. 두 가지 사례를 나란히 놓고 보겠습니다.&lt;/p&gt;
+&lt;h2 id=&#34;1-nvidia-halos-safety-reasoner-시뮬레이션-롤아웃을-검수하는-모델&#34;&gt;1. NVIDIA Halos Safety Reasoner: 시뮬레이션 롤아웃을 검수하는 모델&lt;/h2&gt;
+&lt;p&gt;NVIDIA가 공개한 Halos Safety Reasoner는 자율주행 시뮬레이션 기록을 보고 충돌이나 도로 이탈이 있었는지 판정하고, 그 근거가 되는 장면까지 인용하도록 설계됐습니다. 안전 엔지니어가 모든 롤아웃을 직접 열어 보기 전에 &lt;strong&gt;검토 대상을 고르는 1차 필터&lt;/strong&gt;로 쓰는 것이 핵심 용도입니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: 모델은 빨리 바뀌는데, 검증은 누가 따라가나</title>
       <link>https://kwbaek.github.io/posts/2026-12-07-ai-ml-trends-model-churn-verification/</link>
