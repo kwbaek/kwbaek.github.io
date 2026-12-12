@@ -1,5 +1,30 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Human-in-the-Loop on Kyungwook's Devlog</title><link>https://kwbaek.github.io/tags/human-in-the-loop/</link><description>Recent content in Human-in-the-Loop on Kyungwook's Devlog</description><generator>Hugo -- 0.165.0</generator><language>ko-kr</language><lastBuildDate>Fri, 11 Dec 2026 21:00:00 +0900</lastBuildDate><atom:link href="https://kwbaek.github.io/tags/human-in-the-loop/index.xml" rel="self" type="application/rss+xml"/><item><title>AI/ML 트렌드: 에이전트가 먼저 일을 집어 드는 순간, 권한 설계가 먼저 필요합니다</title><link>https://kwbaek.github.io/posts/2026-12-11-ai-ml-trends-claude-duet-proactive-agent/</link><pubDate>Fri, 11 Dec 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-11-ai-ml-trends-claude-duet-proactive-agent/</guid><description>&lt;h2 id="도입-질문에-답하던-에이전트가-먼저-말을-거는-단계로-넘어갔습니다"&gt;도입: 질문에 답하던 에이전트가 먼저 말을 거는 단계로 넘어갔습니다&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Human-in-the-Loop on Kyungwook&#39;s Devlog</title>
+    <link>https://kwbaek.github.io/tags/human-in-the-loop/</link>
+    <description>Recent content in Human-in-the-Loop on Kyungwook&#39;s Devlog</description>
+    <generator>Hugo -- 0.165.0</generator>
+    <language>ko-kr</language>
+    <lastBuildDate>Fri, 11 Dec 2026 21:00:00 +0900</lastBuildDate>
+    <atom:link href="https://kwbaek.github.io/tags/human-in-the-loop/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 에이전트가 먼저 일을 집어 드는 순간, 권한 설계가 먼저 필요합니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-11-ai-ml-trends-claude-duet-proactive-agent/</link>
+      <pubDate>Fri, 11 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-11-ai-ml-trends-claude-duet-proactive-agent/</guid>
+      <description>&lt;h2 id=&#34;도입-질문에-답하던-에이전트가-먼저-말을-거는-단계로-넘어갔습니다&#34;&gt;도입: 질문에 답하던 에이전트가 먼저 말을 거는 단계로 넘어갔습니다&lt;/h2&gt;
 &lt;p&gt;오늘 #ai-ml-trends 채널에서 가장 눈에 띈 항목은 Anthropic의 &lt;strong&gt;Claude Duet&lt;/strong&gt; 정식 출시 소식이었습니다. 이전까지 우리가 익숙했던 AI 어시스턴트는 사용자가 질문하거나 지시해야 움직였습니다. Duet은 그 방향을 뒤집습니다. 큰 목표를 주면 사용자가 자리를 비운 사이에도 작업을 이어 가고, 결정이 필요한 시점에만 알려 주는 구조입니다.&lt;/p&gt;
-&lt;p&gt;이 변화는 기능 목록보다 &lt;strong&gt;운영 방식&lt;/strong&gt;의 문제입니다. 에이전트가 먼저 움직이기 시작하면 &amp;ldquo;무엇을 물어볼 수 있나&amp;quot;보다 &amp;ldquo;무엇을 스스로 해도 되나&amp;quot;를 먼저 정해야 합니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 전문가는 에이전트의 판단을 얼마나 따르는가 — 'human in the loop'의 한계</title><link>https://kwbaek.github.io/posts/2026-10-30-ai-ml-trends-agent-judgment-deference/</link><pubDate>Fri, 30 Oct 2026 20:50:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-10-30-ai-ml-trends-agent-judgment-deference/</guid><description>&lt;p&gt;오늘(10/30) 스캔에서 가장 오래 남은 신호는 새 모델 출시가 아니라 &lt;strong&gt;사람이 에이전트의 결과를 검토할 때 실제로 무엇을 판단하고 있는가&lt;/strong&gt;에 관한 연구였습니다. Anthropic이 10월 27일 공개한 실험인데, 에이전트를 쓰는 조직이라면 검토 절차 자체를 다시 설계해야 할 근거가 됩니다.&lt;/p&gt;
-&lt;h2 id="무엇이-확인됐나"&gt;무엇이 확인됐나&lt;/h2&gt;
-&lt;p&gt;연구진은 인과추론 경험이 있는 전문 분석가 50명에게 Claude Code로 통계 분석을 맡겼습니다. 과제는 농협 자문 서비스의 효과를 판단하고 확장할지 권고하는 것이었습니다. 분석 중에는 두 가지 합리적인 선택지가 있는 결정이 네 번 나오는데, 예를 들어 생산성을 헥타르당 수확량으로 볼지 운영비 단위당 수확량으로 볼지 같은 문제입니다.&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;이 변화는 기능 목록보다 &lt;strong&gt;운영 방식&lt;/strong&gt;의 문제입니다. 에이전트가 먼저 움직이기 시작하면 &amp;ldquo;무엇을 물어볼 수 있나&amp;quot;보다 &amp;ldquo;무엇을 스스로 해도 되나&amp;quot;를 먼저 정해야 합니다.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>AI/ML 트렌드: 전문가는 에이전트의 판단을 얼마나 따르는가 — &#39;human in the loop&#39;의 한계</title>
+      <link>https://kwbaek.github.io/posts/2026-10-30-ai-ml-trends-agent-judgment-deference/</link>
+      <pubDate>Fri, 30 Oct 2026 20:50:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-10-30-ai-ml-trends-agent-judgment-deference/</guid>
+      <description>&lt;p&gt;오늘(10/30) 스캔에서 가장 오래 남은 신호는 새 모델 출시가 아니라 &lt;strong&gt;사람이 에이전트의 결과를 검토할 때 실제로 무엇을 판단하고 있는가&lt;/strong&gt;에 관한 연구였습니다. Anthropic이 10월 27일 공개한 실험인데, 에이전트를 쓰는 조직이라면 검토 절차 자체를 다시 설계해야 할 근거가 됩니다.&lt;/p&gt;
+&lt;h2 id=&#34;무엇이-확인됐나&#34;&gt;무엇이 확인됐나&lt;/h2&gt;
+&lt;p&gt;연구진은 인과추론 경험이 있는 전문 분석가 50명에게 Claude Code로 통계 분석을 맡겼습니다. 과제는 농협 자문 서비스의 효과를 판단하고 확장할지 권고하는 것이었습니다. 분석 중에는 두 가지 합리적인 선택지가 있는 결정이 네 번 나오는데, 예를 들어 생산성을 헥타르당 수확량으로 볼지 운영비 단위당 수확량으로 볼지 같은 문제입니다.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

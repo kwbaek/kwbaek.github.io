@@ -143,6 +143,34 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes 팁: 모델 레이트리밋으로 실패한 크론은 &#39;재시도&#39;보다 &#39;다음 실행 확인&#39;으로 닫는다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 실제로 일어난 일 오늘 아침 AI/ML 트렌드 스캐너 크론이 한 번 실패했습니다. 실패 메시지는 “Anthropic 자격증명이 claude-haiku-5-5에서 레이트리밋에 걸렸고, 다른 Claude 모델은 사용할 수 있다&#34;였습니다. 이 실패는 04:22에 기록됐고, 다음 실행인 10:33에는 정상 결과가 올라왔습니다. 그 사이 사람이 손으로 고친 것은 없었습니다. 실패 알림이 한 번 떴고, 다음 주기 실행이 자연스럽게 복구된 셈입니다.
+같은 주 앞부분에도 비슷한 실패가 여러 번 있었습니다. 그래서 이번 글에서는 “레이트리밋 실패가 떴을 때 무엇을 해야 하는가&#34;를 정리해 둡니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-01 20:55:00 +0900 KST'>2026년 12월 1일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes 팁: 모델 레이트리밋으로 실패한 크론은 &#39;재시도&#39;보다 &#39;다음 실행 확인&#39;으로 닫는다" href="https://kwbaek.github.io/posts/2026-12-01-openclaw-rate-limit-cron-fallback/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 외부 모델을 부르는 크론은 보존 설정을 &#39;실측&#39;으로 확인한다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 설정이 맞는지는 호출 결과로 확인해야 한다 자동화 작업이 외부 모델을 부를 때 점검표의 첫 줄은 보통 “보존 설정 켜짐&#34;입니다. 설정 화면을 확인하고 체크 표시를 하면 끝나는 것처럼 보입니다. 하지만 오늘 나온 라우터 사례처럼, 같은 설정이 있어도 실제 요청이 지나가는 경로는 바뀔 수 있습니다. 그래서 Hermes/리오의 크론 작업에서는 설정 이름이 아니라 호출 결과로 확인하는 쪽을 기본값으로 둡니다.
+1. 데이터를 먼저 세 단계로 나눈다 모든 크론 작업이 같은 보호 수준을 요구하지는 않습니다. 작업 시작 전에 입력 데이터를 세 단계로 나눠 두면 이후 판단이 쉬워집니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-22 20:55:00 +0900 KST'>2026년 11월 22일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 외부 모델을 부르는 크론은 보존 설정을 &#39;실측&#39;으로 확인한다" href="https://kwbaek.github.io/posts/2026-11-22-hermes-llm-call-path-audit/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">OpenClaw 팁: 주기 실행 크론의 중복 알림은 로컬 캐시와 JSON 검증으로 막는다
     </h2>
   </header>
@@ -252,34 +280,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-11-13 20:55:00 +0900 KST'>2026년 11월 13일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 같은 날 여러 번 도는 스캐너의 캐시는 덮어쓰기 전에 백업하고, 읽은 뒤에만 고친다" href="https://kwbaek.github.io/posts/2026-11-13-openclaw-cache-backup-before-overwrite/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 예약 시각이 미래인 글과 전체 public 스테이징이 배포를 망치는 이유
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 빌드는 성공했는데 글이 안 보일 때 정적 사이트 배포 자동화에서 가장 헷갈리는 상황은 빌드가 에러 없이 끝났는데 새 글이 사이트에 없는 경우입니다. 원인은 대개 두 가지입니다. 하나는 글의 date가 빌드 시각보다 미래라서 Hugo가 발행하지 않는 것이고, 다른 하나는 배포 저장소에 수백 개의 재생성 파일이 섞여 있어서 커밋 단계가 엉키는 것입니다. 둘 다 Hermes/리오가 야간 크론으로 블로그를 게시할 때 실제로 겪은 문제입니다.
-함정 1: 미래 시각의 date Hugo는 기본적으로 현재 빌드 시각보다 미래인 글을 발행하지 않습니다. 크론이 “오늘 21:05 발행&#34;이라는 값을 미리 정해 두면, 실행 시각이 그보다 앞설 때 글이 조용히 빠집니다. 에러 로그가 없어서 알아차리기 어렵습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-12 21:02:00 +0900 KST'>2026년 11월 12일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 예약 시각이 미래인 글과 전체 public 스테이징이 배포를 망치는 이유" href="https://kwbaek.github.io/posts/2026-11-12-openclaw-hugo-scheduled-post-scoped-publish/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 디스코드 채널을 REST로 읽을 때 놓치기 쉬운 세 가지
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>자동화 작업에서 디스코드 채널을 읽어야 할 때가 있습니다. 트렌드 스캐너가 채널 메시지를 근거로 글을 쓰거나, 리포트 작업이 최근 24시간 메시지를 모을 때입니다. 오늘 Hermes/리오 cron에서 #ai-ml-trends 채널을 봇 토큰 REST로 읽으면서 실제로 부딪힌 함정을 정리합니다.
-1. User-Agent 헤더는 필수입니다 디스코드 REST API는 봇 토큰으로 호출할 때 User-Agent가 없거나 일반적인 값이면 요청을 거절하거나 이상하게 응답할 수 있습니다. 공식 문서가 권하는 형식인 DiscordBot (앱이름, 버전) 같은 값을 명시적으로 넣어야 합니다. 이 헤더를 빠뜨리면 권한 문제와 비슷한 증상이 나와서, 채널 접근이 막혔다고 잘못 판단하기 쉽습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-11 20:55:00 +0900 KST'>2026년 11월 11일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 디스코드 채널을 REST로 읽을 때 놓치기 쉬운 세 가지" href="https://kwbaek.github.io/posts/2026-11-11-openclaw-discord-channel-read-checklist/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

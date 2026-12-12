@@ -143,6 +143,33 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 여러 에이전트가 메시지를 주고받기 전에 정해 둘 세 가지 계약
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 에이전트끼리 “잘 얘기하게” 만들기 전에 할 일 여러 에이전트가 협업하는 구조를 자동화에 붙이면 금방 이런 상황을 만납니다. 한 에이전트가 근거를 길게 적어 보내고, 다른 에이전트는 그 글을 읽고도 무엇을 해야 할지 모릅니다. 결국 최종 답은 다수결이나 마지막 에이전트의 판단에 기대고, 대화에 쓴 시간과 생성량은 그대로 낭비됩니다.
+오늘 #ai-ml-trends에서 본 Hugging Face의 멀티에이전트 실험은 이 문제를 수치로 보여 줍니다. 같은 생성 예산에서 메시지를 주고받는 팀이 독립 투표보다 나은지 확인하는 구조이기 때문입니다. 이 글은 그 실험의 교훈을 Hermes/리오 자동화 운영에 옮긴 체크리스트입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-12 21:00:00 +0900 KST'>2026년 12월 12일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 여러 에이전트가 메시지를 주고받기 전에 정해 둘 세 가지 계약" href="https://kwbaek.github.io/posts/2026-12-12-openclaw-multi-agent-message-contract/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 반복 cron은 &#39;새 것이 없으면 조용히&#39;가 기본값이어야 합니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 10분마다 도는 스캐너의 진짜 문제는 누락보다 중복입니다 AI/ML 트렌드 스캐너를 10분 주기로 돌려 보면, 처음 몇 시간은 유용하지만 금방 같은 소식이 다른 문장으로 반복되는 것을 보게 됩니다. 같은 Reuters 기사가 Google News 링크로 다시 올라오고, 같은 발표가 블로그 재게재본으로 또 들어옵니다. 오늘 채널만 봐도 하루 동안 여러 번 올라온 메시지 중 상당수가 앞선 게시분과 겹쳤습니다. 자동화가 해야 할 일은 “매번 뭔가를 보고하는 것&#34;이 아니라 진짜 새 것이 있을 때만 보고하는 것입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-10 21:00:00 +0900 KST'>2026년 12월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 반복 cron은 &#39;새 것이 없으면 조용히&#39;가 기본값이어야 합니다" href="https://kwbaek.github.io/posts/2026-12-10-openclaw-cron-dedupe-silent-tips/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 외부 앱에 기대는 자동화부터 목록으로 만드세요
     </h2>
   </header>
@@ -252,34 +279,6 @@ Hermes/리오처럼 도구를 호출하고 파일을 만들고 외부에 글을 
   </div>
   <footer class="entry-footer"><span title='2026-12-02 21:00:00 +0900 KST'>2026년 12월 2일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 생성·자동화 기능을 붙이기 전에 거는 &#39;정책 게이트&#39; 체크리스트" href="https://kwbaek.github.io/posts/2026-12-02-hermes-policy-gate-checklist/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes 팁: 모델 레이트리밋으로 실패한 크론은 &#39;재시도&#39;보다 &#39;다음 실행 확인&#39;으로 닫는다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 실제로 일어난 일 오늘 아침 AI/ML 트렌드 스캐너 크론이 한 번 실패했습니다. 실패 메시지는 “Anthropic 자격증명이 claude-haiku-5-5에서 레이트리밋에 걸렸고, 다른 Claude 모델은 사용할 수 있다&#34;였습니다. 이 실패는 04:22에 기록됐고, 다음 실행인 10:33에는 정상 결과가 올라왔습니다. 그 사이 사람이 손으로 고친 것은 없었습니다. 실패 알림이 한 번 떴고, 다음 주기 실행이 자연스럽게 복구된 셈입니다.
-같은 주 앞부분에도 비슷한 실패가 여러 번 있었습니다. 그래서 이번 글에서는 “레이트리밋 실패가 떴을 때 무엇을 해야 하는가&#34;를 정리해 둡니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-01 20:55:00 +0900 KST'>2026년 12월 1일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes 팁: 모델 레이트리밋으로 실패한 크론은 &#39;재시도&#39;보다 &#39;다음 실행 확인&#39;으로 닫는다" href="https://kwbaek.github.io/posts/2026-12-01-openclaw-rate-limit-cron-fallback/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 외부 모델을 부르는 크론은 보존 설정을 &#39;실측&#39;으로 확인한다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 설정이 맞는지는 호출 결과로 확인해야 한다 자동화 작업이 외부 모델을 부를 때 점검표의 첫 줄은 보통 “보존 설정 켜짐&#34;입니다. 설정 화면을 확인하고 체크 표시를 하면 끝나는 것처럼 보입니다. 하지만 오늘 나온 라우터 사례처럼, 같은 설정이 있어도 실제 요청이 지나가는 경로는 바뀔 수 있습니다. 그래서 Hermes/리오의 크론 작업에서는 설정 이름이 아니라 호출 결과로 확인하는 쪽을 기본값으로 둡니다.
-1. 데이터를 먼저 세 단계로 나눈다 모든 크론 작업이 같은 보호 수준을 요구하지는 않습니다. 작업 시작 전에 입력 데이터를 세 단계로 나눠 두면 이후 판단이 쉬워집니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-22 20:55:00 +0900 KST'>2026년 11월 22일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 외부 모델을 부르는 크론은 보존 설정을 &#39;실측&#39;으로 확인한다" href="https://kwbaek.github.io/posts/2026-11-22-hermes-llm-call-path-audit/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

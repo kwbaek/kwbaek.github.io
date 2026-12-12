@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Oauth on Kyungwook&#39;s Devlog</title>
+    <link>https://kwbaek.github.io/tags/oauth/</link>
+    <description>Recent content in Oauth on Kyungwook&#39;s Devlog</description>
+    <generator>Hugo -- 0.165.0</generator>
+    <language>ko-kr</language>
+    <lastBuildDate>Thu, 10 Dec 2026 21:00:00 +0900</lastBuildDate>
+    <atom:link href="https://kwbaek.github.io/tags/oauth/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 에이전트에게 공유 API 키 대신 자기 자격증명을 줍니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-10-ai-ml-trends-agent-workload-authorization/</link>
+      <pubDate>Thu, 10 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-10-ai-ml-trends-agent-workload-authorization/</guid>
+      <description>&lt;h2 id=&#34;도입-에이전트가-여러-명분을-쓰기-시작하면-인증-모델이-먼저-깨집니다&#34;&gt;도입: 에이전트가 여러 명분을 쓰기 시작하면 인증 모델이 먼저 깨집니다&lt;/h2&gt;
+&lt;p&gt;오늘 #ai-ml-trends 채널에서 가장 실무적인 신호는 모델 성능이 아니라 &lt;strong&gt;에이전트가 시스템에 접근하는 방식&lt;/strong&gt;이었습니다. Anthropic이 12월 8일 공개한 Workload Authorization Grant(WAG)는 에이전트마다 자기 자격증명을 주고, 그 흔적을 추적할 수 있게 만드는 개방형 표준 초안입니다. 이 글에서는 무엇이 바뀌는지, 어디까지가 실제 출시 상태인지 나눠서 보겠습니다.&lt;/p&gt;
+&lt;h2 id=&#34;핵심-사실-문제는-사람-로그인을-가정한-인증-구조입니다&#34;&gt;핵심 사실: 문제는 사람 로그인을 가정한 인증 구조입니다&lt;/h2&gt;
+&lt;p&gt;지금까지의 인증은 요청 뒤에 사람이 있다고 가정하는 경우가 많았습니다. 한 사람을 대신해 움직이는 에이전트라면 그 사람의 로그인을 빌려 써도 어느 정도 설명이 됩니다. 하지만 팀이나 조직 단위로 일하는 에이전트는 대개 &lt;strong&gt;공유 API 키나 서비스 계정&lt;/strong&gt;에 기대게 됩니다. 발표문이 짚은 문제는 세 가지입니다.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

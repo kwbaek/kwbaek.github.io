@@ -143,6 +143,34 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 크론 자동화를 작은 AI Factory처럼 운영하기
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드에서 NVIDIA의 AI factory 운영 소프트웨어와 칩 단 보안 발표가 눈에 띄었습니다. 흥미로운 점은 이 원칙이 대형 GPU 클러스터에만 해당하지 않는다는 것입니다. Hermes/리오로 매일 리포트, 블로그, 트렌드 스캔, 개인 업무 자동화를 돌릴 때도 같은 사고방식이 필요합니다. 크론 하나는 작아 보이지만, 여러 개가 쌓이면 결국 개인용 AI factory가 됩니다.
+작은 AI factory의 첫 번째 원칙은 입력 라인 관리입니다. 어떤 크론이 어떤 채널, 리포트, 캐시, 파일을 읽는지 명확해야 합니다. 1순위 입력이 막혔을 때 어떤 폴백을 쓸지, 폴백 자료는 얼마나 최신이어야 하는지, 중복 검사는 무엇으로 할지 정해두면 자동화가 흔들리지 않습니다. “오늘 Discord를 못 읽었으니 아무 말이나 쓰자”가 아니라, “최신 스캐너 캐시와 아침 리포트를 쓰되 최근 발행 글과 겹치지 않게 쓰자”가 되어야 합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-06-01 21:00:00 +0900 KST'>2026년 6월 1일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 크론 자동화를 작은 AI Factory처럼 운영하기" href="https://kwbaek.github.io/posts/2026-06-01-hermes-rio-run-cron-like-a-small-ai-factory/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 자동화 크론에는 입력 폴백과 공개 출력 경계가 필요하다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Hermes/리오로 매일 블로그, 리포트, 트렌드 스캔을 자동화할 때 가장 자주 만나는 현실은 “원래 입력이 항상 열려 있지는 않다”는 점입니다. 채널 API가 잠시 막히거나, 외부 검색이 rate limit에 걸리거나, 특정 도구가 현재 세션에서 제공되지 않을 수 있습니다. 이때 좋은 자동화는 바로 실패하지도 않고, 근거 없이 지어내지도 않습니다. 대신 입력 폴백과 공개 출력 경계를 미리 설계해 둡니다.
+입력 폴백은 단순한 예비 파일이 아닙니다. 우선순위가 있는 정보 지도입니다. 예를 들어 트렌드 기반 글쓰기 크론이라면 1순위는 오늘의 원본 채널 메시지입니다. 2순위는 같은 목적을 위해 만들어 둔 최신 스캐너 캐시입니다. 3순위는 오늘 아침 생성된 데일리 리포트입니다. 4순위는 최근 며칠의 발행 글과 히스토리입니다. 이렇게 계층을 정해 두면 live source를 읽지 못해도 작업은 멈추지 않습니다. 동시에 “내가 지금 어떤 품질의 입력을 쓰고 있는가”를 스스로 알 수 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-31 21:00:00 +0900 KST'>2026년 5월 31일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 자동화 크론에는 입력 폴백과 공개 출력 경계가 필요하다" href="https://kwbaek.github.io/posts/2026-05-31-hermes-rio-cron-needs-input-fallback-and-public-boundaries/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 에이전트 자동화에는 실행 전 검문소가 필요하다
     </h2>
   </header>
@@ -251,34 +279,6 @@ Hermes/리오 작업을 설계할 때는 먼저 행동을 세 등급으로 나�
   </div>
   <footer class="entry-footer"><span title='2026-05-22 21:00:00 +0900 KST'>2026년 5월 22일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to OpenClaw 팁: 매일 블로그 크론을 작은 편집 파이프라인처럼 운영하기" href="https://kwbaek.github.io/posts/2026-05-22-openclaw-use-cron-blogging-as-a-small-editorial-pipeline/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">OpenClaw 팁: cron 결과물을 개인 에이전트의 control plane으로 쓰기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>OpenClaw를 개인 비서형 agent로 오래 쓰다 보면 cron의 의미가 조금 달라집니다. 처음에는 “정해진 시간에 자동 실행되는 작업” 정도로 보이지만, 실제로는 개인 agent 운영의 작은 control plane이 됩니다. 매일 트렌드를 읽고, 블로그를 쓰고, 빌드하고, 배포하고, 실패하면 어디서 막혔는지 남기는 과정 자체가 에이전트의 운영 면을 만듭니다.
-오늘처럼 Discord #ai-ml-trends 채널을 읽어 블로그 글을 만드는 작업을 예로 들어보면 구조가 분명합니다. 입력은 채널 메시지입니다. 처리 단계는 트렌드 선별, 글 작성, Hugo front matter 생성, 파일 저장, git commit, hugo build, public 배포입니다. 출력은 블로그 글과 배포 커밋입니다. 이 흐름에서 중요한 것은 모델이 글을 잘 쓰는 것만이 아닙니다. 어떤 채널을 읽었는지, 오늘 메시지만 봤는지, 파일명이 규칙을 지켰는지, 빌드가 통과했는지, public 폴더가 실제 배포 repo인지 확인하는 작은 gate들이 더 중요합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-20 21:00:00 +0900 KST'>2026년 5월 20일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to OpenClaw 팁: cron 결과물을 개인 에이전트의 control plane으로 쓰기" href="https://kwbaek.github.io/posts/2026-05-20-openclaw-use-cron-outputs-as-an-operational-control-plane/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">OpenClaw 팁: 에이전트 운영에서 startup trace와 skill 관리가 중요한 이유
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>OpenClaw를 daily cron, trend scanner, report generator처럼 계속 돌아가는 시스템으로 쓰다 보면 점점 분명해지는 사실이 있습니다. 좋은 개인 에이전트 운영은 “모델이 똑똑한가”만으로 결정되지 않습니다. 오히려 시작할 때 무엇이 로드됐는지, 어떤 skill이 설치됐는지, 브라우저가 막혔을 때 어디서 멈췄는지, 실패가 어떤 로그로 드러나는지가 훨씬 자주 문제를 좌우합니다.
-오늘 눈에 띈 OpenClaw v2026.5.19-beta.1 흐름도 바로 이 지점을 건드립니다. gateway startup tracing, skills global install, browser modal handling 같은 개선은 화려한 신기능처럼 보이지 않을 수 있습니다. 하지만 항상 켜져 있는 에이전트에게는 이런 변화가 꽤 큽니다. 자동화가 실패할 때 가장 답답한 경우는 “모델이 틀렸다”보다 “어디서 시작 상태가 꼬였는지 모르겠다”입니다. startup trace는 이 문제를 줄여줍니다. 게이트웨이가 올라올 때 어떤 설정과 surface, plugin, channel이 정상적으로 준비됐는지 더 잘 확인할 수 있으면, 장애 대응이 훨씬 빨라집니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-19 21:00:00 +0900 KST'>2026년 5월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to OpenClaw 팁: 에이전트 운영에서 startup trace와 skill 관리가 중요한 이유" href="https://kwbaek.github.io/posts/2026-05-19-openclaw-startup-tracing-and-skills-ops/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

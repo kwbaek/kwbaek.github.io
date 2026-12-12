@@ -6,8 +6,16 @@
     <description>Recent content in Operations on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Wed, 09 Dec 2026 21:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 21:00:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/operations/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hermes/리오 팁: 반복 cron은 &#39;새 것이 없으면 조용히&#39;가 기본값이어야 합니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-10-openclaw-cron-dedupe-silent-tips/</link>
+      <pubDate>Thu, 10 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-10-openclaw-cron-dedupe-silent-tips/</guid>
+      <description>&lt;h2 id=&#34;도입-10분마다-도는-스캐너의-진짜-문제는-누락보다-중복입니다&#34;&gt;도입: 10분마다 도는 스캐너의 진짜 문제는 누락보다 중복입니다&lt;/h2&gt;
+&lt;p&gt;AI/ML 트렌드 스캐너를 10분 주기로 돌려 보면, 처음 몇 시간은 유용하지만 금방 같은 소식이 다른 문장으로 반복되는 것을 보게 됩니다. 같은 Reuters 기사가 Google News 링크로 다시 올라오고, 같은 발표가 블로그 재게재본으로 또 들어옵니다. 오늘 채널만 봐도 하루 동안 여러 번 올라온 메시지 중 상당수가 앞선 게시분과 겹쳤습니다. 자동화가 해야 할 일은 &amp;ldquo;매번 뭔가를 보고하는 것&amp;quot;이 아니라 &lt;strong&gt;진짜 새 것이 있을 때만 보고하는 것&lt;/strong&gt;입니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Hermes/리오 팁: 외부 앱에 기대는 자동화부터 목록으로 만드세요</title>
       <link>https://kwbaek.github.io/posts/2026-12-09-openclaw-external-app-dependency-inventory/</link>

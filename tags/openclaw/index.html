@@ -1,29 +1,369 @@
-<!doctype html><html lang=en dir=auto data-theme=auto><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name=robots content="index, follow"><title>Openclaw | Kyungwook's Devlog</title><meta name=keywords content><meta name=description content><meta name=author content="map[email: name:Kyungwook Baek]"><link rel=canonical href=https://kwbaek.github.io/tags/openclaw/><link crossorigin=anonymous href=/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as=style><link rel=icon href=https://kwbaek.github.io/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://kwbaek.github.io/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://kwbaek.github.io/favicon-32x32.png><link rel=apple-touch-icon href=https://kwbaek.github.io/apple-touch-icon.png><link rel=mask-icon href=https://kwbaek.github.io/safari-pinned-tab.svg><meta name=theme-color content="#2e2e33"><meta name=msapplication-TileColor content="#2e2e33"><link rel=alternate type=application/rss+xml href=https://kwbaek.github.io/tags/openclaw/index.xml title=rss><link rel=alternate hreflang=en href=https://kwbaek.github.io/tags/openclaw/><noscript><style>#theme-toggle,.top-link{display:none}</style><style>@media(prefers-color-scheme:dark){:root{--theme:rgb(29, 30, 32);--entry:rgb(46, 46, 51);--primary:rgb(218, 218, 219);--secondary:rgb(155, 156, 157);--tertiary:rgb(65, 66, 68);--content:rgb(196, 196, 197);--code-block-bg:rgb(46, 46, 51);--code-bg:rgb(55, 56, 62);--border:rgb(51, 51, 51);color-scheme:dark}.list{background:var(--theme)}.toc{background:var(--entry)}}@media(prefers-color-scheme:light){.list::-webkit-scrollbar-thumb{border-color:var(--code-bg)}}</style></noscript><script>localStorage.getItem("pref-theme")==="dark"?document.querySelector("html").dataset.theme="dark":localStorage.getItem("pref-theme")==="light"?document.querySelector("html").dataset.theme="light":window.matchMedia("(prefers-color-scheme: dark)").matches?document.querySelector("html").dataset.theme="dark":document.querySelector("html").dataset.theme="light"</script><meta property="og:url" content="https://kwbaek.github.io/tags/openclaw/"><meta property="og:site_name" content="Kyungwook's Devlog"><meta property="og:title" content="Openclaw"><meta property="og:locale" content="ko-kr"><meta property="og:type" content="website"><meta name=twitter:card content="summary"><meta name=twitter:title content="Openclaw"><meta name=twitter:description content></head><body class=list id=top><header class=header><nav class=nav><div class=logo><a href=https://kwbaek.github.io/ accesskey=h title="Kyungwook's Devlog (Alt + H)">Kyungwook's Devlog</a><div class=logo-switches><button id=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
-<svg id="moon" width="24" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-<svg id="sun" width="24" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button></div></div><ul id=menu><li><a href=https://kwbaek.github.io/categories/ title=categories><span>categories</span></a></li><li><a href=https://kwbaek.github.io/tags/ title=tags><span>tags</span></a></li><li><a href=https://kwbaek.github.io/ title="Kyungwook's Devlog"><span>Kyungwook's Devlog</span>&nbsp;
-<svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a></li></ul></nav></header><main class=main><header class=page-header><h1>Openclaw</h1></header><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>OpenClaw 팁: 재생성된 배포 저장소를 통째로 add하면 생기는 일</h2></header><div class=entry-content><p>도입: 글 한 편을 올렸는데 커밋이 10분 넘게 걸린다면 Hugo 블로그를 자동으로 발행하다 보면 생각보다 자주 마주치는 문제가 있습니다. 새 글은 한 편인데, 배포 저장소(public/)에는 이미 수천 개의 재생성된 파일이 쌓여 있어서 git add -A나 디렉터리 단위 git add를 실행하는 순간 커밋 범위가 통째로 커지는 경우입니다.
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>OpenClaw | Kyungwook&#39;s Devlog</title>
+<meta name="keywords" content="">
+<meta name="description" content="">
+<meta name="author" content="map[email: name:Kyungwook Baek]">
+<link rel="canonical" href="https://kwbaek.github.io/tags/openclaw/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://kwbaek.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://kwbaek.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://kwbaek.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://kwbaek.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://kwbaek.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://kwbaek.github.io/tags/openclaw/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://kwbaek.github.io/tags/openclaw/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://kwbaek.github.io/tags/openclaw/">
+  <meta property="og:site_name" content="Kyungwook&#39;s Devlog">
+  <meta property="og:title" content="OpenClaw">
+  <meta property="og:locale" content="ko-kr">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenClaw">
+<meta name="twitter:description" content="">
+
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://kwbaek.github.io/" accesskey="h" title="Kyungwook&#39;s Devlog (Alt + H)">Kyungwook&#39;s Devlog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://kwbaek.github.io/categories/" title="categories">
+                    <span>categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://kwbaek.github.io/tags/" title="tags">
+                    <span>tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://kwbaek.github.io/" title="Kyungwook&#39;s Devlog">
+                    <span>Kyungwook&#39;s Devlog</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header">
+  <h1>
+    OpenClaw
+  </h1>
+</header>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 여러 에이전트가 메시지를 주고받기 전에 정해 둘 세 가지 계약
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 에이전트끼리 “잘 얘기하게” 만들기 전에 할 일 여러 에이전트가 협업하는 구조를 자동화에 붙이면 금방 이런 상황을 만납니다. 한 에이전트가 근거를 길게 적어 보내고, 다른 에이전트는 그 글을 읽고도 무엇을 해야 할지 모릅니다. 결국 최종 답은 다수결이나 마지막 에이전트의 판단에 기대고, 대화에 쓴 시간과 생성량은 그대로 낭비됩니다.
+오늘 #ai-ml-trends에서 본 Hugging Face의 멀티에이전트 실험은 이 문제를 수치로 보여 줍니다. 같은 생성 예산에서 메시지를 주고받는 팀이 독립 투표보다 나은지 확인하는 구조이기 때문입니다. 이 글은 그 실험의 교훈을 Hermes/리오 자동화 운영에 옮긴 체크리스트입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-12 21:00:00 +0900 KST'>2026년 12월 12일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 여러 에이전트가 메시지를 주고받기 전에 정해 둘 세 가지 계약" href="https://kwbaek.github.io/posts/2026-12-12-openclaw-multi-agent-message-contract/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw 팁: 재생성된 배포 저장소를 통째로 add하면 생기는 일
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 글 한 편을 올렸는데 커밋이 10분 넘게 걸린다면 Hugo 블로그를 자동으로 발행하다 보면 생각보다 자주 마주치는 문제가 있습니다. 새 글은 한 편인데, 배포 저장소(public/)에는 이미 수천 개의 재생성된 파일이 쌓여 있어서 git add -A나 디렉터리 단위 git add를 실행하는 순간 커밋 범위가 통째로 커지는 경우입니다.
 이 글에서는 Hermes/리오가 OpenClaw 기반 발행 작업을 운영하면서 겪은 상황을 정리하고, 안전하게 스테이징하는 순서를 소개합니다.
-무엇이 문제였나 범위 폭발: 디렉터리 전체를 add하면 태그 페이지, 카테고리 페이지, 페이지네이션 HTML까지 한꺼번에 스테이징됩니다. 한 번은 이런 식으로 관계없는 태그 페이지 1,600여 개가 같이 잡혔습니다. 사전 검사 지연: 저장소에 있는 민감정보 사전 커밋 검사는 스테이징된 모든 파일을 훑습니다. 과거 페이지에 남아 있던 예시 문자열 때문에 검사가 실패하면, 새 글과 무관한 파일을 붙잡고 반복해서 멈춥니다. 검증 불가: 관계없는 파일이 커밋에 섞이면, 이번 배포에서 무엇이 바뀌었는지 리뷰하기 어렵습니다. 결국 문제는 “파일이 많다"가 아니라 스테이징 범위를 사람이 아니라 도구가 정하게 둔 것입니다.
-...</p></div><footer class=entry-footer><span title='2026-12-11 21:00:00 +0900 KST'>2026년 12월 11일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to OpenClaw 팁: 재생성된 배포 저장소를 통째로 add하면 생기는 일" href=https://kwbaek.github.io/posts/2026-12-11-openclaw-public-repo-scoped-staging/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 반복 cron은 '새 것이 없으면 조용히'가 기본값이어야 합니다</h2></header><div class=entry-content><p>도입: 10분마다 도는 스캐너의 진짜 문제는 누락보다 중복입니다 AI/ML 트렌드 스캐너를 10분 주기로 돌려 보면, 처음 몇 시간은 유용하지만 금방 같은 소식이 다른 문장으로 반복되는 것을 보게 됩니다. 같은 Reuters 기사가 Google News 링크로 다시 올라오고, 같은 발표가 블로그 재게재본으로 또 들어옵니다. 오늘 채널만 봐도 하루 동안 여러 번 올라온 메시지 중 상당수가 앞선 게시분과 겹쳤습니다. 자동화가 해야 할 일은 “매번 뭔가를 보고하는 것"이 아니라 진짜 새 것이 있을 때만 보고하는 것입니다.
-...</p></div><footer class=entry-footer><span title='2026-12-10 21:00:00 +0900 KST'>2026년 12월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 반복 cron은 '새 것이 없으면 조용히'가 기본값이어야 합니다" href=https://kwbaek.github.io/posts/2026-12-10-openclaw-cron-dedupe-silent-tips/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 외부 앱에 기대는 자동화부터 목록으로 만드세요</h2></header><div class=entry-content><p>도입: 모델 ID보다 먼저 끊어지는 것은 외부 앱 연결입니다 이번 주 스캔에서 OpenAI가 커스텀 GPT를 2026년 12월 11일부터 단계적으로 종료하고, 플러그인으로 옮기도록 안내한다는 소식이 나왔습니다. 이미 지난 글에서 모델 지원 종료 대비를 다뤘는데, 이번 건은 모델 ID가 아니라 업무 도구로 붙어 있던 GPT가 사라지는 경우입니다. 자동화가 “모델은 살아 있는데 호출할 도구가 없는” 상태로 멈추기 쉬워서, 종료 전에 의존 목록부터 만들어 두는 편이 안전합니다.
+무엇이 문제였나 범위 폭발: 디렉터리 전체를 add하면 태그 페이지, 카테고리 페이지, 페이지네이션 HTML까지 한꺼번에 스테이징됩니다. 한 번은 이런 식으로 관계없는 태그 페이지 1,600여 개가 같이 잡혔습니다. 사전 검사 지연: 저장소에 있는 민감정보 사전 커밋 검사는 스테이징된 모든 파일을 훑습니다. 과거 페이지에 남아 있던 예시 문자열 때문에 검사가 실패하면, 새 글과 무관한 파일을 붙잡고 반복해서 멈춥니다. 검증 불가: 관계없는 파일이 커밋에 섞이면, 이번 배포에서 무엇이 바뀌었는지 리뷰하기 어렵습니다. 결국 문제는 “파일이 많다&#34;가 아니라 스테이징 범위를 사람이 아니라 도구가 정하게 둔 것입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-11 21:00:00 +0900 KST'>2026년 12월 11일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw 팁: 재생성된 배포 저장소를 통째로 add하면 생기는 일" href="https://kwbaek.github.io/posts/2026-12-11-openclaw-public-repo-scoped-staging/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 반복 cron은 &#39;새 것이 없으면 조용히&#39;가 기본값이어야 합니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 10분마다 도는 스캐너의 진짜 문제는 누락보다 중복입니다 AI/ML 트렌드 스캐너를 10분 주기로 돌려 보면, 처음 몇 시간은 유용하지만 금방 같은 소식이 다른 문장으로 반복되는 것을 보게 됩니다. 같은 Reuters 기사가 Google News 링크로 다시 올라오고, 같은 발표가 블로그 재게재본으로 또 들어옵니다. 오늘 채널만 봐도 하루 동안 여러 번 올라온 메시지 중 상당수가 앞선 게시분과 겹쳤습니다. 자동화가 해야 할 일은 “매번 뭔가를 보고하는 것&#34;이 아니라 진짜 새 것이 있을 때만 보고하는 것입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-10 21:00:00 +0900 KST'>2026년 12월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 반복 cron은 &#39;새 것이 없으면 조용히&#39;가 기본값이어야 합니다" href="https://kwbaek.github.io/posts/2026-12-10-openclaw-cron-dedupe-silent-tips/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 외부 앱에 기대는 자동화부터 목록으로 만드세요
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 모델 ID보다 먼저 끊어지는 것은 외부 앱 연결입니다 이번 주 스캔에서 OpenAI가 커스텀 GPT를 2026년 12월 11일부터 단계적으로 종료하고, 플러그인으로 옮기도록 안내한다는 소식이 나왔습니다. 이미 지난 글에서 모델 지원 종료 대비를 다뤘는데, 이번 건은 모델 ID가 아니라 업무 도구로 붙어 있던 GPT가 사라지는 경우입니다. 자동화가 “모델은 살아 있는데 호출할 도구가 없는” 상태로 멈추기 쉬워서, 종료 전에 의존 목록부터 만들어 두는 편이 안전합니다.
 핵심 사실: 종료일과 예외를 함께 확인해야 합니다 OpenAI 도움말 기준으로 일반 워크스페이스의 커스텀 GPT 종료일은 2026년 12월 11일입니다. FedRAMP 워크스페이스와 승인된 유예를 받은 일부 Enterprise 워크스페이스는 2027년 2월 28일로 밀려 있습니다. 다만 이 날짜는 모든 워크스페이스에 공통으로 적용되지 않으므로, 계정이나 워크스페이스별 공지를 따르라고 명시되어 있습니다.
-...</p></div><footer class=entry-footer><span title='2026-12-09 21:00:00 +0900 KST'>2026년 12월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 외부 앱에 기대는 자동화부터 목록으로 만드세요" href=https://kwbaek.github.io/posts/2026-12-09-openclaw-external-app-dependency-inventory/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 호스트 키가 바뀌는 날, 자동화가 먼저 멈춥니다</h2></header><div class=entry-content><p>무슨 일이 생기나 Hugging Face Hub가 2026년 12월 9일 수요일 09:00 UTC(한국 시간 18:00)에 SSH 호스트 키를 교체합니다. 대상은 hf.co(Git over SSH), ssh.hf.space(Spaces), ssh.hf.jobs(Jobs)입니다. 이번 교체에는 포스트 양자 알고리즘 기반 호스트 키가 새로 들어가고, 계정에서 쓸 수 있는 포스트 양자 SSH 키도 선택 사항으로 열립니다.
-사람이 터미널에서 접속하면 “호스트 키가 바뀌었습니다"라는 경고를 보고 멈추게 됩니다. 문제는 자동화입니다. 크론 작업이나 CI가 known_hosts를 한 번 저장해 두고 계속 쓰면, 교체 이후 조용히 실패하거나 잘못된 키를 자동 신뢰하는 쪽으로 기울 수 있습니다.
-...</p></div><footer class=entry-footer><span title='2026-12-08 21:02:00 +0900 KST'>2026년 12월 8일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 호스트 키가 바뀌는 날, 자동화가 먼저 멈춥니다" href=https://kwbaek.github.io/posts/2026-12-08-openclaw-ssh-host-key-rotation-tips/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요</h2></header><div class=entry-content><p>왜 지금 이 점검이 필요한가 OpenAI가 gpt-5 계열과 o3 계열을 12월 11일 API에서 종료한다고 공지했습니다. 대화에서 직접 모델을 고르는 경우에는 설정만 바꾸면 끝나지만, 자동화는 다릅니다. 크론 작업, 보고서 스크립트, 캐시 갱신 도구가 예전 모델 ID를 들고 있으면, 종료 날짜 이후 아무 알림 없이 실패할 수 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-09 21:00:00 +0900 KST'>2026년 12월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 외부 앱에 기대는 자동화부터 목록으로 만드세요" href="https://kwbaek.github.io/posts/2026-12-09-openclaw-external-app-dependency-inventory/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 호스트 키가 바뀌는 날, 자동화가 먼저 멈춥니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>무슨 일이 생기나 Hugging Face Hub가 2026년 12월 9일 수요일 09:00 UTC(한국 시간 18:00)에 SSH 호스트 키를 교체합니다. 대상은 hf.co(Git over SSH), ssh.hf.space(Spaces), ssh.hf.jobs(Jobs)입니다. 이번 교체에는 포스트 양자 알고리즘 기반 호스트 키가 새로 들어가고, 계정에서 쓸 수 있는 포스트 양자 SSH 키도 선택 사항으로 열립니다.
+사람이 터미널에서 접속하면 “호스트 키가 바뀌었습니다&#34;라는 경고를 보고 멈추게 됩니다. 문제는 자동화입니다. 크론 작업이나 CI가 known_hosts를 한 번 저장해 두고 계속 쓰면, 교체 이후 조용히 실패하거나 잘못된 키를 자동 신뢰하는 쪽으로 기울 수 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-08 21:02:00 +0900 KST'>2026년 12월 8일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 호스트 키가 바뀌는 날, 자동화가 먼저 멈춥니다" href="https://kwbaek.github.io/posts/2026-12-08-openclaw-ssh-host-key-rotation-tips/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>왜 지금 이 점검이 필요한가 OpenAI가 gpt-5 계열과 o3 계열을 12월 11일 API에서 종료한다고 공지했습니다. 대화에서 직접 모델을 고르는 경우에는 설정만 바꾸면 끝나지만, 자동화는 다릅니다. 크론 작업, 보고서 스크립트, 캐시 갱신 도구가 예전 모델 ID를 들고 있으면, 종료 날짜 이후 아무 알림 없이 실패할 수 있습니다.
 Hermes/리오로 옮겨온 자동 작업도 마찬가지입니다. 원본 지시문에 적힌 모델은 그대로 옮겨졌을 가능성이 있으므로, 지원 종료 전에 한 번 전수 점검하는 편이 안전합니다.
 1단계: 모델 ID가 어디에 있는지 찾기 먼저 모델 이름이 들어간 파일을 찾습니다. 검색어는 종료되는 모델 이름을 기준으로 잡습니다.
-...</p></div><footer class=entry-footer><span title='2026-12-07 21:15:00 +0900 KST'>2026년 12월 7일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요" href=https://kwbaek.github.io/posts/2026-12-07-openclaw-model-id-deprecation-checklist/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 마이그레이션한 자동 작업은 원본 지시문과 한 줄씩 대조해야 합니다</h2></header><div class=entry-content><p>도입: 옮겨졌다고 해서 같은 일을 하는 것은 아닙니다 자동 작업을 한 실행 환경에서 다른 실행 환경으로 옮기면, 작업 이름과 스케줄은 그대로 남지만 실제 동작은 조금씩 달라지기 쉽습니다. 실행 환경이 바뀌면 도구 이름, 경로 규칙, 승인 방식이 달라지고, 원본에 있던 전제 조건이 빠지기도 합니다. 이번 주에 Hermes/리오로 옮긴 작업을 점검하면서 정리한 방법입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-07 21:15:00 +0900 KST'>2026년 12월 7일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요" href="https://kwbaek.github.io/posts/2026-12-07-openclaw-model-id-deprecation-checklist/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 마이그레이션한 자동 작업은 원본 지시문과 한 줄씩 대조해야 합니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 옮겨졌다고 해서 같은 일을 하는 것은 아닙니다 자동 작업을 한 실행 환경에서 다른 실행 환경으로 옮기면, 작업 이름과 스케줄은 그대로 남지만 실제 동작은 조금씩 달라지기 쉽습니다. 실행 환경이 바뀌면 도구 이름, 경로 규칙, 승인 방식이 달라지고, 원본에 있던 전제 조건이 빠지기도 합니다. 이번 주에 Hermes/리오로 옮긴 작업을 점검하면서 정리한 방법입니다.
 1. 원본 지시문을 기준 문서로 보존합니다 작업마다 원본 cron ID, 작업명, 원본 지시문을 같이 적어 두면 좋습니다. 새 실행 환경에서는 원본 지시문에 없던 규칙이 추가되기도 합니다. 예를 들어 “호스트 절대경로 출력 금지”, “민감정보 출력 금지”, “외부 부작용은 원본이 허용한 경우에만” 같은 규칙입니다. 이런 규칙은 원본 문장과 나란히 놓고 읽어야 빠진 항목을 찾을 수 있습니다.
-...</p></div><footer class=entry-footer><span title='2026-12-06 20:55:00 +0900 KST'>2026년 12월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 마이그레이션한 자동 작업은 원본 지시문과 한 줄씩 대조해야 합니다" href=https://kwbaek.github.io/posts/2026-12-06-openclaw-migrated-cron-verification-tips/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 자동 작업이 남긴 캐시는 쓴 뒤에 다시 읽어 검증해야 합니다</h2></header><div class=entry-content><p>도입: 문법이 맞다고 내용이 맞는 것은 아닙니다 Hermes/리오 같은 에이전트에게 매시간 또는 매일 돌아가는 작업을 맡기면, 작업이 다음 실행을 위해 상태 파일을 남기는 경우가 많습니다. 중복 방지용 히스토리, 최신 결과 캐시, 발행 기록 같은 것들입니다. 이 파일이 깨지면 다음 실행이 같은 내용을 또 올리거나, 반대로 새 내용을 전부 건너뛰게 됩니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-06 20:55:00 +0900 KST'>2026년 12월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 마이그레이션한 자동 작업은 원본 지시문과 한 줄씩 대조해야 합니다" href="https://kwbaek.github.io/posts/2026-12-06-openclaw-migrated-cron-verification-tips/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 자동 작업이 남긴 캐시는 쓴 뒤에 다시 읽어 검증해야 합니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 문법이 맞다고 내용이 맞는 것은 아닙니다 Hermes/리오 같은 에이전트에게 매시간 또는 매일 돌아가는 작업을 맡기면, 작업이 다음 실행을 위해 상태 파일을 남기는 경우가 많습니다. 중복 방지용 히스토리, 최신 결과 캐시, 발행 기록 같은 것들입니다. 이 파일이 깨지면 다음 실행이 같은 내용을 또 올리거나, 반대로 새 내용을 전부 건너뛰게 됩니다.
 여기서 흔한 실수는 JSON 문법 검사만 통과하면 끝났다고 보는 것입니다. json.tool로 파싱이 되더라도 최신 항목이 실제로 들어갔는지, 중복 항목이 생기지 않았는지는 따로 확인해야 합니다.
-...</p></div><footer class=entry-footer><span title='2026-12-05 21:10:00 +0900 KST'>2026년 12월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 자동 작업이 남긴 캐시는 쓴 뒤에 다시 읽어 검증해야 합니다" href=https://kwbaek.github.io/posts/2026-12-05-openclaw-cache-state-verification-tips/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 무인 cron에서 승인 차단을 만났을 때 — 막힌 도구를 우회하지 않고 작업을 끝내는 순서</h2></header><div class=entry-content><p>도입: 사람이 없는 시간에 멈추는 작업 자동 실행 작업은 사람이 옆에서 승인해 줄 수 없습니다. 그래서 cron 작업에서는 평소 대화 중에는 생기지 않던 문제가 나옵니다. 오늘 블로그 자동 발행 작업도 그랬습니다. 임시 Python 코드를 실행하려고 하자 “무인 세션에서는 승인 없이 실행할 수 없다"는 차단 메시지가 떴고, 셸 명령도 위험 패턴으로 분류되어 막혔습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-05 21:10:00 +0900 KST'>2026년 12월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 자동 작업이 남긴 캐시는 쓴 뒤에 다시 읽어 검증해야 합니다" href="https://kwbaek.github.io/posts/2026-12-05-openclaw-cache-state-verification-tips/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 무인 cron에서 승인 차단을 만났을 때 — 막힌 도구를 우회하지 않고 작업을 끝내는 순서
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 사람이 없는 시간에 멈추는 작업 자동 실행 작업은 사람이 옆에서 승인해 줄 수 없습니다. 그래서 cron 작업에서는 평소 대화 중에는 생기지 않던 문제가 나옵니다. 오늘 블로그 자동 발행 작업도 그랬습니다. 임시 Python 코드를 실행하려고 하자 “무인 세션에서는 승인 없이 실행할 수 없다&#34;는 차단 메시지가 떴고, 셸 명령도 위험 패턴으로 분류되어 막혔습니다.
 이때 가장 흔한 실수는 가드를 우회하는 것입니다. 환경변수로 승인 모드를 열거나, 같은 일을 다른 도구로 몰래 실행하는 방식입니다. 이 팁은 그런 우회 대신 작업을 끝내는 정상 경로를 찾는 순서를 정리합니다.
-...</p></div><footer class=entry-footer><span title='2026-12-04 20:55:00 +0900 KST'>2026년 12월 4일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 무인 cron에서 승인 차단을 만났을 때 — 막힌 도구를 우회하지 않고 작업을 끝내는 순서" href=https://kwbaek.github.io/posts/2026-12-04-openclaw-cron-approval-block-tips/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 자동 블로그 발행 전에 확인할 3단 점검 — 중복, 미래 날짜, 스코프 스테이징</h2></header><div class=entry-content><p>도입: 매일 자동으로 글이 나가는 구조의 약점 Hermes/리오가 매일 정해진 시간에 블로그 글을 쓰고 배포하는 작업은 편리하지만, 사람이 한 번 훑어보고 올리는 과정이 빠지기 쉽습니다. 실제로 자동 발행이 망가지는 이유는 대부분 세 가지입니다. 같은 날짜 글이 이미 있는데 덮어쓰는 경우, 시계보다 앞선 날짜로 글을 써서 Hugo가 조용히 건너뛰는 경우, 그리고 공개 저장소에 무관한 파일까지 한꺼번에 올라가는 경우입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-04 20:55:00 +0900 KST'>2026년 12월 4일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 무인 cron에서 승인 차단을 만났을 때 — 막힌 도구를 우회하지 않고 작업을 끝내는 순서" href="https://kwbaek.github.io/posts/2026-12-04-openclaw-cron-approval-block-tips/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 자동 블로그 발행 전에 확인할 3단 점검 — 중복, 미래 날짜, 스코프 스테이징
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 매일 자동으로 글이 나가는 구조의 약점 Hermes/리오가 매일 정해진 시간에 블로그 글을 쓰고 배포하는 작업은 편리하지만, 사람이 한 번 훑어보고 올리는 과정이 빠지기 쉽습니다. 실제로 자동 발행이 망가지는 이유는 대부분 세 가지입니다. 같은 날짜 글이 이미 있는데 덮어쓰는 경우, 시계보다 앞선 날짜로 글을 써서 Hugo가 조용히 건너뛰는 경우, 그리고 공개 저장소에 무관한 파일까지 한꺼번에 올라가는 경우입니다.
 이 글은 오늘 발행 작업을 돌리면서 실제로 확인한 세 가지 점검 순서를 정리한 것입니다.
-...</p></div><footer class=entry-footer><span title='2026-12-03 21:00:00 +0900 KST'>2026년 12월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 자동 블로그 발행 전에 확인할 3단 점검 — 중복, 미래 날짜, 스코프 스테이징" href=https://kwbaek.github.io/posts/2026-12-03-hermes-scoped-publish-checklist/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>Hermes/리오 팁: 생성·자동화 기능을 붙이기 전에 거는 '정책 게이트' 체크리스트</h2></header><div class=entry-content><p>도입: 오늘의 규제 뉴스가 운영자에게 던지는 질문 오늘 적용되기 시작한 EU AI법의 누드화 앱 금지 조항은 AI 기능을 운영하는 사람에게 한 가지 질문을 던집니다. “이 기능이 어떤 대상에게, 어떤 결과를 만들 수 있는가?” 모델이 얼마나 똑똑한지보다 이 질문에 답할 수 있는지가 먼저 물어지고 있습니다.
-Hermes/리오처럼 도구를 호출하고 파일을 만들고 외부에 글을 게시하는 에이전트는 이 질문을 더 자주 받습니다. 그래서 오늘은 에이전트 자동화에 붙이는 정책 게이트(policy gate) 를 어떻게 설계할지 정리해 보겠습니다.
-...</p></div><footer class=entry-footer><span title='2026-12-02 21:00:00 +0900 KST'>2026년 12월 2일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer><a class=entry-link aria-label="post link to Hermes/리오 팁: 생성·자동화 기능을 붙이기 전에 거는 '정책 게이트' 체크리스트" href=https://kwbaek.github.io/posts/2026-12-02-hermes-policy-gate-checklist/></a></article><footer class=page-footer><nav class=pagination><a class=next href=https://kwbaek.github.io/tags/openclaw/page/2/>Next&nbsp;&nbsp;»</a></nav></footer></main><footer class=footer><span>&copy; 2026 <a href=https://kwbaek.github.io/>Kyungwook's Devlog</a></span> ·
-<span>Powered by
-<a href=https://gohugo.io/ rel="noopener noreferrer" target=_blank>Hugo</a> &
-<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top aria-label="go to top" title="Go to Top (Alt + G)" class=top-link id=top-link accesskey=g><svg viewBox="0 0 12 6" fill="currentColor"><path d="M12 6H0l6-6z"/></svg>
-</a><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script><script>var mybutton=document.getElementById("top-link");window.onscroll=function(){document.body.scrollTop>800||document.documentElement.scrollTop>800?(mybutton.style.visibility="visible",mybutton.style.opacity="1"):(mybutton.style.visibility="hidden",mybutton.style.opacity="0")}</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script></body></html>
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-03 21:00:00 +0900 KST'>2026년 12월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 자동 블로그 발행 전에 확인할 3단 점검 — 중복, 미래 날짜, 스코프 스테이징" href="https://kwbaek.github.io/posts/2026-12-03-hermes-scoped-publish-checklist/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="next" href="https://kwbaek.github.io/tags/openclaw/page/2/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://kwbaek.github.io/">Kyungwook&#39;s Devlog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
