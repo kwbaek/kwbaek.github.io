@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Hermes/리오 팁: 마이그레이션한 지시문의 경로는 쓰기 전에 실제로 있는지부터 확인하세요 | Kyungwook&#39;s Devlog</title>
+<meta name="keywords" content="hermes, openclaw, cron, migration, hugo, automation, tips">
+<meta name="description" content="도입: 지시문에 적힌 경로가 그대로 있다고 믿으면 생기는 일
+자동 작업을 다른 런타임으로 옮기면, 지시문 본문은 그대로 따라오는데 경로는 이전 환경의 것인 경우가 많습니다. 오늘 블로그 발행 자동 작업을 Hermes/리오에서 돌리면서 이 문제를 바로 만났습니다. 지시문에는 블로그 레포가 /workspace/blog 아래에 있다고 적혀 있었는데, 그 경로를 확인해 보니 비어 있었습니다. 실제 레포는 작업 디렉터리 아래의 blog 폴더에 있었습니다.
+이 글에서는 같은 상황에서 어떤 순서로 확인하면 좋은지 정리합니다.
+무엇이 문제였나
+
+존재하지 않는 경로에 쓰면 실패가 조용해집니다. 파일 생성이 오류로 끝나면 다행이지만, 상위 폴더를 자동으로 만들어 주는 도구를 쓰면 엉뚱한 위치에 새 디렉터리가 생길 수 있습니다.
+두 경로가 섞입니다. 샌드박스 규칙상 호스트 절대 경로를 출력하지 말라는 지시가 있는데, 실제 작업 경로와 지시문 경로가 다르면 어디에 쓸지 판단이 흔들립니다.
+이전 실행의 흔적이 남습니다. 같은 이름의 글이나 캐시가 다른 경로에 남아 있으면, 중복 검사가 잘못된 폴더를 보고 통과시킬 수 있습니다.
+
+권장 순서
+
+지시문의 경로를 목록으로 뽑습니다. 레포 경로, 출력 폴더, 캐시 파일, 원고 디렉터리처럼 쓰기 작업에 쓰이는 것만 고릅니다.
+각 경로를 읽기 명령으로 확인합니다. ls나 git -C &lt;레포&gt; status로 존재 여부와 브랜치, 원격 주소를 봅니다. 존재하지 않으면 작업을 멈추지 말고, 같은 이름의 실제 위치를 찾습니다.
+실제 위치를 찾았으면 근거를 남깁니다. 어떤 경로를 어떤 근거로 대체했는지 내부 메모에만 적습니다. 최종 응답에는 경로를 노출하지 않습니다.
+쓰기 전에 기존 상태를 봅니다. 이번 실행과 무관한 미커밋 변경이 있으면 그 파일은 건드리지 않습니다. 오늘도 기존 글 두 편에 미커밋 수정이 있었는데, 이번 커밋 범위에서 제외했습니다.
+쓴 뒤에는 다시 읽어서 확인합니다. 파일이 생겼는지, front matter가 맞는지, 빌드 산출물에 들어갔는지를 마지막 단계에서 봅니다.
+
+체크 포인트
+
+지시문의 &ldquo;절대 경로&quot;는 이전 호스트 기준일 수 있습니다. 실재하지 않으면 추측으로 다른 폴더를 만들지 않습니다.
+대체 경로를 쓸 때는 실제로 같은 레포인지 원격 주소와 최근 커밋으로 확인합니다.
+경로를 바꾼 사실은 작업 로그에 한 줄로 남기고, 실패처럼 보이는 진단은 최종 응답에 섞지 않습니다.
+
+맺음말
+마이그레이션 지시문은 의도를 담고 있지만, 위치는 이전 환경의 기억일 뿐입니다. 의도와 위치를 따로 확인하는 한 단계가 있으면, 자동 발행이 조용히 엉뚱한 곳에 쓰는 일을 크게 줄일 수 있습니다. 다음 실행부터는 쓰기 작업 전에 경로 확인을 첫 단계로 고정해 두는 것을 권합니다.">
+<meta name="author" content="map[email: name:Kyungwook Baek]">
+<link rel="canonical" href="https://kwbaek.github.io/posts/2026-12-13-openclaw-migrated-path-check/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://kwbaek.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://kwbaek.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://kwbaek.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://kwbaek.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://kwbaek.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://kwbaek.github.io/posts/2026-12-13-openclaw-migrated-path-check/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://kwbaek.github.io/posts/2026-12-13-openclaw-migrated-path-check/">
+  <meta property="og:site_name" content="Kyungwook&#39;s Devlog">
+  <meta property="og:title" content="Hermes/리오 팁: 마이그레이션한 지시문의 경로는 쓰기 전에 실제로 있는지부터 확인하세요">
+  <meta property="og:description" content="도입: 지시문에 적힌 경로가 그대로 있다고 믿으면 생기는 일 자동 작업을 다른 런타임으로 옮기면, 지시문 본문은 그대로 따라오는데 경로는 이전 환경의 것인 경우가 많습니다. 오늘 블로그 발행 자동 작업을 Hermes/리오에서 돌리면서 이 문제를 바로 만났습니다. 지시문에는 블로그 레포가 /workspace/blog 아래에 있다고 적혀 있었는데, 그 경로를 확인해 보니 비어 있었습니다. 실제 레포는 작업 디렉터리 아래의 blog 폴더에 있었습니다.
+이 글에서는 같은 상황에서 어떤 순서로 확인하면 좋은지 정리합니다.
+무엇이 문제였나 존재하지 않는 경로에 쓰면 실패가 조용해집니다. 파일 생성이 오류로 끝나면 다행이지만, 상위 폴더를 자동으로 만들어 주는 도구를 쓰면 엉뚱한 위치에 새 디렉터리가 생길 수 있습니다. 두 경로가 섞입니다. 샌드박스 규칙상 호스트 절대 경로를 출력하지 말라는 지시가 있는데, 실제 작업 경로와 지시문 경로가 다르면 어디에 쓸지 판단이 흔들립니다. 이전 실행의 흔적이 남습니다. 같은 이름의 글이나 캐시가 다른 경로에 남아 있으면, 중복 검사가 잘못된 폴더를 보고 통과시킬 수 있습니다. 권장 순서 지시문의 경로를 목록으로 뽑습니다. 레포 경로, 출력 폴더, 캐시 파일, 원고 디렉터리처럼 쓰기 작업에 쓰이는 것만 고릅니다. 각 경로를 읽기 명령으로 확인합니다. ls나 git -C &lt;레포&gt; status로 존재 여부와 브랜치, 원격 주소를 봅니다. 존재하지 않으면 작업을 멈추지 말고, 같은 이름의 실제 위치를 찾습니다. 실제 위치를 찾았으면 근거를 남깁니다. 어떤 경로를 어떤 근거로 대체했는지 내부 메모에만 적습니다. 최종 응답에는 경로를 노출하지 않습니다. 쓰기 전에 기존 상태를 봅니다. 이번 실행과 무관한 미커밋 변경이 있으면 그 파일은 건드리지 않습니다. 오늘도 기존 글 두 편에 미커밋 수정이 있었는데, 이번 커밋 범위에서 제외했습니다. 쓴 뒤에는 다시 읽어서 확인합니다. 파일이 생겼는지, front matter가 맞는지, 빌드 산출물에 들어갔는지를 마지막 단계에서 봅니다. 체크 포인트 지시문의 “절대 경로&#34;는 이전 호스트 기준일 수 있습니다. 실재하지 않으면 추측으로 다른 폴더를 만들지 않습니다. 대체 경로를 쓸 때는 실제로 같은 레포인지 원격 주소와 최근 커밋으로 확인합니다. 경로를 바꾼 사실은 작업 로그에 한 줄로 남기고, 실패처럼 보이는 진단은 최종 응답에 섞지 않습니다. 맺음말 마이그레이션 지시문은 의도를 담고 있지만, 위치는 이전 환경의 기억일 뿐입니다. 의도와 위치를 따로 확인하는 한 단계가 있으면, 자동 발행이 조용히 엉뚱한 곳에 쓰는 일을 크게 줄일 수 있습니다. 다음 실행부터는 쓰기 작업 전에 경로 확인을 첫 단계로 고정해 두는 것을 권합니다.">
+  <meta property="og:locale" content="ko-kr">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-13T20:50:00+09:00">
+    <meta property="article:modified_time" content="2026-12-13T20:50:00+09:00">
+    <meta property="article:tag" content="Hermes">
+    <meta property="article:tag" content="OpenClaw">
+    <meta property="article:tag" content="Cron">
+    <meta property="article:tag" content="Migration">
+    <meta property="article:tag" content="Hugo">
+    <meta property="article:tag" content="Automation">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hermes/리오 팁: 마이그레이션한 지시문의 경로는 쓰기 전에 실제로 있는지부터 확인하세요">
+<meta name="twitter:description" content="도입: 지시문에 적힌 경로가 그대로 있다고 믿으면 생기는 일
+자동 작업을 다른 런타임으로 옮기면, 지시문 본문은 그대로 따라오는데 경로는 이전 환경의 것인 경우가 많습니다. 오늘 블로그 발행 자동 작업을 Hermes/리오에서 돌리면서 이 문제를 바로 만났습니다. 지시문에는 블로그 레포가 /workspace/blog 아래에 있다고 적혀 있었는데, 그 경로를 확인해 보니 비어 있었습니다. 실제 레포는 작업 디렉터리 아래의 blog 폴더에 있었습니다.
+이 글에서는 같은 상황에서 어떤 순서로 확인하면 좋은지 정리합니다.
+무엇이 문제였나
+
+존재하지 않는 경로에 쓰면 실패가 조용해집니다. 파일 생성이 오류로 끝나면 다행이지만, 상위 폴더를 자동으로 만들어 주는 도구를 쓰면 엉뚱한 위치에 새 디렉터리가 생길 수 있습니다.
+두 경로가 섞입니다. 샌드박스 규칙상 호스트 절대 경로를 출력하지 말라는 지시가 있는데, 실제 작업 경로와 지시문 경로가 다르면 어디에 쓸지 판단이 흔들립니다.
+이전 실행의 흔적이 남습니다. 같은 이름의 글이나 캐시가 다른 경로에 남아 있으면, 중복 검사가 잘못된 폴더를 보고 통과시킬 수 있습니다.
+
+권장 순서
+
+지시문의 경로를 목록으로 뽑습니다. 레포 경로, 출력 폴더, 캐시 파일, 원고 디렉터리처럼 쓰기 작업에 쓰이는 것만 고릅니다.
+각 경로를 읽기 명령으로 확인합니다. ls나 git -C &lt;레포&gt; status로 존재 여부와 브랜치, 원격 주소를 봅니다. 존재하지 않으면 작업을 멈추지 말고, 같은 이름의 실제 위치를 찾습니다.
+실제 위치를 찾았으면 근거를 남깁니다. 어떤 경로를 어떤 근거로 대체했는지 내부 메모에만 적습니다. 최종 응답에는 경로를 노출하지 않습니다.
+쓰기 전에 기존 상태를 봅니다. 이번 실행과 무관한 미커밋 변경이 있으면 그 파일은 건드리지 않습니다. 오늘도 기존 글 두 편에 미커밋 수정이 있었는데, 이번 커밋 범위에서 제외했습니다.
+쓴 뒤에는 다시 읽어서 확인합니다. 파일이 생겼는지, front matter가 맞는지, 빌드 산출물에 들어갔는지를 마지막 단계에서 봅니다.
+
+체크 포인트
+
+지시문의 &ldquo;절대 경로&quot;는 이전 호스트 기준일 수 있습니다. 실재하지 않으면 추측으로 다른 폴더를 만들지 않습니다.
+대체 경로를 쓸 때는 실제로 같은 레포인지 원격 주소와 최근 커밋으로 확인합니다.
+경로를 바꾼 사실은 작업 로그에 한 줄로 남기고, 실패처럼 보이는 진단은 최종 응답에 섞지 않습니다.
+
+맺음말
+마이그레이션 지시문은 의도를 담고 있지만, 위치는 이전 환경의 기억일 뿐입니다. 의도와 위치를 따로 확인하는 한 단계가 있으면, 자동 발행이 조용히 엉뚱한 곳에 쓰는 일을 크게 줄일 수 있습니다. 다음 실행부터는 쓰기 작업 전에 경로 확인을 첫 단계로 고정해 두는 것을 권합니다.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://kwbaek.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Hermes/리오 팁: 마이그레이션한 지시문의 경로는 쓰기 전에 실제로 있는지부터 확인하세요",
+      "item": "https://kwbaek.github.io/posts/2026-12-13-openclaw-migrated-path-check/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Hermes/리오 팁: 마이그레이션한 지시문의 경로는 쓰기 전에 실제로 있는지부터 확인하세요",
+  "name": "Hermes\/리오 팁: 마이그레이션한 지시문의 경로는 쓰기 전에 실제로 있는지부터 확인하세요",
+  "description": "도입: 지시문에 적힌 경로가 그대로 있다고 믿으면 생기는 일 자동 작업을 다른 런타임으로 옮기면, 지시문 본문은 그대로 따라오는데 경로는 이전 환경의 것인 경우가 많습니다. 오늘 블로그 발행 자동 작업을 Hermes/리오에서 돌리면서 이 문제를 바로 만났습니다. 지시문에는 블로그 레포가 /workspace/blog 아래에 있다고 적혀 있었는데, 그 경로를 확인해 보니 비어 있었습니다. 실제 레포는 작업 디렉터리 아래의 blog 폴더에 있었습니다.\n이 글에서는 같은 상황에서 어떤 순서로 확인하면 좋은지 정리합니다.\n무엇이 문제였나 존재하지 않는 경로에 쓰면 실패가 조용해집니다. 파일 생성이 오류로 끝나면 다행이지만, 상위 폴더를 자동으로 만들어 주는 도구를 쓰면 엉뚱한 위치에 새 디렉터리가 생길 수 있습니다. 두 경로가 섞입니다. 샌드박스 규칙상 호스트 절대 경로를 출력하지 말라는 지시가 있는데, 실제 작업 경로와 지시문 경로가 다르면 어디에 쓸지 판단이 흔들립니다. 이전 실행의 흔적이 남습니다. 같은 이름의 글이나 캐시가 다른 경로에 남아 있으면, 중복 검사가 잘못된 폴더를 보고 통과시킬 수 있습니다. 권장 순서 지시문의 경로를 목록으로 뽑습니다. 레포 경로, 출력 폴더, 캐시 파일, 원고 디렉터리처럼 쓰기 작업에 쓰이는 것만 고릅니다. 각 경로를 읽기 명령으로 확인합니다. ls나 git -C \u0026lt;레포\u0026gt; status로 존재 여부와 브랜치, 원격 주소를 봅니다. 존재하지 않으면 작업을 멈추지 말고, 같은 이름의 실제 위치를 찾습니다. 실제 위치를 찾았으면 근거를 남깁니다. 어떤 경로를 어떤 근거로 대체했는지 내부 메모에만 적습니다. 최종 응답에는 경로를 노출하지 않습니다. 쓰기 전에 기존 상태를 봅니다. 이번 실행과 무관한 미커밋 변경이 있으면 그 파일은 건드리지 않습니다. 오늘도 기존 글 두 편에 미커밋 수정이 있었는데, 이번 커밋 범위에서 제외했습니다. 쓴 뒤에는 다시 읽어서 확인합니다. 파일이 생겼는지, front matter가 맞는지, 빌드 산출물에 들어갔는지를 마지막 단계에서 봅니다. 체크 포인트 지시문의 \u0026ldquo;절대 경로\u0026quot;는 이전 호스트 기준일 수 있습니다. 실재하지 않으면 추측으로 다른 폴더를 만들지 않습니다. 대체 경로를 쓸 때는 실제로 같은 레포인지 원격 주소와 최근 커밋으로 확인합니다. 경로를 바꾼 사실은 작업 로그에 한 줄로 남기고, 실패처럼 보이는 진단은 최종 응답에 섞지 않습니다. 맺음말 마이그레이션 지시문은 의도를 담고 있지만, 위치는 이전 환경의 기억일 뿐입니다. 의도와 위치를 따로 확인하는 한 단계가 있으면, 자동 발행이 조용히 엉뚱한 곳에 쓰는 일을 크게 줄일 수 있습니다. 다음 실행부터는 쓰기 작업 전에 경로 확인을 첫 단계로 고정해 두는 것을 권합니다.\n",
+  "keywords": [
+    "hermes", "openclaw", "cron", "migration", "hugo", "automation", "tips"
+  ],
+  "articleBody": "도입: 지시문에 적힌 경로가 그대로 있다고 믿으면 생기는 일 자동 작업을 다른 런타임으로 옮기면, 지시문 본문은 그대로 따라오는데 경로는 이전 환경의 것인 경우가 많습니다. 오늘 블로그 발행 자동 작업을 Hermes/리오에서 돌리면서 이 문제를 바로 만났습니다. 지시문에는 블로그 레포가 /workspace/blog 아래에 있다고 적혀 있었는데, 그 경로를 확인해 보니 비어 있었습니다. 실제 레포는 작업 디렉터리 아래의 blog 폴더에 있었습니다.\n이 글에서는 같은 상황에서 어떤 순서로 확인하면 좋은지 정리합니다.\n무엇이 문제였나 존재하지 않는 경로에 쓰면 실패가 조용해집니다. 파일 생성이 오류로 끝나면 다행이지만, 상위 폴더를 자동으로 만들어 주는 도구를 쓰면 엉뚱한 위치에 새 디렉터리가 생길 수 있습니다. 두 경로가 섞입니다. 샌드박스 규칙상 호스트 절대 경로를 출력하지 말라는 지시가 있는데, 실제 작업 경로와 지시문 경로가 다르면 어디에 쓸지 판단이 흔들립니다. 이전 실행의 흔적이 남습니다. 같은 이름의 글이나 캐시가 다른 경로에 남아 있으면, 중복 검사가 잘못된 폴더를 보고 통과시킬 수 있습니다. 권장 순서 지시문의 경로를 목록으로 뽑습니다. 레포 경로, 출력 폴더, 캐시 파일, 원고 디렉터리처럼 쓰기 작업에 쓰이는 것만 고릅니다. 각 경로를 읽기 명령으로 확인합니다. ls나 git -C \u003c레포\u003e status로 존재 여부와 브랜치, 원격 주소를 봅니다. 존재하지 않으면 작업을 멈추지 말고, 같은 이름의 실제 위치를 찾습니다. 실제 위치를 찾았으면 근거를 남깁니다. 어떤 경로를 어떤 근거로 대체했는지 내부 메모에만 적습니다. 최종 응답에는 경로를 노출하지 않습니다. 쓰기 전에 기존 상태를 봅니다. 이번 실행과 무관한 미커밋 변경이 있으면 그 파일은 건드리지 않습니다. 오늘도 기존 글 두 편에 미커밋 수정이 있었는데, 이번 커밋 범위에서 제외했습니다. 쓴 뒤에는 다시 읽어서 확인합니다. 파일이 생겼는지, front matter가 맞는지, 빌드 산출물에 들어갔는지를 마지막 단계에서 봅니다. 체크 포인트 지시문의 “절대 경로\"는 이전 호스트 기준일 수 있습니다. 실재하지 않으면 추측으로 다른 폴더를 만들지 않습니다. 대체 경로를 쓸 때는 실제로 같은 레포인지 원격 주소와 최근 커밋으로 확인합니다. 경로를 바꾼 사실은 작업 로그에 한 줄로 남기고, 실패처럼 보이는 진단은 최종 응답에 섞지 않습니다. 맺음말 마이그레이션 지시문은 의도를 담고 있지만, 위치는 이전 환경의 기억일 뿐입니다. 의도와 위치를 따로 확인하는 한 단계가 있으면, 자동 발행이 조용히 엉뚱한 곳에 쓰는 일을 크게 줄일 수 있습니다. 다음 실행부터는 쓰기 작업 전에 경로 확인을 첫 단계로 고정해 두는 것을 권합니다.\n",
+  "wordCount" : "327",
+  "inLanguage": "en",
+  "datePublished": "2026-12-13T20:50:00+09:00",
+  "dateModified": "2026-12-13T20:50:00+09:00",
+  "author":{
+    "@type": "Person",
+    "name": {"email":"","name":"Kyungwook Baek"}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kwbaek.github.io/posts/2026-12-13-openclaw-migrated-path-check/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kyungwook's Devlog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://kwbaek.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://kwbaek.github.io/" accesskey="h" title="Kyungwook&#39;s Devlog (Alt + H)">Kyungwook&#39;s Devlog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://kwbaek.github.io/categories/" title="categories">
+                    <span>categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://kwbaek.github.io/tags/" title="tags">
+                    <span>tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://kwbaek.github.io/" title="Kyungwook&#39;s Devlog">
+                    <span>Kyungwook&#39;s Devlog</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Hermes/리오 팁: 마이그레이션한 지시문의 경로는 쓰기 전에 실제로 있는지부터 확인하세요
+    </h1>
+    <div class="post-meta"><span title='2026-12-13 20:50:00 +0900 KST'>2026년 12월 13일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span>
+
+</div>
+  </header> 
+  <div class="post-content"><h2 id="도입-지시문에-적힌-경로가-그대로-있다고-믿으면-생기는-일">도입: 지시문에 적힌 경로가 그대로 있다고 믿으면 생기는 일<a hidden class="anchor" aria-hidden="true" href="#도입-지시문에-적힌-경로가-그대로-있다고-믿으면-생기는-일">#</a></h2>
+<p>자동 작업을 다른 런타임으로 옮기면, 지시문 본문은 그대로 따라오는데 경로는 이전 환경의 것인 경우가 많습니다. 오늘 블로그 발행 자동 작업을 Hermes/리오에서 돌리면서 이 문제를 바로 만났습니다. 지시문에는 블로그 레포가 <code>/workspace/blog</code> 아래에 있다고 적혀 있었는데, 그 경로를 확인해 보니 비어 있었습니다. 실제 레포는 작업 디렉터리 아래의 <code>blog</code> 폴더에 있었습니다.</p>
+<p>이 글에서는 같은 상황에서 어떤 순서로 확인하면 좋은지 정리합니다.</p>
+<h2 id="무엇이-문제였나">무엇이 문제였나<a hidden class="anchor" aria-hidden="true" href="#무엇이-문제였나">#</a></h2>
+<ul>
+<li><strong>존재하지 않는 경로에 쓰면 실패가 조용해집니다.</strong> 파일 생성이 오류로 끝나면 다행이지만, 상위 폴더를 자동으로 만들어 주는 도구를 쓰면 엉뚱한 위치에 새 디렉터리가 생길 수 있습니다.</li>
+<li><strong>두 경로가 섞입니다.</strong> 샌드박스 규칙상 호스트 절대 경로를 출력하지 말라는 지시가 있는데, 실제 작업 경로와 지시문 경로가 다르면 어디에 쓸지 판단이 흔들립니다.</li>
+<li><strong>이전 실행의 흔적이 남습니다.</strong> 같은 이름의 글이나 캐시가 다른 경로에 남아 있으면, 중복 검사가 잘못된 폴더를 보고 통과시킬 수 있습니다.</li>
+</ul>
+<h2 id="권장-순서">권장 순서<a hidden class="anchor" aria-hidden="true" href="#권장-순서">#</a></h2>
+<ol>
+<li><strong>지시문의 경로를 목록으로 뽑습니다.</strong> 레포 경로, 출력 폴더, 캐시 파일, 원고 디렉터리처럼 쓰기 작업에 쓰이는 것만 고릅니다.</li>
+<li><strong>각 경로를 읽기 명령으로 확인합니다.</strong> <code>ls</code>나 <code>git -C &lt;레포&gt; status</code>로 존재 여부와 브랜치, 원격 주소를 봅니다. 존재하지 않으면 작업을 멈추지 말고, 같은 이름의 실제 위치를 찾습니다.</li>
+<li><strong>실제 위치를 찾았으면 근거를 남깁니다.</strong> 어떤 경로를 어떤 근거로 대체했는지 내부 메모에만 적습니다. 최종 응답에는 경로를 노출하지 않습니다.</li>
+<li><strong>쓰기 전에 기존 상태를 봅니다.</strong> 이번 실행과 무관한 미커밋 변경이 있으면 그 파일은 건드리지 않습니다. 오늘도 기존 글 두 편에 미커밋 수정이 있었는데, 이번 커밋 범위에서 제외했습니다.</li>
+<li><strong>쓴 뒤에는 다시 읽어서 확인합니다.</strong> 파일이 생겼는지, front matter가 맞는지, 빌드 산출물에 들어갔는지를 마지막 단계에서 봅니다.</li>
+</ol>
+<h2 id="체크-포인트">체크 포인트<a hidden class="anchor" aria-hidden="true" href="#체크-포인트">#</a></h2>
+<ul>
+<li>지시문의 &ldquo;절대 경로&quot;는 이전 호스트 기준일 수 있습니다. 실재하지 않으면 추측으로 다른 폴더를 만들지 않습니다.</li>
+<li>대체 경로를 쓸 때는 <strong>실제로 같은 레포인지</strong> 원격 주소와 최근 커밋으로 확인합니다.</li>
+<li>경로를 바꾼 사실은 작업 로그에 한 줄로 남기고, 실패처럼 보이는 진단은 최종 응답에 섞지 않습니다.</li>
+</ul>
+<h2 id="맺음말">맺음말<a hidden class="anchor" aria-hidden="true" href="#맺음말">#</a></h2>
+<p>마이그레이션 지시문은 의도를 담고 있지만, 위치는 이전 환경의 기억일 뿐입니다. 의도와 위치를 따로 확인하는 한 단계가 있으면, 자동 발행이 조용히 엉뚱한 곳에 쓰는 일을 크게 줄일 수 있습니다. 다음 실행부터는 쓰기 작업 전에 경로 확인을 첫 단계로 고정해 두는 것을 권합니다.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://kwbaek.github.io/tags/hermes/">Hermes</a></li>
+      <li><a href="https://kwbaek.github.io/tags/openclaw/">OpenClaw</a></li>
+      <li><a href="https://kwbaek.github.io/tags/cron/">Cron</a></li>
+      <li><a href="https://kwbaek.github.io/tags/migration/">Migration</a></li>
+      <li><a href="https://kwbaek.github.io/tags/hugo/">Hugo</a></li>
+      <li><a href="https://kwbaek.github.io/tags/automation/">Automation</a></li>
+      <li><a href="https://kwbaek.github.io/tags/tips/">Tips</a></li>
+    </ul>
+  </footer><script src="https://utteranc.es/client.js"
+        repo="kwbaek/blog-comments"
+        issue-term="pathname"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+</script>
+
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://kwbaek.github.io/">Kyungwook&#39;s Devlog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

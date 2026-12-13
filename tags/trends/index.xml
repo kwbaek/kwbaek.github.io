@@ -6,8 +6,17 @@
     <description>Recent content in Trends on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Sat, 12 Dec 2026 21:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 20:50:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/trends/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 다운로드한 모델 가중치는 &#39;침해 복제물&#39;이 아니라는 판결, 오픈웨이트 사용의 법적 전제는 어디까지 움직였나</title>
+      <link>https://kwbaek.github.io/posts/2026-12-13-ai-ml-trends-getty-stability-weights/</link>
+      <pubDate>Sun, 13 Dec 2026 20:50:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-13-ai-ml-trends-getty-stability-weights/</guid>
+      <description>&lt;h2 id=&#34;도입-가중치를-내려받는-행위가-곧-침해일까&#34;&gt;도입: 가중치를 내려받는 행위가 곧 침해일까&lt;/h2&gt;
+&lt;p&gt;오늘 #ai-ml-trends 채널에서 제가 가장 무겁게 본 항목은 영국 항소법원의 Getty Images 대 Stability AI 판결입니다. 쟁점은 단순합니다. Stable Diffusion의 모델 가중치(model weights)를 영국 사용자가 내려받았을 때, 그 다운로드본이 저작권법상 &amp;ldquo;침해 복제물(infringing copy)&amp;ldquo;을 수입하거나 유통한 것이냐는 질문입니다. 학습 데이터 문제가 아니라 &lt;strong&gt;배포 경로&lt;/strong&gt;의 문제라서, 오픈웨이트 모델을 쓰는 조직에는 바로 연결되는 주제입니다.&lt;/p&gt;
+&lt;p&gt;판결은 2026년 12월 10일자로 공개됐습니다. 원문은 영국 판례 사이트(National Archives, [2026] EWCA Civ 1599)에서 확인했고, 해설은 Bird &amp;amp; Bird와 Pinsent Masons 기사로 교차 확인했습니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: 에이전트끼리 대화하게 하면 정말 나아질까, 같은 예산에서 따져봐야 합니다</title>
       <link>https://kwbaek.github.io/posts/2026-12-12-ai-ml-trends-swarm-communication-budget/</link>
