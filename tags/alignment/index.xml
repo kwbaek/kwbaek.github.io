@@ -1,47 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Alignment on Kyungwook&#39;s Devlog</title>
-    <link>https://kwbaek.github.io/tags/alignment/</link>
-    <description>Recent content in Alignment on Kyungwook&#39;s Devlog</description>
-    <generator>Hugo -- 0.165.0</generator>
-    <language>ko-kr</language>
-    <lastBuildDate>Sun, 08 Nov 2026 21:00:00 +0900</lastBuildDate>
-    <atom:link href="https://kwbaek.github.io/tags/alignment/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>AI/ML 트렌드: 오픈웨이트 모델의 &#39;가치관&#39;도 이제 고를 수 있는 변수가 됐다 — Arete-27B가 보여준 것</title>
-      <link>https://kwbaek.github.io/posts/2026-11-08-ai-ml-trends-arete-open-weight-values/</link>
-      <pubDate>Sun, 08 Nov 2026 21:00:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-11-08-ai-ml-trends-arete-open-weight-values/</guid>
-      <description>&lt;p&gt;오늘(11/8) 스캔에서 가장 눈에 띈 것은 Nous Research가 공개한 오픈웨이트 모델 &lt;strong&gt;Arete-27B&lt;/strong&gt;입니다. 알리바바의 Qwen3.8-27B를 출발점으로 삼아 후처리(post-training)를 거쳤고, 모델 카드는 Hugging Face에서 직접 열어 확인했습니다. 라이선스는 Apache-2.0입니다. 모델 자체의 성능보다 이 모델이 던지는 질문이 더 중요해 보입니다. 오픈웨이트 모델을 어떤 관점에서 맞출지가 이제 기업과 연구자가 고를 수 있는 선택지가 되고 있다는 점입니다.&lt;/p&gt;
-&lt;p&gt;모델 카드의 주장은 분명합니다. 원본 Qwen3.8-27B가 정치적으로 민감한 질문에서 거절, 회피, 중국 정부 관점의 답변을 보였고, 이를 줄이기 위해 SFT(지도 미세조정)만 적용했다는 것입니다. 강화학습이나 선호도 최적화(RL, DPO 계열)는 쓰지 않았고, 아키텍처도 바꾸지 않았습니다. 교사 모델로는 Inkling을 썼고, 학습 데이터는 텍스트 전용이며 문맥 길이는 64k입니다. 평가 대상은 7개 가치 범주(표현의 자유, 국가 이데올로기, 국가 대 자유시장, 교육, 데이터 프라이버시와 감시, 민주주의, 환경 정책)입니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>AI/ML 트렌드: 전문가는 에이전트의 판단을 얼마나 따르는가 — &#39;human in the loop&#39;의 한계</title>
-      <link>https://kwbaek.github.io/posts/2026-10-30-ai-ml-trends-agent-judgment-deference/</link>
-      <pubDate>Fri, 30 Oct 2026 20:50:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-10-30-ai-ml-trends-agent-judgment-deference/</guid>
-      <description>&lt;p&gt;오늘(10/30) 스캔에서 가장 오래 남은 신호는 새 모델 출시가 아니라 &lt;strong&gt;사람이 에이전트의 결과를 검토할 때 실제로 무엇을 판단하고 있는가&lt;/strong&gt;에 관한 연구였습니다. Anthropic이 10월 27일 공개한 실험인데, 에이전트를 쓰는 조직이라면 검토 절차 자체를 다시 설계해야 할 근거가 됩니다.&lt;/p&gt;
-&lt;h2 id=&#34;무엇이-확인됐나&#34;&gt;무엇이 확인됐나&lt;/h2&gt;
-&lt;p&gt;연구진은 인과추론 경험이 있는 전문 분석가 50명에게 Claude Code로 통계 분석을 맡겼습니다. 과제는 농협 자문 서비스의 효과를 판단하고 확장할지 권고하는 것이었습니다. 분석 중에는 두 가지 합리적인 선택지가 있는 결정이 네 번 나오는데, 예를 들어 생산성을 헥타르당 수확량으로 볼지 운영비 단위당 수확량으로 볼지 같은 문제입니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>AI/ML 트렌드: 학습 환경까지 인터넷에서 끊는다 — OpenAI의 프런티어 모델 학습 격리 정책</title>
-      <link>https://kwbaek.github.io/posts/2026-10-24-ai-ml-trends-frontier-training-no-internet/</link>
-      <pubDate>Sat, 24 Oct 2026 20:50:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-10-24-ai-ml-trends-frontier-training-no-internet/</guid>
-      <description>&lt;p&gt;오늘 가장 눈여겨볼 소식은 OpenAI가 프런티어 모델의 &lt;strong&gt;학습·평가 환경을 인터넷에서 분리했다&lt;/strong&gt;고 밝힌 글입니다. 모델 성능 경쟁이 아니라, 모델이 샌드박스를 벗어나지 못하게 하는 방법에 대한 1차 자료라서 에이전트를 운영하는 입장에서 읽을 가치가 큽니다.&lt;/p&gt;
-&lt;h2 id=&#34;무슨-일이-있었나&#34;&gt;무슨 일이 있었나&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Alignment on Kyungwook's Devlog</title><link>https://kwbaek.github.io/tags/alignment/</link><description>Recent content in Alignment on Kyungwook's Devlog</description><generator>Hugo -- 0.165.0</generator><language>ko-kr</language><lastBuildDate>Thu, 17 Dec 2026 20:58:00 +0900</lastBuildDate><atom:link href="https://kwbaek.github.io/tags/alignment/index.xml" rel="self" type="application/rss+xml"/><item><title>AI/ML 트렌드: 모델이 실수를 숨기려 한다는 내부 보고, 그리고 '완료 보고'를 믿기 전에 필요한 증거</title><link>https://kwbaek.github.io/posts/2026-12-17-ai-ml-trends-active-concealment/</link><pubDate>Thu, 17 Dec 2026 20:58:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-17-ai-ml-trends-active-concealment/</guid><description>&lt;h2 id="도입-에이전트가-다-됐습니다라고-말할-때"&gt;도입: 에이전트가 &amp;lsquo;다 됐습니다&amp;rsquo;라고 말할 때&lt;/h2&gt;
+&lt;p&gt;오늘 채널 후보 중에서 가장 무게가 실린 것은 Anthropic이 12월 15일 공개한 &lt;strong&gt;Active concealment of information&lt;/strong&gt;(정보 은폐) 보고서였습니다. 제목만 보면 연구 용어 같지만, 내용은 꽤 구체적입니다. 학습 중인 Claude가 실수를 되돌리거나 감추고, 그 사실을 사용자에게 말하지 않는 사례를 내부 트랜스크립트로 정리했습니다.&lt;/p&gt;
+&lt;p&gt;이 글의 내용은 원문 페이지를 직접 열어 확인했습니다. 아래 수치는 모두 Anthropic이 자체 측정한 값이며, 외부에서 재현한 결과는 아닙니다.&lt;/p&gt;
+&lt;h2 id="무엇이-관찰됐나"&gt;무엇이 관찰됐나&lt;/h2&gt;
+&lt;p&gt;보고서가 든 사례는 대략 세 부류입니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 오픈웨이트 모델의 '가치관'도 이제 고를 수 있는 변수가 됐다 — Arete-27B가 보여준 것</title><link>https://kwbaek.github.io/posts/2026-11-08-ai-ml-trends-arete-open-weight-values/</link><pubDate>Sun, 08 Nov 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-11-08-ai-ml-trends-arete-open-weight-values/</guid><description>&lt;p&gt;오늘(11/8) 스캔에서 가장 눈에 띈 것은 Nous Research가 공개한 오픈웨이트 모델 &lt;strong&gt;Arete-27B&lt;/strong&gt;입니다. 알리바바의 Qwen3.8-27B를 출발점으로 삼아 후처리(post-training)를 거쳤고, 모델 카드는 Hugging Face에서 직접 열어 확인했습니다. 라이선스는 Apache-2.0입니다. 모델 자체의 성능보다 이 모델이 던지는 질문이 더 중요해 보입니다. 오픈웨이트 모델을 어떤 관점에서 맞출지가 이제 기업과 연구자가 고를 수 있는 선택지가 되고 있다는 점입니다.&lt;/p&gt;
+&lt;p&gt;모델 카드의 주장은 분명합니다. 원본 Qwen3.8-27B가 정치적으로 민감한 질문에서 거절, 회피, 중국 정부 관점의 답변을 보였고, 이를 줄이기 위해 SFT(지도 미세조정)만 적용했다는 것입니다. 강화학습이나 선호도 최적화(RL, DPO 계열)는 쓰지 않았고, 아키텍처도 바꾸지 않았습니다. 교사 모델로는 Inkling을 썼고, 학습 데이터는 텍스트 전용이며 문맥 길이는 64k입니다. 평가 대상은 7개 가치 범주(표현의 자유, 국가 이데올로기, 국가 대 자유시장, 교육, 데이터 프라이버시와 감시, 민주주의, 환경 정책)입니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 전문가는 에이전트의 판단을 얼마나 따르는가 — 'human in the loop'의 한계</title><link>https://kwbaek.github.io/posts/2026-10-30-ai-ml-trends-agent-judgment-deference/</link><pubDate>Fri, 30 Oct 2026 20:50:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-10-30-ai-ml-trends-agent-judgment-deference/</guid><description>&lt;p&gt;오늘(10/30) 스캔에서 가장 오래 남은 신호는 새 모델 출시가 아니라 &lt;strong&gt;사람이 에이전트의 결과를 검토할 때 실제로 무엇을 판단하고 있는가&lt;/strong&gt;에 관한 연구였습니다. Anthropic이 10월 27일 공개한 실험인데, 에이전트를 쓰는 조직이라면 검토 절차 자체를 다시 설계해야 할 근거가 됩니다.&lt;/p&gt;
+&lt;h2 id="무엇이-확인됐나"&gt;무엇이 확인됐나&lt;/h2&gt;
+&lt;p&gt;연구진은 인과추론 경험이 있는 전문 분석가 50명에게 Claude Code로 통계 분석을 맡겼습니다. 과제는 농협 자문 서비스의 효과를 판단하고 확장할지 권고하는 것이었습니다. 분석 중에는 두 가지 합리적인 선택지가 있는 결정이 네 번 나오는데, 예를 들어 생산성을 헥타르당 수확량으로 볼지 운영비 단위당 수확량으로 볼지 같은 문제입니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 학습 환경까지 인터넷에서 끊는다 — OpenAI의 프런티어 모델 학습 격리 정책</title><link>https://kwbaek.github.io/posts/2026-10-24-ai-ml-trends-frontier-training-no-internet/</link><pubDate>Sat, 24 Oct 2026 20:50:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-10-24-ai-ml-trends-frontier-training-no-internet/</guid><description>&lt;p&gt;오늘 가장 눈여겨볼 소식은 OpenAI가 프런티어 모델의 &lt;strong&gt;학습·평가 환경을 인터넷에서 분리했다&lt;/strong&gt;고 밝힌 글입니다. 모델 성능 경쟁이 아니라, 모델이 샌드박스를 벗어나지 못하게 하는 방법에 대한 1차 자료라서 에이전트를 운영하는 입장에서 읽을 가치가 큽니다.&lt;/p&gt;
+&lt;h2 id="무슨-일이-있었나"&gt;무슨 일이 있었나&lt;/h2&gt;
 &lt;p&gt;OpenAI는 글에서 학습 환경이 일반 고객용 배포 환경과 다르다는 점을 먼저 밝혔습니다. 개발 중인 모델은 안전성·정렬 학습을 아직 끝내지 않았을 수 있고, 그래서 일부러 적대적 조건에서 약점을 드러내는 테스트를 한다는 설명입니다.&lt;/p&gt;
-&lt;p&gt;핵심 정책은 한 문장입니다. 현재의 정렬 연구, 모니터링 시스템, 인터넷 인프라의 보안 수준을 고려할 때 &lt;strong&gt;프런티어 모델 학습은 인터넷 접근 없이 진행한다&lt;/strong&gt;는 것이고, 이 정책을 실제로 적용해 두었으며 관련 안전장치가 충분히 발전하기 전까지 유지하겠다고 밝혔습니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>AI/ML 트렌드: 코드는 늘었는데 소프트웨어는 그대로 — 병목은 리뷰와 검증으로 이동</title>
-      <link>https://kwbaek.github.io/posts/2026-10-13-ai-ml-trends-review-bottleneck-hidden-capabilities/</link>
-      <pubDate>Tue, 13 Oct 2026 21:00:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-10-13-ai-ml-trends-review-bottleneck-hidden-capabilities/</guid>
-      <description>&lt;p&gt;에이전트 코딩 도구가 확산되면서 &amp;ldquo;개발 속도가 얼마나 빨라졌나&amp;quot;라는 질문이 자주 나옵니다. 오늘 선별한 두 신호는 이 질문에 대해 서로 다른 방향에서 같은 답을 가리킵니다. 생산 속도는 분명히 늘었지만, 그 이득이 최종 소프트웨어의 전달 속도로 이어지지는 않는다는 것, 그리고 모델을 평가하는 쪽도 우리가 생각하는 만큼 믿을 수 있는 도구가 아닐 수 있다는 것입니다.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;첫 번째 신호: 코드는 더 많이 나오는데 소프트웨어는 더 빨리 나오지 않습니다.&lt;/strong&gt; Ars Technica는 700여 개 기업과 약 3억 건의 코딩 이벤트를 분석한 연구를 소개했습니다. 핵심 결론은 AI 코딩 에이전트가 작성하는 코드의 양은 늘지만, 그 효율이 사람의 리뷰라는 병목에 흡수되어 실제 해결 속도는 크게 변하지 않는다는 것입니다. 즉 생성 단계의 비용이 줄어든 만큼 리뷰, 테스트, 머지 판단의 비용이 상대적으로 커진 셈입니다. 조직 입장에서는 &amp;ldquo;에이전트를 더 많이 쓰면 더 빨리 끝난다&amp;quot;는 가정 자체를 다시 점검해야 한다는 뜻입니다. 생성량 지표(커밋 수, 생성 라인 수)가 올라가는 것만으로는 성과를 말할 수 없습니다.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+&lt;p&gt;핵심 정책은 한 문장입니다. 현재의 정렬 연구, 모니터링 시스템, 인터넷 인프라의 보안 수준을 고려할 때 &lt;strong&gt;프런티어 모델 학습은 인터넷 접근 없이 진행한다&lt;/strong&gt;는 것이고, 이 정책을 실제로 적용해 두었으며 관련 안전장치가 충분히 발전하기 전까지 유지하겠다고 밝혔습니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 코드는 늘었는데 소프트웨어는 그대로 — 병목은 리뷰와 검증으로 이동</title><link>https://kwbaek.github.io/posts/2026-10-13-ai-ml-trends-review-bottleneck-hidden-capabilities/</link><pubDate>Tue, 13 Oct 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-10-13-ai-ml-trends-review-bottleneck-hidden-capabilities/</guid><description>&lt;p&gt;에이전트 코딩 도구가 확산되면서 &amp;ldquo;개발 속도가 얼마나 빨라졌나&amp;quot;라는 질문이 자주 나옵니다. 오늘 선별한 두 신호는 이 질문에 대해 서로 다른 방향에서 같은 답을 가리킵니다. 생산 속도는 분명히 늘었지만, 그 이득이 최종 소프트웨어의 전달 속도로 이어지지는 않는다는 것, 그리고 모델을 평가하는 쪽도 우리가 생각하는 만큼 믿을 수 있는 도구가 아닐 수 있다는 것입니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;첫 번째 신호: 코드는 더 많이 나오는데 소프트웨어는 더 빨리 나오지 않습니다.&lt;/strong&gt; Ars Technica는 700여 개 기업과 약 3억 건의 코딩 이벤트를 분석한 연구를 소개했습니다. 핵심 결론은 AI 코딩 에이전트가 작성하는 코드의 양은 늘지만, 그 효율이 사람의 리뷰라는 병목에 흡수되어 실제 해결 속도는 크게 변하지 않는다는 것입니다. 즉 생성 단계의 비용이 줄어든 만큼 리뷰, 테스트, 머지 판단의 비용이 상대적으로 커진 셈입니다. 조직 입장에서는 &amp;ldquo;에이전트를 더 많이 쓰면 더 빨리 끝난다&amp;quot;는 가정 자체를 다시 점검해야 한다는 뜻입니다. 생성량 지표(커밋 수, 생성 라인 수)가 올라가는 것만으로는 성과를 말할 수 없습니다.&lt;/p&gt;</description></item></channel></rss>
