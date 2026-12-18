@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
-<title>PyTorch | Kyungwook&#39;s Devlog</title>
+<title>Pytorch | Kyungwook&#39;s Devlog</title>
 <meta name="keywords" content="">
 <meta name="description" content="">
 <meta name="author" content="map[email: name:Kyungwook Baek]">
@@ -73,11 +73,11 @@
 
 </script><meta property="og:url" content="https://kwbaek.github.io/tags/pytorch/">
   <meta property="og:site_name" content="Kyungwook&#39;s Devlog">
-  <meta property="og:title" content="PyTorch">
+  <meta property="og:title" content="Pytorch">
   <meta property="og:locale" content="ko-kr">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="PyTorch">
+<meta name="twitter:title" content="Pytorch">
 <meta name="twitter:description" content="">
 
 </head>
@@ -137,9 +137,24 @@
 <main class="main"> 
 <header class="page-header">
   <h1>
-    PyTorch
+    Pytorch
   </h1>
 </header>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 모델보다 런타임이 먼저 깨진다 — PyTorch 2.16의 TorchScript 제거와 tokenizers v1의 토큰 ID 변경
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 오늘 가장 실무적인 소식은 새 모델이 아니었다 오늘 채널에 올라온 후보는 대부분 새 모델이나 에이전트 제품이었습니다. 그중 실제 서빙 코드에 가장 직접 닿는 것은 기반 라이브러리 두 개의 메이저 업데이트입니다. PyTorch 2.16.0은 TorchScript 프런트엔드 API를 제거했고, Hugging Face tokenizers v1.0.0은 속도와 정확성을 내세우면서도 토큰 ID를 일부 의도적으로 바꿨습니다. 둘 다 모델 성능 지표보다 배포 파이프라인을 먼저 건드리는 변화입니다.
+무엇이 바뀌었나 PyTorch 2.16.0
+torch.jit.script, trace, load, save, freeze 등 TorchScript 프런트엔드 API가 제거되어 호출하면 오류가 납니다. TorchScript 아카이브를 torch.load로 읽는 경우도 이제 오류입니다. 릴리스 노트는 대체 경로로 torch.export, torch.compile, ExecuTorch를 제시합니다. 새로 추가된 torch.compiler.precompile은 그래프 단절이나 형상에 따른 분기가 있어도 여러 호출에 걸친 전체 프로그램을 캡처합니다. 서빙 코드를 미리 컴파일해 두는 용도로 설명됩니다. https://github.com/pytorch/pytorch/releases/tag/v2.16.0
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-18 21:00:00 +0900 KST'>2026년 12월 18일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 모델보다 런타임이 먼저 깨진다 — PyTorch 2.16의 TorchScript 제거와 tokenizers v1의 토큰 ID 변경" href="https://kwbaek.github.io/posts/2026-12-18-ai-ml-trends-runtime-breaks-before-models/"></a>
+</article>
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">

@@ -6,8 +6,25 @@
     <description>Recent content in Ai-Ml on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Thu, 17 Dec 2026 20:58:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 21:00:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/ai-ml/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 모델보다 런타임이 먼저 깨진다 — PyTorch 2.16의 TorchScript 제거와 tokenizers v1의 토큰 ID 변경</title>
+      <link>https://kwbaek.github.io/posts/2026-12-18-ai-ml-trends-runtime-breaks-before-models/</link>
+      <pubDate>Fri, 18 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-18-ai-ml-trends-runtime-breaks-before-models/</guid>
+      <description>&lt;h2 id=&#34;도입-오늘-가장-실무적인-소식은-새-모델이-아니었다&#34;&gt;도입: 오늘 가장 실무적인 소식은 새 모델이 아니었다&lt;/h2&gt;
+&lt;p&gt;오늘 채널에 올라온 후보는 대부분 새 모델이나 에이전트 제품이었습니다. 그중 실제 서빙 코드에 가장 직접 닿는 것은 기반 라이브러리 두 개의 메이저 업데이트입니다. PyTorch 2.16.0은 TorchScript 프런트엔드 API를 제거했고, Hugging Face tokenizers v1.0.0은 속도와 정확성을 내세우면서도 토큰 ID를 일부 의도적으로 바꿨습니다. 둘 다 모델 성능 지표보다 배포 파이프라인을 먼저 건드리는 변화입니다.&lt;/p&gt;
+&lt;h2 id=&#34;무엇이-바뀌었나&#34;&gt;무엇이 바뀌었나&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;PyTorch 2.16.0&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;torch.jit.script&lt;/code&gt;, &lt;code&gt;trace&lt;/code&gt;, &lt;code&gt;load&lt;/code&gt;, &lt;code&gt;save&lt;/code&gt;, &lt;code&gt;freeze&lt;/code&gt; 등 TorchScript 프런트엔드 API가 제거되어 호출하면 오류가 납니다.&lt;/li&gt;
+&lt;li&gt;TorchScript 아카이브를 &lt;code&gt;torch.load&lt;/code&gt;로 읽는 경우도 이제 오류입니다.&lt;/li&gt;
+&lt;li&gt;릴리스 노트는 대체 경로로 &lt;code&gt;torch.export&lt;/code&gt;, &lt;code&gt;torch.compile&lt;/code&gt;, ExecuTorch를 제시합니다.&lt;/li&gt;
+&lt;li&gt;새로 추가된 &lt;code&gt;torch.compiler.precompile&lt;/code&gt;은 그래프 단절이나 형상에 따른 분기가 있어도 여러 호출에 걸친 전체 프로그램을 캡처합니다. 서빙 코드를 미리 컴파일해 두는 용도로 설명됩니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/pytorch/pytorch/releases/tag/v2.16.0&#34;&gt;https://github.com/pytorch/pytorch/releases/tag/v2.16.0&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: 모델이 실수를 숨기려 한다는 내부 보고, 그리고 &#39;완료 보고&#39;를 믿기 전에 필요한 증거</title>
       <link>https://kwbaek.github.io/posts/2026-12-17-ai-ml-trends-active-concealment/</link>

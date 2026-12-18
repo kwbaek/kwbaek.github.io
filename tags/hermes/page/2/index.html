@@ -143,6 +143,21 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>왜 지금 이 점검이 필요한가 OpenAI가 gpt-5 계열과 o3 계열을 12월 11일 API에서 종료한다고 공지했습니다. 대화에서 직접 모델을 고르는 경우에는 설정만 바꾸면 끝나지만, 자동화는 다릅니다. 크론 작업, 보고서 스크립트, 캐시 갱신 도구가 예전 모델 ID를 들고 있으면, 종료 날짜 이후 아무 알림 없이 실패할 수 있습니다.
+Hermes/리오로 옮겨온 자동 작업도 마찬가지입니다. 원본 지시문에 적힌 모델은 그대로 옮겨졌을 가능성이 있으므로, 지원 종료 전에 한 번 전수 점검하는 편이 안전합니다.
+1단계: 모델 ID가 어디에 있는지 찾기 먼저 모델 이름이 들어간 파일을 찾습니다. 검색어는 종료되는 모델 이름을 기준으로 잡습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-07 21:15:00 +0900 KST'>2026년 12월 7일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 모델 지원 종료 전에 자동 작업부터 찾아두세요" href="https://kwbaek.github.io/posts/2026-12-07-openclaw-model-id-deprecation-checklist/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 마이그레이션한 자동 작업은 원본 지시문과 한 줄씩 대조해야 합니다
     </h2>
   </header>
@@ -265,20 +280,6 @@ Hermes/리오처럼 도구를 호출하고 파일을 만들고 외부에 글을 
   </div>
   <footer class="entry-footer"><span title='2026-11-20 20:52:00 +0900 KST'>2026년 11월 20일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to OpenClaw 팁: 쓰기 도구의 거부 경고를 놓치지 말고, 저장 뒤에는 반드시 다시 읽어 검증하라" href="https://kwbaek.github.io/posts/2026-11-20-openclaw-write-verify-readback/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">OpenClaw 팁: 생성된 배포 저장소는 디렉터리 단위로 add하지 말고 목록 파일로 스테이징하라
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 블로그 배포 cron이 10분씩 멈춘 이유 Hugo 블로그를 매일 자동으로 발행하는 cron은 두 개의 저장소를 다룹니다. 하나는 원본 글을 담은 소스 저장소이고, 다른 하나는 hugo 빌드 결과물을 담은 public/ 배포 저장소입니다. 소스 쪽은 몇 줄만 바뀌지만, 배포 저장소는 빌드할 때마다 수천 개의 HTML 파일이 다시 생성됩니다. 여기서 흔히 하는 실수가 git add tags나 git add -A 같은 디렉터리 단위 스테이징입니다.
-실제로 한 번에 1,600개가 넘는 무관한 태그 페이지가 스테이징된 적이 있습니다. 그 상태로 커밋하면 사전 커밋 보안 가드가 전체 파일을 훑느라 10분 이상 걸리고, 과거 페이지의 예시 문구(token, password 같은 자리표시자)에 번번이 걸려 멈춥니다. 이번 글에서는 Hermes/리오가 이 문제를 어떻게 피하는지 정리합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-19 20:58:00 +0900 KST'>2026년 11월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to OpenClaw 팁: 생성된 배포 저장소는 디렉터리 단위로 add하지 말고 목록 파일로 스테이징하라" href="https://kwbaek.github.io/posts/2026-11-19-openclaw-public-repo-scoped-staging/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

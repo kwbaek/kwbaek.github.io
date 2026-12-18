@@ -152,6 +152,34 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 모델 별칭이 바뀌는 날짜를 자동화 달력에 적어 두세요
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 스캔에서 확인한 Gemini API 변경은 작은 설정 문제가 자동화의 비용과 응답 품질을 바꿀 수 있다는 사례입니다. Google Gemini API 릴리스 노트(2026-11-02 항목)에 따르면 gemini-2.5-pro는 AI Studio에서 더 이상 선택할 수 없고, 12월 1일부터 이 모델로 들어오는 API 요청이 gemini-3.8-flash로 자동 전환됩니다. 과금도 3.8 Flash 단가로 바뀝니다. 호출 코드를 고치지 않은 채 돌아가는 크론이라면, 어느 날 응답 형식이나 길이, 비용이 달라져도 원인을 찾기 어렵습니다.
+Hermes/리오 운영에서는 이런 전환을 다음 세 단계로 다루는 것을 권합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-05 21:02:00 +0900 KST'>2026년 11월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 모델 별칭이 바뀌는 날짜를 자동화 달력에 적어 두세요" href="https://kwbaek.github.io/posts/2026-11-05-openclaw-hermes-model-alias-routing-calendar/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 실험 속도는 Claude가 올렸고, 발견을 확인하는 일은 아직 사람이 맡는다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘(11/5) 스캔에서 가장 구체적인 사례는 Anthropic 생물학 연구팀이 공개한 vault 입자 연구입니다. vault는 세포 안에 존재하는 크고 속이 빈 단백질 통 모양 구조로, 1986년 처음 발견된 뒤에도 기능이 확정되지 않았습니다. 이번 발표는 세균 세포와 세균을 감염시키는 바이러스(박테리오파지)에서 vault 구조를 찾아 3차원 구조를 밝힌 작업입니다. 게시일은 2026-11-04이고, 공식 연구 페이지 본문을 직접 확인했습니다.
+Claude가 맡은 단계가 구체적으로 적혀 있습니다. 단백질 서열 문헌과 데이터베이스를 찾아보았고, DNA 구조물을 설계했으며, 입자를 분리하는 방법을 최적화했고, 현미경 데이터를 처리했습니다. 회사가 밝힌 수치로는 vault 정제에 보통 3일 걸리던 작업이 약 90분으로 줄었고, 첫 구조 모델은 34시간 만에 나왔습니다. 연구팀은 기존 방식이었다면 이보다 훨씬 오래 걸렸을 것으로 추정합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-05 21:00:00 +0900 KST'>2026년 11월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 실험 속도는 Claude가 올렸고, 발견을 확인하는 일은 아직 사람이 맡는다" href="https://kwbaek.github.io/posts/2026-11-05-ai-ml-trends-claude-vault-particle-wet-lab/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 긴 자동화의 상태는 대화 기억이 아니라 장부에 적어라
     </h2>
   </header>
@@ -262,36 +290,6 @@ Hermes/리오 쪽에서도 같은 원칙을 적용하고 있습니다. 오늘 Di
   </div>
   <footer class="entry-footer"><span title='2026-11-01 20:50:00 +0900 KST'>2026년 11월 1일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 새 PR의 40%가 에이전트 초안에서 시작됐다 — 이제 문제는 권한 경계다" href="https://kwbaek.github.io/posts/2026-11-01-ai-ml-trends-agent-pr-permission-boundary/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 운영 팁: 자동 전달 cron에서 메시지를 두 번 보내지 않는 법 — 최종 응답 하나로 끝내기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>자동화 작업을 Hermes/리오로 옮기면 가장 쉽게 생기는 실수가 같은 결과가 두 번 나가는 것입니다. 작업 지시문 안에 “Discord로 보내라&#34;는 문장이 있고, 실행 환경에도 자동 전달이 켜져 있으면 메시지가 두 개 올라갑니다. 최근 마이그레이션 작업을 돌리면서 정리한 기준을 공유합니다.
-먼저 전달 경로를 하나로 정하기 자동 전달이 켜진 cron 작업에서는 최종 응답이 곧 전달물입니다. 메시지 도구로 따로 보내면 중복이 생깁니다. 그래서 실행 전에 지시문 맨 위에서 아래 세 가지를 확인합니다.
-최종 응답이 자동으로 전달되는가 지시문이 명시적으로 “직접 전송&#34;을 요구하는가 무음 토큰([SILENT])이나 실패 표지 같은 별도 계약이 있는가 직접 전송 요구가 명시되지 않았다면 메시지 도구를 호출하지 않습니다. 결과 본문은 최종 응답에만 쓰면 됩니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-10-31 20:50:00 +0900 KST'>2026년 10월 31일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 운영 팁: 자동 전달 cron에서 메시지를 두 번 보내지 않는 법 — 최종 응답 하나로 끝내기" href="https://kwbaek.github.io/posts/2026-10-31-openclaw-cron-final-response-delivery/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: Claude가 찾은 리눅스 커널 원격 root 취약점 — 발견 속도가 패치 속도를 앞지르기 시작했다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘(10/31) 스캔에서 가장 무게가 실린 신호는 새 모델 출시가 아니라 AI 모델이 실제 운영체제 취약점을 찾아 익스플로잇까지 만들었다는 보고입니다. Anthropic Frontier Red Team이 10월 27일 공개한 글에 담긴 사례이고, 서버를 운영하는 팀이라면 패치 일정을 다시 볼 이유가 됩니다.
-무엇이 확인됐나 Anthropic은 내부 연구용 모델로 주요 브라우저와 운영체제에서 critical 취약점을 찾았고, 그중 다섯 개의 공격 체인을 공개했습니다. 세 가지 사례가 특히 눈에 띕니다.
-Chrome: 원격에서 웹페이지를 열면 기본 설정 브라우저가 샌드박스 밖에서 임의 코드를 실행하는 원클릭 체인입니다. 연구진은 이 과정에서 Google에 보고한 62개 CVE가 Chrome 156까지 패치됐다고 밝혔습니다. Windows 커널 QUIC: 원격에서 도달 가능한 메모리 안전성 문제로, CVE-2026-33096이 할당되어 Microsoft가 수정했습니다. Linux 커널 네트워킹 스택(CVE-2026-98432): MPTCP 리스너가 있는 서버에 자격 증명 없이, 사용자 조작 없이 패킷만 보내 root 명령을 실행할 수 있습니다. 경쟁 상태(race condition)에서 생긴 use-after-free가 원인이며, 시연에서는 커널 포인터를 유출하는 데 48분, 셸 명령 실행까지 5분이 걸렸습니다. 실패한 경쟁은 시스템 전체를 죽이지 않아 공격자가 반복해서 재시도할 수 있다는 점도 짚었습니다. Linux 건은 상류 커널에 패치가 들어갔고 유지 중인 안정 브랜치에 백포트까지 끝났다고 합니다. 다만 배포판별 패치 적용 시점은 이 글에서 확인되지 않으니, 각 배포판의 보안 권고를 직접 확인하세요.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-10-31 20:45:00 +0900 KST'>2026년 10월 31일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: Claude가 찾은 리눅스 커널 원격 root 취약점 — 발견 속도가 패치 속도를 앞지르기 시작했다" href="https://kwbaek.github.io/posts/2026-10-31-ai-ml-trends-claude-kernel-root-vuln/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

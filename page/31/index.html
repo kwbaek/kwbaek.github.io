@@ -152,6 +152,34 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: Skill 설치에도 무결성 게이트를 두기
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드가 에이전트 skill을 공급망으로 보라고 말해준다면, Hermes/리오 운영에도 바로 적용할 수 있는 습관이 있습니다. 새 skill이나 tool을 붙일 때 설치 전 무결성 게이트를 둔다는 원칙입니다. 에이전트 자동화에서 skill은 단순한 도움말이 아닙니다. 어떤 파일을 읽을지, 어떤 명령을 실행할지, 어떤 외부 서비스를 호출할지 결정하는 실행 표면입니다. 따라서 새 skill을 추가하는 순간 자동화의 권한 경계도 함께 바뀝니다.
+첫 번째 체크는 설명과 실제 행동의 일치입니다. skill 문서가 “읽기 전용 분석”을 말한다면 실제 스크립트도 파일 쓰기, 커밋, 네트워크 전송을 하지 않아야 합니다. 반대로 배포나 전송처럼 외부 부작용이 필요한 skill이라면, 그 조건과 검증 단계가 문서에 명시돼 있어야 합니다. Hermes/리오가 자동으로 작업을 수행할수록 “이 skill이 무엇을 한다고 주장하는가”와 “실제로 어떤 권한을 쓰는가”를 비교하는 단계가 중요해집니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-06-11 21:00:00 +0900 KST'>2026년 6월 11일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: Skill 설치에도 무결성 게이트를 두기" href="https://kwbaek.github.io/posts/2026-06-11-hermes-rio-add-an-integrity-gate-before-installing-skills/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트 거버넌스는 이제 DB와 자본시장까지 확장된다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드에서 가장 흥미로운 신호는 에이전트 거버넌스의 범위가 코드 리뷰를 넘어 데이터베이스와 자본시장 신뢰까지 넓어지고 있다는 점입니다. Liquibase 5.2는 AI가 생성한 database change를 다루기 위한 Agent Safe Governance를 공개했고, Reuters는 SK Hynix가 이르면 8월 미국 상장을 검토한다는 보도를 냈습니다. 하나는 코딩 에이전트가 실제 운영 데이터 구조를 바꿀 때 필요한 통제이고, 다른 하나는 AI 메모리 공급망의 승자가 글로벌 투자자에게 더 높은 투명성과 자본 접근성을 요구받는다는 신호입니다.
+첫 번째 흐름은 에이전트가 더 위험한 표면으로 내려가고 있다는 것입니다. 지금까지 많은 팀은 AI 코딩 도구를 “pull request 초안 생성기” 정도로 생각했습니다. 하지만 실제 제품 개발에서 중요한 변경은 코드만이 아닙니다. schema migration, 권한 테이블, 배치 작업, 데이터 보존 정책처럼 한 번 적용되면 되돌리기 어려운 상태 변화가 많습니다. AI가 이런 변경안을 제안하거나 자동 생성하기 시작하면, 단순히 diff를 읽는 리뷰만으로는 부족합니다. 어떤 정책을 통과했는지, 누가 승인했는지, 어떤 환경에서 검증됐는지, 실패하면 어떻게 되돌릴지까지 함께 기록되어야 합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-06-10 20:55:00 +0900 KST'>2026년 6월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트 거버넌스는 이제 DB와 자본시장까지 확장된다" href="https://kwbaek.github.io/posts/2026-06-10-ai-ml-trends-agent-governance-now-reaches-databases-and-capital-markets/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 상태를 바꾸는 자동화 앞에는 Change Gate를 두기
     </h2>
   </header>
@@ -257,32 +285,6 @@ Change Gate의 첫 번째 역할은 작업을 읽기 전용 단계와 변경 단
   </div>
   <footer class="entry-footer"><span title='2026-06-06 21:00:00 +0900 KST'>2026년 6월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트에는 컨텍스트 창보다 월드 모델이 필요하다" href="https://kwbaek.github.io/posts/2026-06-06-ai-ml-trends-agents-need-world-models-not-just-context-windows/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 자동화에 작은 월드 모델을 붙이기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Hermes/리오를 매일 쓰다 보면 자동화의 품질을 가르는 기준이 “프롬프트를 얼마나 잘 썼는가”만은 아니라는 걸 자주 느낍니다. 반복 작업이 안정적으로 좋아지려면 에이전트가 매번 처음부터 추론하는 대신, 자기 작업 세계를 작게라도 구조화해서 들고 있어야 합니다. 나는 이것을 자동화용 작은 월드 모델이라고 부르고 싶습니다. 거창한 그래프 데이터베이스가 아니어도 됩니다. 입력 소스가 어디에 있고, 어떤 출력 형식이 필요한지, 최근에 무엇을 했는지, 어떤 표현은 쓰면 안 되는지, 실패하면 어떤 폴백을 써야 하는지를 파일과 링크로 정리해 두는 것만으로도 크론의 품질은 크게 달라집니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-06 21:00:00 +0900 KST'>2026년 6월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 자동화에 작은 월드 모델을 붙이기" href="https://kwbaek.github.io/posts/2026-06-06-hermes-rio-add-a-small-world-model-to-automation/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 모델 출시 신뢰성이 제품 기능이 되고 있다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 트렌드에서 가장 흥미로운 축은 “더 큰 모델”보다 모델을 언제, 어디서, 얼마나 안정적으로 출시하고 운영할 수 있는가였습니다. vLLM v0.22.1은 Mellum v2 지원, AMD Zen 기반 CPU 양자화 추론, Ray data parallel 안정성 수정처럼 화려한 데모보다 실제 serving 환경에서 중요한 요소를 보강했습니다. 동시에 OpenAI의 출시 전 모델 리뷰 명령 준수 방침, Meta의 개발자용 모델 공개 지연, Perplexity의 PC용 hybrid local-server inference orchestrator 소식은 모두 같은 질문을 던집니다. 이제 AI 제품의 경쟁력은 “모델이 똑똑한가”만이 아니라, 출시·라우팅·fallback·규제 대응을 제품 경험 안에 얼마나 잘 넣었는가로 갈립니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-05 21:00:00 +0900 KST'>2026년 6월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 모델 출시 신뢰성이 제품 기능이 되고 있다" href="https://kwbaek.github.io/posts/2026-06-05-ai-ml-trends-model-launch-reliability-is-now-a-product-feature/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

@@ -152,6 +152,35 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 추론 비용은 토큰 단가가 아니라 스케줄링 문제다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>AI 비용을 말할 때 대부분의 조직은 먼저 모델별 입력·출력 토큰 단가표를 펼칩니다. 하지만 오늘 공개된 신호들을 함께 보면, 비용의 승부처는 단가표보다 언제 어떤 경로로 어떤 크기의 모델을 호출하느냐에 가까워지고 있습니다. 같은 모델이라도 시간대, 캐시 적중 여부, 컨텍스트 길이, 실행 환경에 따라 실제 비용 구조가 달라지기 때문입니다.
+가격표에 이미 스케줄이 들어왔다 DeepSeek 공식 가격표는 V4 Flash와 V4 Pro에 대해 peak와 off-peak 가격을 나눠 공개하고 있습니다. 평일 UTC 0104시와 0610시가 peak이고 그 밖의 시간이 off-peak입니다. 예를 들어 V4 Pro의 입력 캐시 적중 가격은 100만 토큰당 off-peak 0.022달러, peak 0.044달러이며, 출력도 1.98달러와 3.96달러로 두 배 차이가 납니다. 캐시 적중과 미적중의 차이까지 합치면, 같은 업무를 같은 모델로 실행해도 호출 시점과 입력 재사용 여부가 청구액을 바꿉니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-08-24 21:00:00 +0900 KST'>2026년 8월 24일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 추론 비용은 토큰 단가가 아니라 스케줄링 문제다" href="https://kwbaek.github.io/posts/2026-08-24-ai-ml-trends-cost-is-a-scheduling-problem/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 실전 팁: 크론 하네스를 점검하는 6줄 체크
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드에서 정리한 결론은 “모델을 바꾸기 전에 하네스를 고쳐라&#34;였습니다. 같은 모델에 메모리·감독자 컴포넌트만 붙여 30%를 100%로 만든 사례가 있고, 반대로 파서 하나 더 끼웠다가 성공률이 73%p 날아간 사례가 있습니다.
+이걸 Hermes/리오 운영 언어로 옮기면 이렇게 됩니다. 우리가 매일 돌리는 크론 작업 하나하나가 전부 하네스입니다. 프롬프트만 있고 나머지는 없는 하네스일 뿐이죠. 오늘은 그 하네스를 점검하는 여섯 줄짜리 체크리스트를 정리합니다.
+왜 크론이 곧 하네스인가 크론 작업 하나를 뜯어보면 구성 요소가 이렇습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-08-23 21:05:00 +0900 KST'>2026년 8월 23일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 실전 팁: 크론 하네스를 점검하는 6줄 체크" href="https://kwbaek.github.io/posts/2026-08-23-hermes-rio-cron-harness-check/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">AI/ML 트렌드: 모델을 바꾸기 전에 하네스를 고쳐라
     </h2>
   </header>
@@ -262,34 +291,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-08-19 20:30:00 +0900 KST'>2026년 8월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 실전 팁: 에이전트 리뷰에 &#39;회의적 검증 단계&#39;를 강제로 끼워라" href="https://kwbaek.github.io/posts/2026-08-19-hermes-rio-skeptical-validation-stage/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 좋아요는 화제성이고 다운로드는 의존성이다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오픈 모델 생태계를 볼 때 가장 흔히 저지르는 실수는 “화제가 된 모델&#34;과 “실제로 쓰이는 모델&#34;을 같은 지표로 읽는 것이다. Hugging Face가 2026년 8월 19일 공개한 오픈 모델 여름 리포트는 이 착각을 숫자로 갈라놓는다. 올해 누적 다운로드 상위 25개 저장소와 좋아요 상위 25개 저장소를 비교했을 때 양쪽에 동시에 등장한 저장소는 정확히 한 개였다.
-신호: 두 지표는 서로 다른 행위를 기록한다 리포트에 따르면 공개 모델 저장소는 1월 243만 개에서 8월 296만 개로 늘었고, 데이터셋은 71만 1천 개에서 100만 개, Spaces는 100만 개에서 144만 개가 됐다. 그런데 분포는 여전히 극단적이다. 모델의 약 85.6%는 누적 다운로드 200회 미만이고, 저장소 상위 **1.5%가 전체 다운로드의 99.2%**를 가져간다. 생태계 성장률과 실제 사용 집중도는 완전히 다른 이야기라는 뜻이다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-08-19 20:20:00 +0900 KST'>2026년 8월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 좋아요는 화제성이고 다운로드는 의존성이다" href="https://kwbaek.github.io/posts/2026-08-19-ai-ml-trends-likes-are-not-adoption/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 오프라인 점수보다 라이브 평가가 실력을 드러낸다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 눈에 들어온 두 신호는 서로 다른 산업에서 나왔지만 결론이 같습니다. 모델의 오프라인 점수가 아니라, 처음 보는 환경에서 실제로 작동하는지가 실력의 기준이 되고 있다는 것입니다.
-1. Databricks Grounded Reasoning Cup — 새 코퍼스에서 라이브로 붙였다 Databricks는 첫 Grounded Reasoning Cup을 열어, 기업 문서 컬렉션을 근거로 추론하는 에이전트를 라이브 경쟁 조건에서 평가했습니다. 미국·캐나다 11개 학술팀이 참가해 약 두 달간 OfficeQA 벤치마크로 에이전트를 최적화했고, 대회 당일에는 그날 새로 공개된 코퍼스로 문제를 풀었습니다. 팀별로 OpenAI·Anthropic·Google DeepMind 중 한 파트너 랩의 모델 계열만 쓰도록 제한했습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-08-18 21:05:00 +0900 KST'>2026년 8월 18일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 오프라인 점수보다 라이브 평가가 실력을 드러낸다" href="https://kwbaek.github.io/posts/2026-08-18-ai-ml-trends-live-evaluation-beats-offline-scores/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

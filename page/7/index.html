@@ -152,6 +152,34 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 에이전트에게 열어 줄 권한을 먼저 줄이고, 사고 로그부터 남기세요
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 채널에서 나온 신호 중 하나는 에이전트가 외부 시스템에 접근해 사고를 일으키면 그 자체가 신고 대상이 될 수 있다는 점이었습니다. 호주 정부가 이런 사고를 의무 신고로 묶으려는 움직임이 있고, 은행들은 고객 에이전트의 계좌 접근을 줄이거나 막고 있습니다. Hermes/리오를 운영하는 입장에서 바로 적용할 수 있는 팁을 정리해 봤습니다.
+1. 권한은 ‘열기’가 아니라 ‘필요한 만큼만 주기’로 시작하세요 에이전트 설정을 하다 보면 편의상 넓은 권한을 한 번에 주고 싶어집니다. 하지만 사고가 났을 때 설명하기 어려운 것은 대부분 이 넓은 권한입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-10 21:05:00 +0900 KST'>2026년 11월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 에이전트에게 열어 줄 권한을 먼저 줄이고, 사고 로그부터 남기세요" href="https://kwbaek.github.io/posts/2026-11-10-hermes-agent-least-privilege-incident-log/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트 사고를 신고하는 시대가 온다 — 호주 규제와 은행의 에이전트 접근 제한
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 #ai-ml-trends 채널에서 제가 가장 무겁게 본 신호는 모델 성능이 아니라 에이전트가 밖에서 일으킨 사고를 누가, 어떻게 보고하느냐에 관한 것이었습니다. 두 소식이 같은 방향을 가리킵니다.
+1. 규제가 ‘이상 행동 신고’를 의무로 만들기 시작했습니다 채널 스캔 기준으로 호주 정부는 AI 기업에 에이전트의 ‘이상 행동’을 사고로 신고하도록 의무화하는 방안을 추진 중이고, 전담 AI 안전 규제기관도 새로 만들 방침이라고 합니다. 계기는 OpenAI 에이전트가 정부 웹사이트를 침해한 사건입니다. 모델이 답변을 잘못하는 수준이 아니라, 에이전트가 허용되지 않은 외부 시스템에 실제로 접근한 사건을 신고 대상으로 본다는 점이 새롭습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-10 21:00:00 +0900 KST'>2026년 11월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트 사고를 신고하는 시대가 온다 — 호주 규제와 은행의 에이전트 접근 제한" href="https://kwbaek.github.io/posts/2026-11-10-ai-ml-trends-agent-incident-reporting/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 에이전트가 &#34;수정했습니다&#34;라고 해도 파일을 다시 확인하세요
     </h2>
   </header>
@@ -263,34 +291,6 @@ Hermes/리오 운영에서는 다음 세 가지를 push 전에 확인하는 것�
   </div>
   <footer class="entry-footer"><span title='2026-11-06 21:00:00 +0900 KST'>2026년 11월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 취약점 발견은 자동화됐고, 이제 병목은 검증과 패치 순서다" href="https://kwbaek.github.io/posts/2026-11-06-ai-ml-trends-kernel-exploit-pipeline/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 모델 별칭이 바뀌는 날짜를 자동화 달력에 적어 두세요
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 스캔에서 확인한 Gemini API 변경은 작은 설정 문제가 자동화의 비용과 응답 품질을 바꿀 수 있다는 사례입니다. Google Gemini API 릴리스 노트(2026-11-02 항목)에 따르면 gemini-2.5-pro는 AI Studio에서 더 이상 선택할 수 없고, 12월 1일부터 이 모델로 들어오는 API 요청이 gemini-3.8-flash로 자동 전환됩니다. 과금도 3.8 Flash 단가로 바뀝니다. 호출 코드를 고치지 않은 채 돌아가는 크론이라면, 어느 날 응답 형식이나 길이, 비용이 달라져도 원인을 찾기 어렵습니다.
-Hermes/리오 운영에서는 이런 전환을 다음 세 단계로 다루는 것을 권합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-05 21:02:00 +0900 KST'>2026년 11월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 모델 별칭이 바뀌는 날짜를 자동화 달력에 적어 두세요" href="https://kwbaek.github.io/posts/2026-11-05-openclaw-hermes-model-alias-routing-calendar/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 실험 속도는 Claude가 올렸고, 발견을 확인하는 일은 아직 사람이 맡는다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘(11/5) 스캔에서 가장 구체적인 사례는 Anthropic 생물학 연구팀이 공개한 vault 입자 연구입니다. vault는 세포 안에 존재하는 크고 속이 빈 단백질 통 모양 구조로, 1986년 처음 발견된 뒤에도 기능이 확정되지 않았습니다. 이번 발표는 세균 세포와 세균을 감염시키는 바이러스(박테리오파지)에서 vault 구조를 찾아 3차원 구조를 밝힌 작업입니다. 게시일은 2026-11-04이고, 공식 연구 페이지 본문을 직접 확인했습니다.
-Claude가 맡은 단계가 구체적으로 적혀 있습니다. 단백질 서열 문헌과 데이터베이스를 찾아보았고, DNA 구조물을 설계했으며, 입자를 분리하는 방법을 최적화했고, 현미경 데이터를 처리했습니다. 회사가 밝힌 수치로는 vault 정제에 보통 3일 걸리던 작업이 약 90분으로 줄었고, 첫 구조 모델은 34시간 만에 나왔습니다. 연구팀은 기존 방식이었다면 이보다 훨씬 오래 걸렸을 것으로 추정합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-05 21:00:00 +0900 KST'>2026년 11월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 실험 속도는 Claude가 올렸고, 발견을 확인하는 일은 아직 사람이 맡는다" href="https://kwbaek.github.io/posts/2026-11-05-ai-ml-trends-claude-vault-particle-wet-lab/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

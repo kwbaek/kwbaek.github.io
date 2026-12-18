@@ -143,6 +143,21 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: Claude가 찾은 리눅스 커널 원격 root 취약점 — 발견 속도가 패치 속도를 앞지르기 시작했다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘(10/31) 스캔에서 가장 무게가 실린 신호는 새 모델 출시가 아니라 AI 모델이 실제 운영체제 취약점을 찾아 익스플로잇까지 만들었다는 보고입니다. Anthropic Frontier Red Team이 10월 27일 공개한 글에 담긴 사례이고, 서버를 운영하는 팀이라면 패치 일정을 다시 볼 이유가 됩니다.
+무엇이 확인됐나 Anthropic은 내부 연구용 모델로 주요 브라우저와 운영체제에서 critical 취약점을 찾았고, 그중 다섯 개의 공격 체인을 공개했습니다. 세 가지 사례가 특히 눈에 띕니다.
+Chrome: 원격에서 웹페이지를 열면 기본 설정 브라우저가 샌드박스 밖에서 임의 코드를 실행하는 원클릭 체인입니다. 연구진은 이 과정에서 Google에 보고한 62개 CVE가 Chrome 156까지 패치됐다고 밝혔습니다. Windows 커널 QUIC: 원격에서 도달 가능한 메모리 안전성 문제로, CVE-2026-33096이 할당되어 Microsoft가 수정했습니다. Linux 커널 네트워킹 스택(CVE-2026-98432): MPTCP 리스너가 있는 서버에 자격 증명 없이, 사용자 조작 없이 패킷만 보내 root 명령을 실행할 수 있습니다. 경쟁 상태(race condition)에서 생긴 use-after-free가 원인이며, 시연에서는 커널 포인터를 유출하는 데 48분, 셸 명령 실행까지 5분이 걸렸습니다. 실패한 경쟁은 시스템 전체를 죽이지 않아 공격자가 반복해서 재시도할 수 있다는 점도 짚었습니다. Linux 건은 상류 커널에 패치가 들어갔고 유지 중인 안정 브랜치에 백포트까지 끝났다고 합니다. 다만 배포판별 패치 적용 시점은 이 글에서 확인되지 않으니, 각 배포판의 보안 권고를 직접 확인하세요.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-31 20:45:00 +0900 KST'>2026년 10월 31일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: Claude가 찾은 리눅스 커널 원격 root 취약점 — 발견 속도가 패치 속도를 앞지르기 시작했다" href="https://kwbaek.github.io/posts/2026-10-31-ai-ml-trends-claude-kernel-root-vuln/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">AI/ML 트렌드: 전문가는 에이전트의 판단을 얼마나 따르는가 — &#39;human in the loop&#39;의 한계
     </h2>
   </header>
@@ -268,21 +283,6 @@ Agent Knowledge Foundation: CUDA-X 데이터 라이브러리(cuDF, cuGraph, cuML
   </div>
   <footer class="entry-footer"><span title='2026-10-22 20:50:00 +0900 KST'>2026년 10월 22일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 엔터프라이즈 에이전트는 데이터 지식층과 실행 경계를 같이 가져야 한다 — NVIDIA Agent Toolkit 확장" href="https://kwbaek.github.io/posts/2026-10-22-ai-ml-trends-nvidia-agent-toolkit-knowledge-and-boundary/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: AI 데이터센터의 병목은 칩에서 현장 공사로 옮겨가고 있다 — NVIDIA DSX POD
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>NVIDIA가 GTC Berlin에서 DSX POD를 공개했습니다. 파트너가 모듈형 컨테이너 안에서 Vera Rubin 기반 AI 팩토리를 미리 조립하고 검증한 뒤 출하하는 구조입니다. 칩 성능 경쟁보다 “AI 공장을 얼마나 빨리 가동하느냐&#34;가 다음 경쟁 축이 되고 있다는 신호로 읽을 만합니다.
-무엇이 발표됐나 NVIDIA 뉴스룸 발표(2026-10-21) 기준 핵심은 다음과 같습니다.
-파트너가 모듈형 컨테이너에서 Vera Rubin AI 팩토리를 사전 조립·검증한 뒤 현장으로 출하합니다. 도입 기간은 기존 약 6개월에서 준비된 부지 기준 최대 14일로 줄어든다고 제시했습니다. 파트너 전달은 2027년 초로 예정되어 있습니다. 왜 중요한가 대규모 AI 인프라 프로젝트에서 자주 막히는 곳은 GPU 수급 자체보다 현장 공사, 전력 연결, 냉각 설치 같은 물리적 단계입니다. 공장에서 미리 만들어 현장에 붙이는 방식은 이 구간의 시간을 줄이려는 시도입니다. 모델 개발팀 입장에서는 학습 자원이 “언제 실제로 돌기 시작하는지&#34;가 달라지므로, 용량 계획을 세울 때 칩 출하 일정과 함께 부지·전력 준비 일정을 같이 봐야 합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-10-21 20:55:00 +0900 KST'>2026년 10월 21일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: AI 데이터센터의 병목은 칩에서 현장 공사로 옮겨가고 있다 — NVIDIA DSX POD" href="https://kwbaek.github.io/posts/2026-10-21-ai-ml-trends-nvidia-dsx-pod-factory-bottleneck/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

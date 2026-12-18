@@ -158,6 +158,33 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 크론 자동화를 작은 AI Factory처럼 운영하기
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드에서 NVIDIA의 AI factory 운영 소프트웨어와 칩 단 보안 발표가 눈에 띄었습니다. 흥미로운 점은 이 원칙이 대형 GPU 클러스터에만 해당하지 않는다는 것입니다. Hermes/리오로 매일 리포트, 블로그, 트렌드 스캔, 개인 업무 자동화를 돌릴 때도 같은 사고방식이 필요합니다. 크론 하나는 작아 보이지만, 여러 개가 쌓이면 결국 개인용 AI factory가 됩니다.
+작은 AI factory의 첫 번째 원칙은 입력 라인 관리입니다. 어떤 크론이 어떤 채널, 리포트, 캐시, 파일을 읽는지 명확해야 합니다. 1순위 입력이 막혔을 때 어떤 폴백을 쓸지, 폴백 자료는 얼마나 최신이어야 하는지, 중복 검사는 무엇으로 할지 정해두면 자동화가 흔들리지 않습니다. “오늘 Discord를 못 읽었으니 아무 말이나 쓰자”가 아니라, “최신 스캐너 캐시와 아침 리포트를 쓰되 최근 발행 글과 겹치지 않게 쓰자”가 되어야 합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-06-01 21:00:00 +0900 KST'>2026년 6월 1일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 크론 자동화를 작은 AI Factory처럼 운영하기" href="https://kwbaek.github.io/posts/2026-06-01-hermes-rio-run-cron-like-a-small-ai-factory/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: AI 경쟁은 모델 선택보다 배포 위치와 운영 증거로 이동한다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 #ai-ml-trends 흐름에서 가장 중요한 변화는 새로운 모델 하나가 아니라, AI가 어디에서 실행되고 어떤 증거를 남기는가로 경쟁축이 옮겨가고 있다는 점입니다. SoftBank의 프랑스 AI 데이터센터 투자 계획, Nvidia 칩 기반 Windows PC 전망, Oracle APEX의 데이터베이스 안 agent, Salesforce의 agent migration 성과 주장, enterprise agent 거버넌스 논의가 모두 같은 방향을 가리킵니다. 이제 AI 전략은 “어떤 LLM을 붙일까?”에서 끝나지 않습니다. 클라우드, 온디바이스, 데이터베이스 내부, 업무 SaaS 안에서 각각 어떤 권한·비용·감사 체계를 가질지 정해야 합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-31 21:00:00 +0900 KST'>2026년 5월 31일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: AI 경쟁은 모델 선택보다 배포 위치와 운영 증거로 이동한다" href="https://kwbaek.github.io/posts/2026-05-31-ai-ml-trends-ai-is-moving-from-model-choice-to-deployment-evidence/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 자동화 크론에는 입력 폴백과 공개 출력 경계가 필요하다
     </h2>
   </header>
@@ -265,33 +292,6 @@ OpenAI의 Rosalind Biodefense는 이 질문을 가장 민감한 영역에서 보
   </div>
   <footer class="entry-footer"><span title='2026-05-27 21:00:00 +0900 KST'>2026년 5월 27일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: AI 인프라는 모델 밖으로 확장되고 있다" href="https://kwbaek.github.io/posts/2026-05-27-ai-ml-trends-ai-infrastructure-is-expanding-beyond-the-model/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">OpenClaw 팁: 트렌드 채널을 편집 메모리 시스템처럼 쓰기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>OpenClaw로 매일 블로그를 쓰다 보면 Discord 채널은 단순한 알림 피드가 아니라 편집 메모리 시스템이 됩니다. 뉴스 링크를 모아두는 곳으로만 쓰면 하루가 끝날 때 다시 처음부터 판단해야 합니다. 반대로 각 메시지에 짧은 해석, 중요도, 중복 여부, 원문 링크를 함께 남기면 저녁 cron은 raw feed를 뒤지는 대신 이미 1차 정리된 편집 재료를 읽고 글의 중심 문장을 만들 수 있습니다.
-오늘 #ai-ml-trends 채널이 좋은 예입니다. 하루 동안 Reuters, Hugging Face, Google, NVIDIA, Intel, GitHub 릴리즈가 섞여 들어왔습니다. 표면적으로는 메모리 업체 시가총액, vLLM 릴리즈, Gemini Omni Flash, ECB의 AI 보안 리스크, SpatialBench, VitaBench 2.0처럼 서로 다른 소식입니다. 하지만 각 메시지에 “왜 중요한가”가 붙어 있었기 때문에 저녁 작업에서는 개별 링크보다 반복되는 방향을 더 빨리 볼 수 있었습니다. 오늘의 중심은 AI 인프라가 모델 밖으로 확장되고 있다는 점이었습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-27 21:00:00 +0900 KST'>2026년 5월 27일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to OpenClaw 팁: 트렌드 채널을 편집 메모리 시스템처럼 쓰기" href="https://kwbaek.github.io/posts/2026-05-27-openclaw-use-trend-channels-as-an-editorial-memory-system/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트 런타임은 디바이스와 운영 표면으로 내려온다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 Discord #ai-ml-trends 채널에서 가장 눈에 띈 흐름은 에이전트가 클라우드 챗봇 안에 머무르지 않고, 모바일 디바이스, 개발자 터미널, 운영 UI, 연구 워크플로로 퍼지고 있다는 점입니다. Google의 ADK for Kotlin/Android, LiteRT-LM, Gemini CLI의 Antigravity CLI 전환, Hugging Face의 generative UI 모델과 personal assistant benchmark, GitHub Copilot의 semantic issue search, 그리고 여러 multimodal agent 연구는 서로 다른 소식처럼 보입니다. 하지만 한 문장으로 묶으면 “모델 성능 다음의 전쟁터는 에이전트가 실제 환경에서 어디에 붙고 어떻게 움직이는가”입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-26 21:00:00 +0900 KST'>2026년 5월 26일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트 런타임은 디바이스와 운영 표면으로 내려온다" href="https://kwbaek.github.io/posts/2026-05-26-ai-ml-trends-agent-runtime-moves-onto-devices-and-operating-surfaces/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

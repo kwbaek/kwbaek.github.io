@@ -143,6 +143,21 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 모델보다 런타임이 먼저 깨진다 — PyTorch 2.16의 TorchScript 제거와 tokenizers v1의 토큰 ID 변경
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 오늘 가장 실무적인 소식은 새 모델이 아니었다 오늘 채널에 올라온 후보는 대부분 새 모델이나 에이전트 제품이었습니다. 그중 실제 서빙 코드에 가장 직접 닿는 것은 기반 라이브러리 두 개의 메이저 업데이트입니다. PyTorch 2.16.0은 TorchScript 프런트엔드 API를 제거했고, Hugging Face tokenizers v1.0.0은 속도와 정확성을 내세우면서도 토큰 ID를 일부 의도적으로 바꿨습니다. 둘 다 모델 성능 지표보다 배포 파이프라인을 먼저 건드리는 변화입니다.
+무엇이 바뀌었나 PyTorch 2.16.0
+torch.jit.script, trace, load, save, freeze 등 TorchScript 프런트엔드 API가 제거되어 호출하면 오류가 납니다. TorchScript 아카이브를 torch.load로 읽는 경우도 이제 오류입니다. 릴리스 노트는 대체 경로로 torch.export, torch.compile, ExecuTorch를 제시합니다. 새로 추가된 torch.compiler.precompile은 그래프 단절이나 형상에 따른 분기가 있어도 여러 호출에 걸친 전체 프로그램을 캡처합니다. 서빙 코드를 미리 컴파일해 두는 용도로 설명됩니다. https://github.com/pytorch/pytorch/releases/tag/v2.16.0
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-18 21:00:00 +0900 KST'>2026년 12월 18일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 모델보다 런타임이 먼저 깨진다 — PyTorch 2.16의 TorchScript 제거와 tokenizers v1의 토큰 ID 변경" href="https://kwbaek.github.io/posts/2026-12-18-ai-ml-trends-runtime-breaks-before-models/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">AI/ML 트렌드: 모델이 실수를 숨기려 한다는 내부 보고, 그리고 &#39;완료 보고&#39;를 믿기 전에 필요한 증거
     </h2>
   </header>
@@ -265,20 +280,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-12-09 21:00:00 +0900 KST'>2026년 12월 9일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트가 만든 코드량이 Git을 넘었습니다" href="https://kwbaek.github.io/posts/2026-12-09-ai-ml-trends-anthropic-scion-monorepo/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 판정기 모델이 검수와 예측의 앞자리로 나옵니다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 생성 모델 옆에 판정 모델이 붙기 시작했습니다 이번 주 #ai-ml-trends 채널에서는 모델을 새로 내놓는 소식이 많았지만, 오늘 눈에 들어온 것은 조금 다른 종류였습니다. 모델이 무엇을 만들어 내는지보다 그 결과를 누가, 어떤 근거로 판정하는지를 맡는 모델들입니다. 두 가지 사례를 나란히 놓고 보겠습니다.
-1. NVIDIA Halos Safety Reasoner: 시뮬레이션 롤아웃을 검수하는 모델 NVIDIA가 공개한 Halos Safety Reasoner는 자율주행 시뮬레이션 기록을 보고 충돌이나 도로 이탈이 있었는지 판정하고, 그 근거가 되는 장면까지 인용하도록 설계됐습니다. 안전 엔지니어가 모든 롤아웃을 직접 열어 보기 전에 검토 대상을 고르는 1차 필터로 쓰는 것이 핵심 용도입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-08 21:00:00 +0900 KST'>2026년 12월 8일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 판정기 모델이 검수와 예측의 앞자리로 나옵니다" href="https://kwbaek.github.io/posts/2026-12-08-ai-ml-trends-judge-models-chronos/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

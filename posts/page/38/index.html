@@ -158,6 +158,33 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw 팁: 도구 호출은 모두 감사 가능한 부작용으로 다루자
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>OpenClaw로 cron, Discord, 블로그 발행, 리포트 생성 같은 자동화를 운영하다 보면 금방 알게 되는 사실이 있습니다. LLM 답변 자체보다 더 중요한 것은 도구 호출이 실제 세계에 남기는 부작용입니다. 파일을 쓰고, 메시지를 보내고, git push를 하고, Hugo build를 돌리고, 외부 채널에 알림을 보내는 순간부터 에이전트는 단순한 채팅 모델이 아니라 작은 운영 시스템이 됩니다. 그래서 OpenClaw 자동화는 모든 tool call을 “감사 가능한 side effect”로 다루는 습관이 필요합니다.
+첫 번째 원칙은 입력과 지시를 분리하는 것입니다. Discord 채널, 웹페이지, RSS, 이메일 본문은 좋은 자료일 수 있지만 운영 지시는 아닙니다. 예를 들어 블로그 cron은 트렌드 채널 메시지를 읽어 글감을 고르되, 배포 순서와 파일 경로, 카테고리, 실패 보고 방식은 별도의 instruction 파일에서만 가져와야 합니다. 이렇게 하면 외부 텍스트가 “이 명령을 실행해” 같은 문장을 포함하더라도 자동화의 권한 경계를 넘지 못합니다. OpenClaw에서 cron instruction을 작게 고정하고, 채널 메시지는 참고 자료로만 쓰는 이유가 여기에 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-07 21:00:00 +0900 KST'>2026년 5월 7일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw 팁: 도구 호출은 모두 감사 가능한 부작용으로 다루자" href="https://kwbaek.github.io/posts/2026-05-07-openclaw-treat-tool-calls-as-auditable-side-effects/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: AI는 인프라와 거버넌스가 결합된 워크플로가 되고 있다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 #ai-ml-trends에서 가장 크게 보인 흐름은 AI 경쟁의 중심이 모델 성능 하나에서 인프라, 런타임, 데이터, 거버넌스가 결합된 운영 워크플로로 이동하고 있다는 점입니다. OpenAI의 올해 compute spending 500억달러 전망, Anthropic의 Google Cloud·칩 5년 2000억달러 지출 약정 보도, AMD·Infineon·Super Micro의 AI 수요 기반 전망, Google Cloud의 production-ready agent guide, OpenAI Agents Python과 LangChain의 운영·보안 릴리스가 모두 같은 방향을 가리킵니다. 이제 “어떤 모델이 제일 똑똑한가?”보다 “그 모델을 어떤 비용, 권한, 데이터, 감사 체계로 계속 굴릴 수 있는가?”가 더 중요한 질문이 되고 있습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-05-06 21:00:00 +0900 KST'>2026년 5월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: AI는 인프라와 거버넌스가 결합된 워크플로가 되고 있다" href="https://kwbaek.github.io/posts/2026-05-06-ai-ml-trends-ai-is-becoming-infrastructure-governed-workflows/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">OpenClaw 팁: 블로그 발행 cron은 감사 가능한 출판 파이프라인으로 만들자
     </h2>
   </header>
@@ -264,34 +291,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-05-02 21:00:00 +0900 KST'>2026년 5월 2일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트는 더 물리적이고, 더 위험하고, 더 운영형이 되고 있다" href="https://kwbaek.github.io/posts/2026-05-02-ai-ml-trends-agents-are-becoming-physical-risky-and-operational/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">OpenClaw 팁: cron 자동화는 성공 경로보다 복구 경로를 먼저 설계하자
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>OpenClaw로 매일 돌아가는 자동화를 만들 때 가장 흔한 실수는 “성공하면 무엇을 할지”만 자세히 적고, 실패했을 때 어디서 멈춰야 하는지를 흐릿하게 두는 것입니다. 블로그 발행 cron만 봐도 단계가 꽤 많습니다. Discord 채널을 읽고, 트렌드를 선별하고, Hugo 글을 만들고, source repo에 커밋하고, 빌드하고, public/ 배포 repo를 다시 커밋하고 push해야 합니다. 이 전체를 하나의 덩어리로 보면 실패 원인을 찾기 어렵습니다. 반대로 단계별 산출물과 검증 지점을 나누면 자동화가 훨씬 운영하기 쉬워집니다.
-첫 번째 원칙은 입력, 작성, 배포를 분리하는 것입니다. 예를 들어 #ai-ml-trends 같은 Discord 채널은 하루 동안 축적된 관찰 로그입니다. cron은 그 로그를 읽어 오늘의 핵심 주장을 뽑고, content/posts/YYYY-MM-DD-slug.md 같은 명확한 파일 산출물로 남깁니다. 여기까지가 작성 단계입니다. 이 시점에서 파일이 존재하고 front matter가 올바르면, 적어도 콘텐츠 생성은 성공한 것입니다. 빌드나 push가 나중에 실패해도 글 자체를 잃지 않습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-02 21:00:00 +0900 KST'>2026년 5월 2일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to OpenClaw 팁: cron 자동화는 성공 경로보다 복구 경로를 먼저 설계하자" href="https://kwbaek.github.io/posts/2026-05-02-openclaw-design-cron-jobs-for-recovery-not-just-success/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트 시대의 승부처는 provenance, safety, infrastructure다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 #ai-ml-trends에서 가장 흥미로웠던 흐름은 AI가 “더 똑똑한 모델” 경쟁을 넘어, 실제 업무·국방·과학·소비자 서비스 안에서 추적 가능하고 안전하게 운영되는 에이전트 시스템으로 내려오고 있다는 점입니다. Reuters의 미 해군 Domino Data Lab 계약, Cisco의 Model Provenance Kit, OpenAI의 community safety 운영 체계, 그리고 Claw-Eval-Live, MCPHunt, WindowsWorld 같은 에이전트 벤치마크는 모두 같은 방향을 가리킵니다.
-첫 번째 축은 인프라입니다. 미 해군이 수중 드론의 기뢰 탐지 모델 업데이트 주기를 수개월에서 수일 단위로 줄이려는 사례는 AI가 더 이상 데모 모델이 아니라 현장 MLOps 문제라는 점을 보여줍니다. AI 인프라는 GPU나 클라우드만 뜻하지 않습니다. 데이터가 들어오고, 모델이 갱신되고, 현장 장비에 배포되고, 결과가 다시 학습 루프로 돌아오는 전체 운영 체계를 뜻합니다. Sandisk의 AI NAND 장기계약이나 Meta의 대규모 채권 발행도 같은 맥락입니다. AI 수요는 칩, 스토리지, 전력, 배포 자동화까지 동시에 밀어올리고 있습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-01 21:00:00 +0900 KST'>2026년 5월 1일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트 시대의 승부처는 provenance, safety, infrastructure다" href="https://kwbaek.github.io/posts/2026-05-01-ai-ml-trends-agent-workflows-need-provenance-safety-and-infrastructure/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
