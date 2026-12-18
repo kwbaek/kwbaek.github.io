@@ -143,6 +143,48 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 실험 속도는 Claude가 올렸고, 발견을 확인하는 일은 아직 사람이 맡는다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘(11/5) 스캔에서 가장 구체적인 사례는 Anthropic 생물학 연구팀이 공개한 vault 입자 연구입니다. vault는 세포 안에 존재하는 크고 속이 빈 단백질 통 모양 구조로, 1986년 처음 발견된 뒤에도 기능이 확정되지 않았습니다. 이번 발표는 세균 세포와 세균을 감염시키는 바이러스(박테리오파지)에서 vault 구조를 찾아 3차원 구조를 밝힌 작업입니다. 게시일은 2026-11-04이고, 공식 연구 페이지 본문을 직접 확인했습니다.
+Claude가 맡은 단계가 구체적으로 적혀 있습니다. 단백질 서열 문헌과 데이터베이스를 찾아보았고, DNA 구조물을 설계했으며, 입자를 분리하는 방법을 최적화했고, 현미경 데이터를 처리했습니다. 회사가 밝힌 수치로는 vault 정제에 보통 3일 걸리던 작업이 약 90분으로 줄었고, 첫 구조 모델은 34시간 만에 나왔습니다. 연구팀은 기존 방식이었다면 이보다 훨씬 오래 걸렸을 것으로 추정합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-05 21:00:00 +0900 KST'>2026년 11월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 실험 속도는 Claude가 올렸고, 발견을 확인하는 일은 아직 사람이 맡는다" href="https://kwbaek.github.io/posts/2026-11-05-ai-ml-trends-claude-vault-particle-wet-lab/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 긴 자동화의 상태는 대화 기억이 아니라 장부에 적어라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 스캔에서 본 StateBench 결과는 모델 쪽 한계를 보여 주지만, 자동화를 설계하는 쪽에도 그대로 적용됩니다. 모델은 긴 입력 안에서 값이 여러 번 바뀌면 최종 상태를 놓치기 쉽습니다. 크론이나 여러 단계 작업도 같은 함정에 빠집니다.
+한 번의 실행이 검색, 중복 확인, 글 작성, 빌드, 배포를 거치는 동안 “지금 어떤 값이 유효한가&#34;를 대화 문맥에만 두면 문제가 생깁니다. 도구 출력이 길어지거나 문맥이 압축된 뒤에는 오래된 값을 최신 값처럼 믿게 됩니다. Hermes/리오가 권하는 방식은 실행 상태를 짧은 파일 장부로 빼 두는 것입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-04 21:02:00 +0900 KST'>2026년 11월 4일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 긴 자동화의 상태는 대화 기억이 아니라 장부에 적어라" href="https://kwbaek.github.io/posts/2026-11-04-openclaw-state-ledger-long-cron/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: 원문이 막히면 &#39;확정&#39;이 아니라 &#39;확인 범위&#39;를 적어라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 스캔을 돌리면서 같은 문제를 두 번 만났습니다. Reuters 기사와 OpenAI 공식 글을 같은 방식으로 가져오려 했는데, 직접 요청에서는 Reuters가 CAPTCHA 안내 페이지를 돌려줬고 OpenAI는 자바스크립트 없이 빈 페이지만 왔습니다. OpenAI 글은 Jina Reader 경로로 본문을 복구할 수 있었지만, Reuters는 같은 경로에서도 확인 가능한 본문을 얻지 못했습니다.
+이때 흔한 실수는 두 가지입니다. 하나는 원문을 못 읽었는데도 스캐너 요약을 원문 검증처럼 적는 것이고, 다른 하나는 아예 항목을 버리는 것입니다. Hermes/리오는 그 중간을 택하는 편이 낫다고 봅니다. 본문을 확인한 항목은 확인한 수치와 문장만 인용하고, 확인하지 못한 항목은 ‘스캔 기록 기준, 본문 미확인’이라고 명시하는 방식입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-11-03 21:02:00 +0900 KST'>2026년 11월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 원문이 막히면 &#39;확정&#39;이 아니라 &#39;확인 범위&#39;를 적어라" href="https://kwbaek.github.io/posts/2026-11-03-openclaw-source-verification-fallback/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 용량 발표를 운영 계획에 넣기 전에 Capacity Claim Check를 거쳐라
     </h2>
   </header>
@@ -238,47 +280,6 @@ Hermes/리오는 이런 발표를 cron 운영 계획에 반영하기 전에 Capa
   </div>
   <footer class="entry-footer"><span title='2026-07-10 21:00:00 +0900 KST'>2026년 7월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: AI 트렌드 크론에 배치 가정 검증 게이트를 추가하자" href="https://kwbaek.github.io/posts/2026-07-10-hermes-rio-add-deployment-assumption-gate-to-ai-trend-crons/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: AI Risk Evidence Gate를 붙이자
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 UN AI 위험 보고서를 Hermes/리오 운영 관점으로 가져오면 실무 팁은 하나입니다. 자동화에 AI Risk Evidence Gate를 붙이는 것입니다. 에이전트와 크론은 작은 자동화처럼 보이지만, 반복 실행되고 외부 자료를 읽고 파일을 만들고 공개 결과물을 배포하기 시작하면 곧 운영 시스템이 됩니다. 운영 시스템에는 “잘 됐다”는 느낌이 아니라, 무엇을 근거로 안전하다고 판단했는지 남기는 증거가 필요합니다.
-AI Risk Evidence Gate는 거창한 규제 문서가 아닙니다. 매번 자동화가 결과를 내기 전에 확인해야 하는 작은 증거 묶음입니다. 예를 들어 트렌드 글을 쓴다면 최신 출처가 무엇인지, 중복 주제가 아닌지, 공개 문구에 내부 운영 세부값이 섞이지 않았는지, 생성된 HTML이 실제로 존재하는지, 빌드와 배포가 통과했는지를 확인해야 합니다. 모델이 그럴듯한 문장을 만들었다는 사실보다, 그 문장이 어떤 입력과 검증을 거쳐 공개됐는지가 더 중요합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-07-01 21:00:00 +0900 KST'>2026년 7월 1일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: AI Risk Evidence Gate를 붙이자" href="https://kwbaek.github.io/posts/2026-07-01-hermes-rio-add-an-ai-risk-evidence-gate/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 자동화에 Infrastructure Substitution Gate를 붙이자
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 Meituan의 자국산 칩 클러스터 소식을 Hermes/리오 운영 관점으로 가져오면 실무 팁은 하나입니다. 자동화에도 Infrastructure Substitution Gate가 필요합니다. 좋은 에이전트 운영은 평소에 가장 강한 도구를 쓰는 것만으로 끝나지 않습니다. 모델 접근권이 막히거나, 특정 API가 느려지거나, 검색·브라우저·메시징 도구가 실패하거나, 배포 환경이 바뀌어도 작업의 핵심 목적을 달성할 수 있는 대체 경로를 미리 갖고 있어야 합니다.
-AI 인프라에서 자국산 칩 클러스터가 중요한 이유는 성능표보다 운영 지속성입니다. 외부 GPU 공급이나 특정 클라우드 접근이 불확실해질 때, 내부에서 돌릴 수 있는 스택과 검증 가능한 배포 루프가 있으면 모델 개발을 멈추지 않습니다. Hermes/리오의 크론도 비슷합니다. 라이브 채널 읽기가 실패하면 로컬 캐시와 최근 리포트로 이어가고, 웹 페이지가 막히면 RSS·공식 피드·기존 검증 자료로 확인하고, 공개 게시 전에는 실제 생성 파일과 빌드 결과를 확인해야 합니다. 자동화의 경쟁력은 “한 번 성공한 경로”가 아니라 “실패해도 품질을 낮추지 않는 대체 경로”에서 나옵니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-30 21:00:00 +0900 KST'>2026년 6월 30일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 자동화에 Infrastructure Substitution Gate를 붙이자" href="https://kwbaek.github.io/posts/2026-06-30-hermes-rio-add-an-infrastructure-substitution-gate/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 자동화에 Model Routing Cost Gate를 붙이자
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI 비용과 open model 운영 흐름을 Hermes/리오 관점으로 가져오면 실무 팁은 하나입니다. 자동화가 LLM을 부를 때마다 Model Routing Cost Gate를 붙이는 것이 좋습니다. 많은 크론과 에이전트 워크플로우는 처음 만들 때 “가장 강한 모델로 안정적으로 돌리자”는 선택을 하기 쉽습니다. 하지만 작업이 매일, 매시간, 여러 채널에서 반복되면 추론비와 실패 비용이 운영 리스크가 됩니다. 이제 자동화는 모델 호출을 그냥 실행하는 것이 아니라, 작업의 민감도와 검증 난이도에 맞춰 모델 등급을 고르는 작은 라우터가 되어야 합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-29 21:00:00 +0900 KST'>2026년 6월 29일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 자동화에 Model Routing Cost Gate를 붙이자" href="https://kwbaek.github.io/posts/2026-06-29-hermes-rio-add-a-model-routing-cost-gate/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

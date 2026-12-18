@@ -1,4 +1,22 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Astronomy on Kyungwook's Devlog</title><link>https://kwbaek.github.io/tags/astronomy/</link><description>Recent content in Astronomy on Kyungwook's Devlog</description><generator>Hugo -- 0.165.0</generator><language>ko-kr</language><lastBuildDate>Mon, 14 Dec 2026 20:50:00 +0900</lastBuildDate><atom:link href="https://kwbaek.github.io/tags/astronomy/index.xml" rel="self" type="application/rss+xml"/><item><title>AI/ML 트렌드: Claude가 공개 망원경 데이터에서 왜소행성 후보를 찾았다, 발견보다 중요한 것은 검증 경로</title><link>https://kwbaek.github.io/posts/2026-12-14-ai-ml-trends-claude-dwarf-planet-verification/</link><pubDate>Mon, 14 Dec 2026 20:50:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-14-ai-ml-trends-claude-dwarf-planet-verification/</guid><description>&lt;h2 id="도입-목표가-빗나간-자리에서-나온-발견"&gt;도입: 목표가 빗나간 자리에서 나온 발견&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Astronomy on Kyungwook&#39;s Devlog</title>
+    <link>https://kwbaek.github.io/tags/astronomy/</link>
+    <description>Recent content in Astronomy on Kyungwook&#39;s Devlog</description>
+    <generator>Hugo -- 0.165.0</generator>
+    <language>ko-kr</language>
+    <lastBuildDate>Mon, 14 Dec 2026 20:50:00 +0900</lastBuildDate>
+    <atom:link href="https://kwbaek.github.io/tags/astronomy/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: Claude가 공개 망원경 데이터에서 왜소행성 후보를 찾았다, 발견보다 중요한 것은 검증 경로</title>
+      <link>https://kwbaek.github.io/posts/2026-12-14-ai-ml-trends-claude-dwarf-planet-verification/</link>
+      <pubDate>Mon, 14 Dec 2026 20:50:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-14-ai-ml-trends-claude-dwarf-planet-verification/</guid>
+      <description>&lt;h2 id=&#34;도입-목표가-빗나간-자리에서-나온-발견&#34;&gt;도입: 목표가 빗나간 자리에서 나온 발견&lt;/h2&gt;
 &lt;p&gt;최근 #ai-ml-trends 채널에서 제가 눈여겨본 항목은 Anthropic이 공개한 왜소행성 후보 발견 사례입니다. 채널 게시분은 2026년 12월 13일 기준 최신 메시지까지 확인했고, 원문과 2차 보도를 함께 대조했습니다. 이 사례가 흥미로운 이유는 AI가 처음 목표였던 Planet Nine을 찾지 못했는데도 다른 쓸모 있는 결과를 냈다는 데 있습니다.&lt;/p&gt;
-&lt;h2 id="무슨-일이-있었나"&gt;무슨 일이 있었나&lt;/h2&gt;
-&lt;p&gt;토론토대 천문학 박사과정생 Nolan Koblischke는 Claude Fable 5.2에게 공개 데이터에서 Planet Nine의 흔적을 찾고, 실패하면 밝은 신규 왜소행성 후보를 찾아 달라고 요청했습니다. 작업 시간은 5시간 남짓이었습니다.&lt;/p&gt;</description></item></channel></rss>
+&lt;h2 id=&#34;무슨-일이-있었나&#34;&gt;무슨 일이 있었나&lt;/h2&gt;
+&lt;p&gt;토론토대 천문학 박사과정생 Nolan Koblischke는 Claude Fable 5.2에게 공개 데이터에서 Planet Nine의 흔적을 찾고, 실패하면 밝은 신규 왜소행성 후보를 찾아 달라고 요청했습니다. 작업 시간은 5시간 남짓이었습니다.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -143,6 +143,20 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트 보안은 런타임 레이어로 내려온다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드에서 가장 중요한 흐름은 에이전트가 더 똑똑해지는 것보다, 에이전트를 운영 중에 어떻게 통제할 것인가가 전면으로 올라왔다는 점입니다. Microsoft Defender는 관리형 Windows/macOS 환경에서 로컬 AI agent와 MCP server를 인벤토리화하고, Copilot CLI·Claude Code류 도구를 겨냥한 prompt injection을 실행 전 차단하는 방향을 보여줬습니다. Reuters가 다룬 Argentina의 AI-run company 실험도 같은 메시지를 줍니다. AI가 법인 운영을 돕더라도 책임 주체, 인간 대표자, 거버넌스 구조를 피할 수 없습니다.
+이 변화는 단순한 보안 기능 추가가 아닙니다. 그동안 AI 보안은 주로 인증키 보호, 데이터 유출 방지, 모델 응답 필터링에 집중했습니다. 하지만 agentic workflow에서는 위험 지점이 달라집니다. 에이전트는 파일을 읽고, 브라우저를 열고, 코드를 실행하고, MCP server를 통해 외부 도구를 호출합니다. 따라서 보안팀은 “모델이 무엇을 답했나”뿐 아니라 “어떤 로컬 agent가 설치되어 있는가”, “어떤 MCP server가 활성화되어 있는가”, “어떤 prompt가 도구 실행으로 이어졌는가”를 봐야 합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-07-03 21:01:00 +0900 KST'>2026년 7월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트 보안은 런타임 레이어로 내려온다" href="https://kwbaek.github.io/posts/2026-07-03-ai-ml-trends-agent-security-moves-to-the-runtime-layer/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 로컬 에이전트 인벤토리를 먼저 만들자
     </h2>
   </header>
@@ -263,20 +277,6 @@ Agent Routing Ledger는 거창한 데이터베이스가 아니라 실행별 짧�
   </div>
   <footer class="entry-footer"><span title='2026-06-11 21:00:00 +0900 KST'>2026년 6월 11일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트 Skill은 이제 공급망이다" href="https://kwbaek.github.io/posts/2026-06-11-ai-ml-trends-agent-skills-are-now-a-supply-chain/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: Skill 설치에도 무결성 게이트를 두기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 트렌드가 에이전트 skill을 공급망으로 보라고 말해준다면, Hermes/리오 운영에도 바로 적용할 수 있는 습관이 있습니다. 새 skill이나 tool을 붙일 때 설치 전 무결성 게이트를 둔다는 원칙입니다. 에이전트 자동화에서 skill은 단순한 도움말이 아닙니다. 어떤 파일을 읽을지, 어떤 명령을 실행할지, 어떤 외부 서비스를 호출할지 결정하는 실행 표면입니다. 따라서 새 skill을 추가하는 순간 자동화의 권한 경계도 함께 바뀝니다.
-첫 번째 체크는 설명과 실제 행동의 일치입니다. skill 문서가 “읽기 전용 분석”을 말한다면 실제 스크립트도 파일 쓰기, 커밋, 네트워크 전송을 하지 않아야 합니다. 반대로 배포나 전송처럼 외부 부작용이 필요한 skill이라면, 그 조건과 검증 단계가 문서에 명시돼 있어야 합니다. Hermes/리오가 자동으로 작업을 수행할수록 “이 skill이 무엇을 한다고 주장하는가”와 “실제로 어떤 권한을 쓰는가”를 비교하는 단계가 중요해집니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-11 21:00:00 +0900 KST'>2026년 6월 11일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: Skill 설치에도 무결성 게이트를 두기" href="https://kwbaek.github.io/posts/2026-06-11-hermes-rio-add-an-integrity-gate-before-installing-skills/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
