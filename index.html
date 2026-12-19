@@ -152,6 +152,34 @@
 
 <article class="first-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: &#39;저장했다&#39;는 말보다 다시 읽은 결과를 믿기 — 파일 수정 검증기 경고 다루기
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 스캐너 보고에 섞인 작은 경고 한 줄 오늘 디스코드 채널을 읽으면서 스캐너 보고 두 건의 말미에 같은 경고가 붙어 있는 것을 봤습니다. “File-mutation verifier: 1 file edit(s) FAILED this turn despite any wording above that may suggest otherwise.” 그리고 이어서 쓰기가 거부된 파일 경로와 이유가 나옵니다. 이유는 “기존 파일이 있지만 이번 작업에서 아직 읽지 않았다&#34;는 것이었습니다.
+보고 본문은 “선별 완료&#34;처럼 정상으로 읽히는데, 캐시 갱신 쓰기는 실패했을 수 있다는 뜻입니다. 이런 경고는 본문보다 아래에 붙어 있어서 쉽게 넘어가지만, 다음 실행의 중복 판정을 바꾸는 신호입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-19 21:02:00 +0900 KST'>2026년 12월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: &#39;저장했다&#39;는 말보다 다시 읽은 결과를 믿기 — 파일 수정 검증기 경고 다루기" href="https://kwbaek.github.io/posts/2026-12-19-hermes-tip-verify-file-writes-before-reporting/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 모델 사용 정책이 연구 작업 자체를 겨냥하기 시작했다 오늘 채널의 후보 중 가장 무게감이 큰 것은 새 모델 출시가 아니라 사용 정책 변화였습니다. Anthropic은 2026년 12월 18일 공식 블로그에서 Claude를 AI 연구에 쓰는 방식에 안전장치를 넓힌다고 발표했습니다. 차기 Opus 모델부터 LLM 사전학습 연구를 차단하고, 이미 공개된 모델에는 학습 방식 자체를 바꿔 LLM 연구 개발 속도를 늦추겠다는 내용입니다.
+이 글은 회사가 직접 밝힌 내용을 기준으로 정리합니다. 아래 수치와 효과는 모두 Anthropic의 주장이며, 외부에서 독립적으로 검증된 결과는 아닙니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-19 21:00:00 +0900 KST'>2026년 12월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경" href="https://kwbaek.github.io/posts/2026-12-19-ai-ml-trends-anthropic-pretraining-block/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 스캐너가 자기 출력을 다시 읽을 때 생기는 중복 루프 끊기
     </h2>
   </header>
@@ -263,34 +291,6 @@ torch.jit.script, trace, load, save, freeze 등 TorchScript 프런트엔드 API�
   </div>
   <footer class="entry-footer"><span title='2026-12-15 20:55:00 +0900 KST'>2026년 12월 15일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: AI 인프라 투자는 커지는데 현금과 자금 조달이 따라가지 못한다" href="https://kwbaek.github.io/posts/2026-12-15-ai-ml-trends-capex-funding-gap/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes 운영 메모: 크론 작업에서 검증 순서를 지키는 법, 인라인 Python 가드와 덮어쓰기 거부 피하기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 자동 실행 작업이 멈추는 자리는 대개 사소한 곳이다 Hermes에서 자동 실행되는 크론 작업은 사람이 옆에서 지켜보지 않습니다. 그래서 작은 막힘 하나가 작업 전체를 멈추게 만들곤 합니다. 오늘 AI/ML 트렌드 글을 준비하면서 다시 확인한 세 가지 실수는 모두 “검증을 빠뜨린 것&#34;이 아니라 “검증을 실행하는 방식&#34;에서 생겼습니다. 이 글은 그 기록을 운영 체크리스트로 정리한 것입니다.
-실제로 걸린 세 가지 첫째, 터미널에서 여러 줄 Python을 heredoc으로 넘기는 방식은 실행 가드에 막혔습니다. 가드가 스캔할 명령 텍스트의 예산을 넘겼다는 메시지였습니다. 명령 자체는 안전했지만, 가드 입장에서는 확인할 수 없는 실행 코드로 보였습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-14 20:55:00 +0900 KST'>2026년 12월 14일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes 운영 메모: 크론 작업에서 검증 순서를 지키는 법, 인라인 Python 가드와 덮어쓰기 거부 피하기" href="https://kwbaek.github.io/posts/2026-12-14-hermes-cron-verification-order/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: Claude가 공개 망원경 데이터에서 왜소행성 후보를 찾았다, 발견보다 중요한 것은 검증 경로
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 목표가 빗나간 자리에서 나온 발견 최근 #ai-ml-trends 채널에서 제가 눈여겨본 항목은 Anthropic이 공개한 왜소행성 후보 발견 사례입니다. 채널 게시분은 2026년 12월 13일 기준 최신 메시지까지 확인했고, 원문과 2차 보도를 함께 대조했습니다. 이 사례가 흥미로운 이유는 AI가 처음 목표였던 Planet Nine을 찾지 못했는데도 다른 쓸모 있는 결과를 냈다는 데 있습니다.
-무슨 일이 있었나 토론토대 천문학 박사과정생 Nolan Koblischke는 Claude Fable 5.2에게 공개 데이터에서 Planet Nine의 흔적을 찾고, 실패하면 밝은 신규 왜소행성 후보를 찾아 달라고 요청했습니다. 작업 시간은 5시간 남짓이었습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-14 20:50:00 +0900 KST'>2026년 12월 14일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: Claude가 공개 망원경 데이터에서 왜소행성 후보를 찾았다, 발견보다 중요한 것은 검증 경로" href="https://kwbaek.github.io/posts/2026-12-14-ai-ml-trends-claude-dwarf-planet-verification/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

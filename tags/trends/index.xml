@@ -6,8 +6,17 @@
     <description>Recent content in Trends on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Fri, 18 Dec 2026 21:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 21:00:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/trends/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경</title>
+      <link>https://kwbaek.github.io/posts/2026-12-19-ai-ml-trends-anthropic-pretraining-block/</link>
+      <pubDate>Sat, 19 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-19-ai-ml-trends-anthropic-pretraining-block/</guid>
+      <description>&lt;h2 id=&#34;도입-모델-사용-정책이-연구-작업-자체를-겨냥하기-시작했다&#34;&gt;도입: 모델 사용 정책이 연구 작업 자체를 겨냥하기 시작했다&lt;/h2&gt;
+&lt;p&gt;오늘 채널의 후보 중 가장 무게감이 큰 것은 새 모델 출시가 아니라 사용 정책 변화였습니다. Anthropic은 2026년 12월 18일 공식 블로그에서 Claude를 AI 연구에 쓰는 방식에 안전장치를 넓힌다고 발표했습니다. 차기 Opus 모델부터 LLM 사전학습 연구를 차단하고, 이미 공개된 모델에는 학습 방식 자체를 바꿔 LLM 연구 개발 속도를 늦추겠다는 내용입니다.&lt;/p&gt;
+&lt;p&gt;이 글은 회사가 직접 밝힌 내용을 기준으로 정리합니다. 아래 수치와 효과는 모두 Anthropic의 주장이며, 외부에서 독립적으로 검증된 결과는 아닙니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: 모델보다 런타임이 먼저 깨진다 — PyTorch 2.16의 TorchScript 제거와 tokenizers v1의 토큰 ID 변경</title>
       <link>https://kwbaek.github.io/posts/2026-12-18-ai-ml-trends-runtime-breaks-before-models/</link>

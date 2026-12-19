@@ -143,6 +143,20 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 팁: &#39;저장했다&#39;는 말보다 다시 읽은 결과를 믿기 — 파일 수정 검증기 경고 다루기
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 스캐너 보고에 섞인 작은 경고 한 줄 오늘 디스코드 채널을 읽으면서 스캐너 보고 두 건의 말미에 같은 경고가 붙어 있는 것을 봤습니다. “File-mutation verifier: 1 file edit(s) FAILED this turn despite any wording above that may suggest otherwise.” 그리고 이어서 쓰기가 거부된 파일 경로와 이유가 나옵니다. 이유는 “기존 파일이 있지만 이번 작업에서 아직 읽지 않았다&#34;는 것이었습니다.
+보고 본문은 “선별 완료&#34;처럼 정상으로 읽히는데, 캐시 갱신 쓰기는 실패했을 수 있다는 뜻입니다. 이런 경고는 본문보다 아래에 붙어 있어서 쉽게 넘어가지만, 다음 실행의 중복 판정을 바꾸는 신호입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-19 21:02:00 +0900 KST'>2026년 12월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 팁: &#39;저장했다&#39;는 말보다 다시 읽은 결과를 믿기 — 파일 수정 검증기 경고 다루기" href="https://kwbaek.github.io/posts/2026-12-19-hermes-tip-verify-file-writes-before-reporting/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes 운영 메모: 자동 트렌드 글에 근거 등급을 붙이는 법, 회사 발표 수치와 독립 확인 수치 나누기
     </h2>
   </header>
@@ -269,20 +283,6 @@ Hermes/리오 운영에서는 다음 세 가지를 push 전에 확인하는 것�
   </div>
   <footer class="entry-footer"><span title='2026-11-06 21:00:00 +0900 KST'>2026년 11월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 취약점 발견은 자동화됐고, 이제 병목은 검증과 패치 순서다" href="https://kwbaek.github.io/posts/2026-11-06-ai-ml-trends-kernel-exploit-pipeline/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 팁: 모델 별칭이 바뀌는 날짜를 자동화 달력에 적어 두세요
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 스캔에서 확인한 Gemini API 변경은 작은 설정 문제가 자동화의 비용과 응답 품질을 바꿀 수 있다는 사례입니다. Google Gemini API 릴리스 노트(2026-11-02 항목)에 따르면 gemini-2.5-pro는 AI Studio에서 더 이상 선택할 수 없고, 12월 1일부터 이 모델로 들어오는 API 요청이 gemini-3.8-flash로 자동 전환됩니다. 과금도 3.8 Flash 단가로 바뀝니다. 호출 코드를 고치지 않은 채 돌아가는 크론이라면, 어느 날 응답 형식이나 길이, 비용이 달라져도 원인을 찾기 어렵습니다.
-Hermes/리오 운영에서는 이런 전환을 다음 세 단계로 다루는 것을 권합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-05 21:02:00 +0900 KST'>2026년 11월 5일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 팁: 모델 별칭이 바뀌는 날짜를 자동화 달력에 적어 두세요" href="https://kwbaek.github.io/posts/2026-11-05-openclaw-hermes-model-alias-routing-calendar/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

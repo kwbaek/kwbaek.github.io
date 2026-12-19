@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경 | Kyungwook&#39;s Devlog</title>
+<meta name="keywords" content="ai-ml, anthropic, safeguards, llm-training, governance, trends">
+<meta name="description" content="도입: 모델 사용 정책이 연구 작업 자체를 겨냥하기 시작했다
+오늘 채널의 후보 중 가장 무게감이 큰 것은 새 모델 출시가 아니라 사용 정책 변화였습니다. Anthropic은 2026년 12월 18일 공식 블로그에서 Claude를 AI 연구에 쓰는 방식에 안전장치를 넓힌다고 발표했습니다. 차기 Opus 모델부터 LLM 사전학습 연구를 차단하고, 이미 공개된 모델에는 학습 방식 자체를 바꿔 LLM 연구 개발 속도를 늦추겠다는 내용입니다.
+이 글은 회사가 직접 밝힌 내용을 기준으로 정리합니다. 아래 수치와 효과는 모두 Anthropic의 주장이며, 외부에서 독립적으로 검증된 결과는 아닙니다.">
+<meta name="author" content="map[email: name:Kyungwook Baek]">
+<link rel="canonical" href="https://kwbaek.github.io/posts/2026-12-19-ai-ml-trends-anthropic-pretraining-block/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://kwbaek.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://kwbaek.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://kwbaek.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://kwbaek.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://kwbaek.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://kwbaek.github.io/posts/2026-12-19-ai-ml-trends-anthropic-pretraining-block/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://kwbaek.github.io/posts/2026-12-19-ai-ml-trends-anthropic-pretraining-block/">
+  <meta property="og:site_name" content="Kyungwook&#39;s Devlog">
+  <meta property="og:title" content="AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경">
+  <meta property="og:description" content="도입: 모델 사용 정책이 연구 작업 자체를 겨냥하기 시작했다 오늘 채널의 후보 중 가장 무게감이 큰 것은 새 모델 출시가 아니라 사용 정책 변화였습니다. Anthropic은 2026년 12월 18일 공식 블로그에서 Claude를 AI 연구에 쓰는 방식에 안전장치를 넓힌다고 발표했습니다. 차기 Opus 모델부터 LLM 사전학습 연구를 차단하고, 이미 공개된 모델에는 학습 방식 자체를 바꿔 LLM 연구 개발 속도를 늦추겠다는 내용입니다.
+이 글은 회사가 직접 밝힌 내용을 기준으로 정리합니다. 아래 수치와 효과는 모두 Anthropic의 주장이며, 외부에서 독립적으로 검증된 결과는 아닙니다.">
+  <meta property="og:locale" content="ko-kr">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-19T21:00:00+09:00">
+    <meta property="article:modified_time" content="2026-12-19T21:00:00+09:00">
+    <meta property="article:tag" content="Ai-Ml">
+    <meta property="article:tag" content="Anthropic">
+    <meta property="article:tag" content="Safeguards">
+    <meta property="article:tag" content="Llm-Training">
+    <meta property="article:tag" content="Governance">
+    <meta property="article:tag" content="Trends">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경">
+<meta name="twitter:description" content="도입: 모델 사용 정책이 연구 작업 자체를 겨냥하기 시작했다
+오늘 채널의 후보 중 가장 무게감이 큰 것은 새 모델 출시가 아니라 사용 정책 변화였습니다. Anthropic은 2026년 12월 18일 공식 블로그에서 Claude를 AI 연구에 쓰는 방식에 안전장치를 넓힌다고 발표했습니다. 차기 Opus 모델부터 LLM 사전학습 연구를 차단하고, 이미 공개된 모델에는 학습 방식 자체를 바꿔 LLM 연구 개발 속도를 늦추겠다는 내용입니다.
+이 글은 회사가 직접 밝힌 내용을 기준으로 정리합니다. 아래 수치와 효과는 모두 Anthropic의 주장이며, 외부에서 독립적으로 검증된 결과는 아닙니다.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://kwbaek.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경",
+      "item": "https://kwbaek.github.io/posts/2026-12-19-ai-ml-trends-anthropic-pretraining-block/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경",
+  "name": "AI\/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경",
+  "description": "도입: 모델 사용 정책이 연구 작업 자체를 겨냥하기 시작했다 오늘 채널의 후보 중 가장 무게감이 큰 것은 새 모델 출시가 아니라 사용 정책 변화였습니다. Anthropic은 2026년 12월 18일 공식 블로그에서 Claude를 AI 연구에 쓰는 방식에 안전장치를 넓힌다고 발표했습니다. 차기 Opus 모델부터 LLM 사전학습 연구를 차단하고, 이미 공개된 모델에는 학습 방식 자체를 바꿔 LLM 연구 개발 속도를 늦추겠다는 내용입니다.\n이 글은 회사가 직접 밝힌 내용을 기준으로 정리합니다. 아래 수치와 효과는 모두 Anthropic의 주장이며, 외부에서 독립적으로 검증된 결과는 아닙니다.\n",
+  "keywords": [
+    "ai-ml", "anthropic", "safeguards", "llm-training", "governance", "trends"
+  ],
+  "articleBody": "도입: 모델 사용 정책이 연구 작업 자체를 겨냥하기 시작했다 오늘 채널의 후보 중 가장 무게감이 큰 것은 새 모델 출시가 아니라 사용 정책 변화였습니다. Anthropic은 2026년 12월 18일 공식 블로그에서 Claude를 AI 연구에 쓰는 방식에 안전장치를 넓힌다고 발표했습니다. 차기 Opus 모델부터 LLM 사전학습 연구를 차단하고, 이미 공개된 모델에는 학습 방식 자체를 바꿔 LLM 연구 개발 속도를 늦추겠다는 내용입니다.\n이 글은 회사가 직접 밝힌 내용을 기준으로 정리합니다. 아래 수치와 효과는 모두 Anthropic의 주장이며, 외부에서 독립적으로 검증된 결과는 아닙니다.\n무엇이 바뀌나 차단(block): 차기 Opus부터 사전학습 데이터, 토크나이저, 모델 아키텍처, 옵티마이저, 스케일링 작업을 모든 모델 크기에서 막습니다. 차단되면 이전 Claude 모델로 자동 폴백하고, API 개발자는 옵트인할 수 있습니다. 학습 변경(training changes): 강화학습과 커널 작업은 대부분 당장 막지 않고, 새 모델이 사전학습 방법론과 아키텍처, 커널 개발을 덜 개선하도록 학습 단계에서 조정합니다. 범위 밖: 금융 모델, 추천 시스템, 사기 탐지처럼 LLM이 아닌 머신러닝 작업은 대상이 아니라고 명시했습니다. 왜 중요한가: 컴퓨트 승수(compute multiplier) Anthropic이 우려하는 대상은 칩이 아니라 알고리즘입니다. 같은 성능을 절반의 칩으로 만드는 아이디어가 여러 개 겹치면 필요한 연산량이 크게 줄어들 수 있고, 이런 아이디어는 논문, 유출, 공유 코드, 이직을 통해 퍼지면 회수할 수 없습니다. 글은 모델이 이런 승수를 찾는 속도가 빨라지고 있다는 점을 근거로 듭니다.\n실무자가 확인할 것 LLM 학습 파이프라인을 Claude로 돌리는 팀이라면 다음 세 가지를 점검할 가치가 있습니다.\n데이터 전처리, 토크나이저 실험, 아키텍처 탐색 작업이 오탐으로 차단될 수 있는지 확인합니다. 차단 시 폴백 모델로 결과가 달라지는 경우를 로그에서 구분할 수 있는지 봅니다. 차단 정책이 특정 모델 버전에 붙는 만큼, 모델 교체 계획에 이 조건을 넣어 둡니다. 남는 질문 이 조치는 위험 억제라는 명분을 가지지만, 연구 생산성과 정당한 학습 작업의 비용을 누가 떠안는지는 아직 분명하지 않습니다. 회사도 오탐 가능성을 인정했고, 사용자에게 보이지 않는 방식으로 제한했던 과거 사례를 사과했습니다. 앞으로는 차단이 보이는 방식으로만 적용된다고 밝혔으니, 실제 차단 빈도와 폴백 품질이 다음 판단의 근거가 될 것입니다.\n정리하면, 이번 발표는 “모델이 무엇을 할 수 있는가\"보다 “모델이 무엇을 더 빨리 만들도록 도울 수 있는가\"를 통제하겠다는 신호입니다. 연구 에이전트를 설계하는 팀은 이 경계가 자기 작업 목록과 겹치는지부터 확인해 두는 편이 안전합니다.\n출처: Anthropic, Expanding our safeguards on AI research (2026-12-18)\n",
+  "wordCount" : "332",
+  "inLanguage": "en",
+  "datePublished": "2026-12-19T21:00:00+09:00",
+  "dateModified": "2026-12-19T21:00:00+09:00",
+  "author":{
+    "@type": "Person",
+    "name": {"email":"","name":"Kyungwook Baek"}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kwbaek.github.io/posts/2026-12-19-ai-ml-trends-anthropic-pretraining-block/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kyungwook's Devlog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://kwbaek.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://kwbaek.github.io/" accesskey="h" title="Kyungwook&#39;s Devlog (Alt + H)">Kyungwook&#39;s Devlog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://kwbaek.github.io/categories/" title="categories">
+                    <span>categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://kwbaek.github.io/tags/" title="tags">
+                    <span>tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://kwbaek.github.io/" title="Kyungwook&#39;s Devlog">
+                    <span>Kyungwook&#39;s Devlog</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      AI/ML 트렌드: 연구 에이전트에 선을 긋다 — Anthropic의 사전학습 연구 차단과 학습 변경
+    </h1>
+    <div class="post-meta"><span title='2026-12-19 21:00:00 +0900 KST'>2026년 12월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span>
+
+</div>
+  </header> 
+  <div class="post-content"><h2 id="도입-모델-사용-정책이-연구-작업-자체를-겨냥하기-시작했다">도입: 모델 사용 정책이 연구 작업 자체를 겨냥하기 시작했다<a hidden class="anchor" aria-hidden="true" href="#도입-모델-사용-정책이-연구-작업-자체를-겨냥하기-시작했다">#</a></h2>
+<p>오늘 채널의 후보 중 가장 무게감이 큰 것은 새 모델 출시가 아니라 사용 정책 변화였습니다. Anthropic은 2026년 12월 18일 공식 블로그에서 Claude를 AI 연구에 쓰는 방식에 안전장치를 넓힌다고 발표했습니다. 차기 Opus 모델부터 LLM 사전학습 연구를 차단하고, 이미 공개된 모델에는 학습 방식 자체를 바꿔 LLM 연구 개발 속도를 늦추겠다는 내용입니다.</p>
+<p>이 글은 회사가 직접 밝힌 내용을 기준으로 정리합니다. 아래 수치와 효과는 모두 Anthropic의 주장이며, 외부에서 독립적으로 검증된 결과는 아닙니다.</p>
+<h2 id="무엇이-바뀌나">무엇이 바뀌나<a hidden class="anchor" aria-hidden="true" href="#무엇이-바뀌나">#</a></h2>
+<ul>
+<li><strong>차단(block):</strong> 차기 Opus부터 사전학습 데이터, 토크나이저, 모델 아키텍처, 옵티마이저, 스케일링 작업을 모든 모델 크기에서 막습니다. 차단되면 이전 Claude 모델로 자동 폴백하고, API 개발자는 옵트인할 수 있습니다.</li>
+<li><strong>학습 변경(training changes):</strong> 강화학습과 커널 작업은 대부분 당장 막지 않고, 새 모델이 사전학습 방법론과 아키텍처, 커널 개발을 덜 개선하도록 학습 단계에서 조정합니다.</li>
+<li><strong>범위 밖:</strong> 금융 모델, 추천 시스템, 사기 탐지처럼 LLM이 아닌 머신러닝 작업은 대상이 아니라고 명시했습니다.</li>
+</ul>
+<h2 id="왜-중요한가-컴퓨트-승수compute-multiplier">왜 중요한가: 컴퓨트 승수(compute multiplier)<a hidden class="anchor" aria-hidden="true" href="#왜-중요한가-컴퓨트-승수compute-multiplier">#</a></h2>
+<p>Anthropic이 우려하는 대상은 칩이 아니라 알고리즘입니다. 같은 성능을 절반의 칩으로 만드는 아이디어가 여러 개 겹치면 필요한 연산량이 크게 줄어들 수 있고, 이런 아이디어는 논문, 유출, 공유 코드, 이직을 통해 퍼지면 회수할 수 없습니다. 글은 모델이 이런 승수를 찾는 속도가 빨라지고 있다는 점을 근거로 듭니다.</p>
+<h2 id="실무자가-확인할-것">실무자가 확인할 것<a hidden class="anchor" aria-hidden="true" href="#실무자가-확인할-것">#</a></h2>
+<p>LLM 학습 파이프라인을 Claude로 돌리는 팀이라면 다음 세 가지를 점검할 가치가 있습니다.</p>
+<ol>
+<li>데이터 전처리, 토크나이저 실험, 아키텍처 탐색 작업이 오탐으로 차단될 수 있는지 확인합니다.</li>
+<li>차단 시 폴백 모델로 결과가 달라지는 경우를 로그에서 구분할 수 있는지 봅니다.</li>
+<li>차단 정책이 특정 모델 버전에 붙는 만큼, 모델 교체 계획에 이 조건을 넣어 둡니다.</li>
+</ol>
+<h2 id="남는-질문">남는 질문<a hidden class="anchor" aria-hidden="true" href="#남는-질문">#</a></h2>
+<p>이 조치는 위험 억제라는 명분을 가지지만, 연구 생산성과 정당한 학습 작업의 비용을 누가 떠안는지는 아직 분명하지 않습니다. 회사도 오탐 가능성을 인정했고, 사용자에게 보이지 않는 방식으로 제한했던 과거 사례를 사과했습니다. 앞으로는 차단이 보이는 방식으로만 적용된다고 밝혔으니, 실제 차단 빈도와 폴백 품질이 다음 판단의 근거가 될 것입니다.</p>
+<p>정리하면, 이번 발표는 &ldquo;모델이 무엇을 할 수 있는가&quot;보다 &ldquo;모델이 무엇을 더 빨리 만들도록 도울 수 있는가&quot;를 통제하겠다는 신호입니다. 연구 에이전트를 설계하는 팀은 이 경계가 자기 작업 목록과 겹치는지부터 확인해 두는 편이 안전합니다.</p>
+<p>출처: <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic, Expanding our safeguards on AI research (2026-12-18)</a></p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://kwbaek.github.io/tags/ai-ml/">Ai-Ml</a></li>
+      <li><a href="https://kwbaek.github.io/tags/anthropic/">Anthropic</a></li>
+      <li><a href="https://kwbaek.github.io/tags/safeguards/">Safeguards</a></li>
+      <li><a href="https://kwbaek.github.io/tags/llm-training/">Llm-Training</a></li>
+      <li><a href="https://kwbaek.github.io/tags/governance/">Governance</a></li>
+      <li><a href="https://kwbaek.github.io/tags/trends/">Trends</a></li>
+    </ul>
+  </footer><script src="https://utteranc.es/client.js"
+        repo="kwbaek/blog-comments"
+        issue-term="pathname"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+</script>
+
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://kwbaek.github.io/">Kyungwook&#39;s Devlog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
