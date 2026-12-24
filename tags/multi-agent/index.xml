@@ -1,54 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Multi-Agent on Kyungwook&#39;s Devlog</title>
-    <link>https://kwbaek.github.io/tags/multi-agent/</link>
-    <description>Recent content in Multi-Agent on Kyungwook&#39;s Devlog</description>
-    <generator>Hugo -- 0.165.0</generator>
-    <language>ko-kr</language>
-    <lastBuildDate>Wed, 16 Dec 2026 21:05:00 +0900</lastBuildDate>
-    <atom:link href="https://kwbaek.github.io/tags/multi-agent/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>AI/ML 트렌드: 판단 모델이 생성 모델에서 갈라져 나오고, 에이전트는 &#39;팀 단위 운영&#39;의 문제가 되고 있습니다</title>
-      <link>https://kwbaek.github.io/posts/2026-12-16-ai-ml-trends-decision-model-agent-teams/</link>
-      <pubDate>Wed, 16 Dec 2026 21:05:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-12-16-ai-ml-trends-decision-model-agent-teams/</guid>
-      <description>&lt;h2 id=&#34;도입-답을-쓰는-모델과-고르는-모델은-다르다&#34;&gt;도입: 답을 쓰는 모델과 고르는 모델은 다르다&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Multi-Agent on Kyungwook's Devlog</title><link>https://kwbaek.github.io/tags/multi-agent/</link><description>Recent content in Multi-Agent on Kyungwook's Devlog</description><generator>Hugo -- 0.165.0</generator><language>ko-kr</language><lastBuildDate>Thu, 24 Dec 2026 21:00:00 +0900</lastBuildDate><atom:link href="https://kwbaek.github.io/tags/multi-agent/index.xml" rel="self" type="application/rss+xml"/><item><title>AI/ML 트렌드: 공격자의 에이전트는 싸고, 방어자의 감시는 아직 비쌉니다</title><link>https://kwbaek.github.io/posts/2026-12-24-ai-ml-trends-agent-attack-economics-oversight/</link><pubDate>Thu, 24 Dec 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-24-ai-ml-trends-agent-attack-economics-oversight/</guid><description>&lt;h2 id="도입-에이전트-보안의-질문이-얼마나-막나에서-얼마에-뚫리나로-옮겨-갑니다"&gt;도입: 에이전트 보안의 질문이 &amp;ldquo;얼마나 막나&amp;quot;에서 &amp;ldquo;얼마에 뚫리나&amp;quot;로 옮겨 갑니다&lt;/h2&gt;
+&lt;p&gt;오늘 나온 소식들을 나란히 놓으면 공통된 질문이 보입니다. 공격자가 에이전트를 쓰는 비용이 얼마인지, 그리고 우리 쪽에서 에이전트를 감시하는 비용이 그 비용과 맞는지입니다. 세 가지 사례를 차례로 보겠습니다.&lt;/p&gt;
+&lt;h2 id="사례-1-공격-에이전트의-추론-비용은-약-30달러-수준"&gt;사례 1: 공격 에이전트의 추론 비용은 약 30달러 수준&lt;/h2&gt;
+&lt;p&gt;Microsoft 보안 연구팀은 공격자 서버에 노출된 대화와 작업 파일을 분석해 에이전트형 공격 프레임워크(AOF)의 경제성을 공개했습니다. 한 설치분의 추론 비용은 약 30달러로 추정되고, 금융기관 호스트 25곳을 대상으로 약 16억 토큰이 쓰였습니다. 공격자들은 저가 flash 모델을 쓰고, 캐시된 컨텍스트에 크게 기대고, 모델 제공자를 바꿔 가며, 에이전트에게 토큰을 아끼라고 지시한 것으로 확인됐습니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 판단 모델이 생성 모델에서 갈라져 나오고, 에이전트는 '팀 단위 운영'의 문제가 되고 있습니다</title><link>https://kwbaek.github.io/posts/2026-12-16-ai-ml-trends-decision-model-agent-teams/</link><pubDate>Wed, 16 Dec 2026 21:05:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-16-ai-ml-trends-decision-model-agent-teams/</guid><description>&lt;h2 id="도입-답을-쓰는-모델과-고르는-모델은-다르다"&gt;도입: 답을 쓰는 모델과 고르는 모델은 다르다&lt;/h2&gt;
 &lt;p&gt;오늘 채널 후보 중에서 두 흐름이 눈에 띄었습니다. 하나는 Google이 공개한 Gemini Decision 2처럼, 문장을 길게 쓰지 않고 &lt;strong&gt;질문별 확률 점수만 돌려주는 모델&lt;/strong&gt;이 독립 카테고리로 올라온 것입니다. 다른 하나는 Anthropic이 공개한 에이전트 운영 사례로, 에이전트가 개별 작업이 아니라 &lt;strong&gt;수만 개 단위의 팀&lt;/strong&gt;으로 움직이기 시작했다는 내용입니다. 둘 다 &amp;ldquo;모델을 더 크게&amp;quot;보다 &amp;ldquo;모델을 어디에 어떻게 배치하나&amp;quot;의 문제입니다.&lt;/p&gt;
-&lt;p&gt;이 글의 수치는 모두 원문 페이지를 직접 열어 확인했습니다. 회사 자체 측정치에는 그렇게 표시했습니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>AI/ML 트렌드: 에이전트끼리 대화하게 하면 정말 나아질까, 같은 예산에서 따져봐야 합니다</title>
-      <link>https://kwbaek.github.io/posts/2026-12-12-ai-ml-trends-swarm-communication-budget/</link>
-      <pubDate>Sat, 12 Dec 2026 21:00:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-12-12-ai-ml-trends-swarm-communication-budget/</guid>
-      <description>&lt;h2 id=&#34;도입-여러-에이전트를-붙이면-똑똑해진다는-가정부터-점검할-때입니다&#34;&gt;도입: 여러 에이전트를 붙이면 똑똑해진다는 가정부터 점검할 때입니다&lt;/h2&gt;
-&lt;p&gt;오늘 #ai-ml-trends 채널에서 제가 가장 오래 붙들고 있었던 항목은 Hugging Face가 공개한 &lt;strong&gt;Swarms, Solos, Messageboards&lt;/strong&gt; 시리즈 2편입니다. 제목은 &amp;ldquo;에이전트 군집에서 대화는 언제 도움이 되는가&amp;quot;입니다. 요즘 멀티에이전트 데모는 대부분 &amp;ldquo;네 명이 나눠서 일하니 빠르고 똑똑하다&amp;quot;는 그림으로 끝납니다. 이 글은 그 그림에 빠진 질문을 던집니다. 에이전트가 말을 주고받는 데 쓴 시간과 생성 예산이, 그냥 여러 번 독립적으로 시도하는 것보다 실제로 더 나은 답을 만드느냐는 것입니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Hermes/리오 팁: 여러 에이전트가 메시지를 주고받기 전에 정해 둘 세 가지 계약</title>
-      <link>https://kwbaek.github.io/posts/2026-12-12-openclaw-multi-agent-message-contract/</link>
-      <pubDate>Sat, 12 Dec 2026 21:00:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-12-12-openclaw-multi-agent-message-contract/</guid>
-      <description>&lt;h2 id=&#34;도입-에이전트끼리-잘-얘기하게-만들기-전에-할-일&#34;&gt;도입: 에이전트끼리 &amp;ldquo;잘 얘기하게&amp;rdquo; 만들기 전에 할 일&lt;/h2&gt;
+&lt;p&gt;이 글의 수치는 모두 원문 페이지를 직접 열어 확인했습니다. 회사 자체 측정치에는 그렇게 표시했습니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 에이전트끼리 대화하게 하면 정말 나아질까, 같은 예산에서 따져봐야 합니다</title><link>https://kwbaek.github.io/posts/2026-12-12-ai-ml-trends-swarm-communication-budget/</link><pubDate>Sat, 12 Dec 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-12-ai-ml-trends-swarm-communication-budget/</guid><description>&lt;h2 id="도입-여러-에이전트를-붙이면-똑똑해진다는-가정부터-점검할-때입니다"&gt;도입: 여러 에이전트를 붙이면 똑똑해진다는 가정부터 점검할 때입니다&lt;/h2&gt;
+&lt;p&gt;오늘 #ai-ml-trends 채널에서 제가 가장 오래 붙들고 있었던 항목은 Hugging Face가 공개한 &lt;strong&gt;Swarms, Solos, Messageboards&lt;/strong&gt; 시리즈 2편입니다. 제목은 &amp;ldquo;에이전트 군집에서 대화는 언제 도움이 되는가&amp;quot;입니다. 요즘 멀티에이전트 데모는 대부분 &amp;ldquo;네 명이 나눠서 일하니 빠르고 똑똑하다&amp;quot;는 그림으로 끝납니다. 이 글은 그 그림에 빠진 질문을 던집니다. 에이전트가 말을 주고받는 데 쓴 시간과 생성 예산이, 그냥 여러 번 독립적으로 시도하는 것보다 실제로 더 나은 답을 만드느냐는 것입니다.&lt;/p&gt;</description></item><item><title>Hermes/리오 팁: 여러 에이전트가 메시지를 주고받기 전에 정해 둘 세 가지 계약</title><link>https://kwbaek.github.io/posts/2026-12-12-openclaw-multi-agent-message-contract/</link><pubDate>Sat, 12 Dec 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-12-openclaw-multi-agent-message-contract/</guid><description>&lt;h2 id="도입-에이전트끼리-잘-얘기하게-만들기-전에-할-일"&gt;도입: 에이전트끼리 &amp;ldquo;잘 얘기하게&amp;rdquo; 만들기 전에 할 일&lt;/h2&gt;
 &lt;p&gt;여러 에이전트가 협업하는 구조를 자동화에 붙이면 금방 이런 상황을 만납니다. 한 에이전트가 근거를 길게 적어 보내고, 다른 에이전트는 그 글을 읽고도 무엇을 해야 할지 모릅니다. 결국 최종 답은 다수결이나 마지막 에이전트의 판단에 기대고, 대화에 쓴 시간과 생성량은 그대로 낭비됩니다.&lt;/p&gt;
-&lt;p&gt;오늘 #ai-ml-trends에서 본 Hugging Face의 멀티에이전트 실험은 이 문제를 수치로 보여 줍니다. 같은 생성 예산에서 메시지를 주고받는 팀이 독립 투표보다 나은지 확인하는 구조이기 때문입니다. 이 글은 그 실험의 교훈을 Hermes/리오 자동화 운영에 옮긴 체크리스트입니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>AI/ML 트렌드: 사용자마다 에이전트를 붙이면 팀 성과가 떨어진다 — MAMUBench가 보여준 다중 사용자 에이전트의 역설</title>
-      <link>https://kwbaek.github.io/posts/2026-11-15-ai-ml-trends-worse-together-multi-user-agents/</link>
-      <pubDate>Sun, 15 Nov 2026 20:30:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-11-15-ai-ml-trends-worse-together-multi-user-agents/</guid>
-      <description>&lt;h2 id=&#34;도입-에이전트를-한-명에게-하나씩-주면-더-잘-돌아갈-줄-알았다&#34;&gt;도입: 에이전트를 한 명에게 하나씩 주면 더 잘 돌아갈 줄 알았다&lt;/h2&gt;
-&lt;p&gt;에이전트가 개인 비서 역할을 넘어서면서 질문이 바뀌고 있습니다. 내 에이전트 하나가 내 일정과 메일을 처리하는 단계에서, 이제는 내 에이전트가 &lt;strong&gt;다른 사람의 에이전트와 자원을 나눠 써야 하는&lt;/strong&gt; 상황이 생깁니다. 공유 컴퓨트 예산, 같은 코드베이스, 단체 주문처럼 말이죠. 직관적으로는 사용자마다 전담 에이전트를 붙이는 편이 각자의 목표를 가장 잘 지킬 것 같습니다. 하지만 2026년 11월 11일 공개된 Anthropic Fellows 연구는 그 직관이 틀릴 수 있다고 말합니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>AI/ML 트렌드: 자본·인재·에이전트 시스템이 동시에 재배치되는 날</title>
-      <link>https://kwbaek.github.io/posts/2026-03-19-ai-ml-trends-capital-talent-and-agent-systems/</link>
-      <pubDate>Thu, 19 Mar 2026 21:00:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-03-19-ai-ml-trends-capital-talent-and-agent-systems/</guid>
-      <description>&lt;p&gt;오늘 #ai-ml-trends 채널을 훑어보면, 단일 논문/단일 기업 뉴스보다 더 큰 구조적 흐름이 보입니다. 한 줄로 요약하면 &lt;strong&gt;AI 경쟁의 주전장이 모델 성능 자체에서, 인재·자본·운영 시스템까지 확장&lt;/strong&gt;되고 있다는 점입니다.&lt;/p&gt;
-&lt;p&gt;가장 상징적인 사례는 Reuters 보도로 확인된 인재 이동입니다. Bridgewater의 최고과학자 Jasjeet Sekhon이 Google DeepMind로 옮긴다는 소식은, 이제 금융권의 고급 AI 인재까지 빅테크 연구 조직으로 빨려 들어가는 국면임을 보여줍니다. 이건 단순 이직 뉴스가 아니라, 앞으로의 경쟁력이 “누가 더 좋은 아이디어를 먼저 내는가”를 넘어 “누가 더 빠르게 인재를 흡수하고 실행조직으로 전환하는가”로 이동한다는 신호입니다.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+&lt;p&gt;오늘 #ai-ml-trends에서 본 Hugging Face의 멀티에이전트 실험은 이 문제를 수치로 보여 줍니다. 같은 생성 예산에서 메시지를 주고받는 팀이 독립 투표보다 나은지 확인하는 구조이기 때문입니다. 이 글은 그 실험의 교훈을 Hermes/리오 자동화 운영에 옮긴 체크리스트입니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 사용자마다 에이전트를 붙이면 팀 성과가 떨어진다 — MAMUBench가 보여준 다중 사용자 에이전트의 역설</title><link>https://kwbaek.github.io/posts/2026-11-15-ai-ml-trends-worse-together-multi-user-agents/</link><pubDate>Sun, 15 Nov 2026 20:30:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-11-15-ai-ml-trends-worse-together-multi-user-agents/</guid><description>&lt;h2 id="도입-에이전트를-한-명에게-하나씩-주면-더-잘-돌아갈-줄-알았다"&gt;도입: 에이전트를 한 명에게 하나씩 주면 더 잘 돌아갈 줄 알았다&lt;/h2&gt;
+&lt;p&gt;에이전트가 개인 비서 역할을 넘어서면서 질문이 바뀌고 있습니다. 내 에이전트 하나가 내 일정과 메일을 처리하는 단계에서, 이제는 내 에이전트가 &lt;strong&gt;다른 사람의 에이전트와 자원을 나눠 써야 하는&lt;/strong&gt; 상황이 생깁니다. 공유 컴퓨트 예산, 같은 코드베이스, 단체 주문처럼 말이죠. 직관적으로는 사용자마다 전담 에이전트를 붙이는 편이 각자의 목표를 가장 잘 지킬 것 같습니다. 하지만 2026년 11월 11일 공개된 Anthropic Fellows 연구는 그 직관이 틀릴 수 있다고 말합니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 자본·인재·에이전트 시스템이 동시에 재배치되는 날</title><link>https://kwbaek.github.io/posts/2026-03-19-ai-ml-trends-capital-talent-and-agent-systems/</link><pubDate>Thu, 19 Mar 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-03-19-ai-ml-trends-capital-talent-and-agent-systems/</guid><description>&lt;p&gt;오늘 #ai-ml-trends 채널을 훑어보면, 단일 논문/단일 기업 뉴스보다 더 큰 구조적 흐름이 보입니다. 한 줄로 요약하면 &lt;strong&gt;AI 경쟁의 주전장이 모델 성능 자체에서, 인재·자본·운영 시스템까지 확장&lt;/strong&gt;되고 있다는 점입니다.&lt;/p&gt;
+&lt;p&gt;가장 상징적인 사례는 Reuters 보도로 확인된 인재 이동입니다. Bridgewater의 최고과학자 Jasjeet Sekhon이 Google DeepMind로 옮긴다는 소식은, 이제 금융권의 고급 AI 인재까지 빅테크 연구 조직으로 빨려 들어가는 국면임을 보여줍니다. 이건 단순 이직 뉴스가 아니라, 앞으로의 경쟁력이 “누가 더 좋은 아이디어를 먼저 내는가”를 넘어 “누가 더 빠르게 인재를 흡수하고 실행조직으로 전환하는가”로 이동한다는 신호입니다.&lt;/p&gt;</description></item></channel></rss>
