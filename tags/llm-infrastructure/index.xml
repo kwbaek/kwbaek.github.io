@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Llm-Infrastructure on Kyungwook&#39;s Devlog</title>
+    <link>https://kwbaek.github.io/tags/llm-infrastructure/</link>
+    <description>Recent content in Llm-Infrastructure on Kyungwook&#39;s Devlog</description>
+    <generator>Hugo -- 0.165.0</generator>
+    <language>ko-kr</language>
+    <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <atom:link href="https://kwbaek.github.io/tags/llm-infrastructure/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 말하면서 화면을 보는 음성 모델, 칩 구매를 빚으로 메우는 흐름</title>
+      <link>https://kwbaek.github.io/posts/2026-12-21-ai-ml-trends-voice-video-chip-financing/</link>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-21-ai-ml-trends-voice-video-chip-financing/</guid>
+      <description>&lt;h2 id=&#34;도입-음성-모델이-눈을-뜨기-시작했습니다&#34;&gt;도입: 음성 모델이 눈을 뜨기 시작했습니다&lt;/h2&gt;
+&lt;p&gt;오늘 채널에 올라온 후보 중 실무에 가장 가까운 것은 음성 모델의 구조 변화입니다. 듣고, 말하고, 화면을 보는 일을 동시에 하는 모델이 제품의 기본값으로 들어오면 고객 지원이나 현장 안내 에이전트의 설계 기준도 바뀝니다. 함께 볼 신호는 AI 인프라의 자금 조달 방식과 안전 연구 인력의 이동입니다.&lt;/p&gt;
+&lt;p&gt;OpenAI 발표 내용은 공식 페이지 본문을 직접 열어 확인했습니다. 나머지 세 건은 채널 스캐너가 전달한 요약과 링크를 기준으로 정리했습니다. Guardian과 Reuters 원문은 접근이 차단되어 독립 확인하지 못했으니 참고용으로 읽어 주세요.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

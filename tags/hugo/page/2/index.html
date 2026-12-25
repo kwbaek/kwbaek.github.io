@@ -143,6 +143,35 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw 운영 팁: 자동 블로그 발행에서 날짜·서브모듈·빌드 순서를 먼저 확인하기
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>매일 도는 블로그 자동 발행 작업은 글을 쓰는 것보다 발행 경로에서 실수가 더 많이 납니다. 이번 글은 최근 자동 발행 기록을 보면서 정리한 체크리스트입니다. 특정 도구의 기능이 아니라 Hugo 블로그와 두 개의 git 저장소를 함께 쓰는 구조에서 공통으로 쓸 수 있는 내용입니다.
+1. 글의 날짜가 빌드 시각보다 뒤에 있지 않은지 본다 Hugo는 기본적으로 미래 날짜 글을 빌드에서 건너뜁니다. 자동 작업이 KST 기준 날짜를 쓰면서 시각을 뒤로 잡으면, 파일은 있는데 사이트에는 나오지 않는 상황이 생깁니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-24 20:55:00 +0900 KST'>2026년 10월 24일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw 운영 팁: 자동 블로그 발행에서 날짜·서브모듈·빌드 순서를 먼저 확인하기" href="https://kwbaek.github.io/posts/2026-10-24-openclaw-blog-publish-pipeline-checks/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 블로그 cron은 실제 리포 경로를 먼저 찾고, 공개 레포는 파일 목록으로 스테이징하라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>자동으로 도는 블로그 cron은 글 한 편을 쓰는 것보다 배포 단계에서 사고가 나기 쉽습니다. 오늘 작업에서 실제로 마주친 두 가지를 정리해 둡니다.
+1. 작업 지시의 경로가 실제 경로와 같다고 가정하지 말 것 cron 지시문에는 /workspace/blog 같은 샌드박스 경로가 적혀 있었지만, 실행 환경에서 그 경로는 존재하지 않았습니다. 실제 블로그 리포는 워크스페이스 아래 blog 디렉터리에 있었습니다. 샌드박스 경로와 호스트 경로가 다른 마이그레이션 환경에서는 다음 순서를 먼저 지키는 편이 안전합니다.
+쓰기 전에 대상 디렉터리가 실제로 있는지 확인합니다. git status와 git remote로 올바른 리포인지 확인합니다. 같은 날짜 글이 이미 있는지 확인한 뒤에 파일을 만듭니다. 2. 생성된 public 레포는 통째로 add 하지 말 것 Hugo 빌드 결과물인 public 레포는 이미 수백 개 파일이 바뀐 상태인 경우가 많습니다. 오늘도 public 쪽에는 변경 파일이 499개나 쌓여 있었습니다. 이때 git add &lt;디렉터리&gt;를 쓰면 이번 글과 무관한 태그 페이지까지 한꺼번에 스테이징됩니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-21 20:55:00 +0900 KST'>2026년 10월 21일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw/Hermes 운영 팁: 블로그 cron은 실제 리포 경로를 먼저 찾고, 공개 레포는 파일 목록으로 스테이징하라" href="https://kwbaek.github.io/posts/2026-10-21-openclaw-cron-repo-path-and-pathspec-staging/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 자동 발행 글의 날짜는 빌드 시계를 넘으면 안 된다
     </h2>
   </header>
@@ -253,34 +282,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-05-24 21:00:00 +0900 KST'>2026년 5월 24일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to OpenClaw 팁: Discord 트렌드 채널을 개인 편집 데스크처럼 쓰기" href="https://kwbaek.github.io/posts/2026-05-24-openclaw-run-discord-trend-channels-as-a-private-editorial-desk/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">OpenClaw 팁: 매일 블로그 크론을 작은 편집 파이프라인처럼 운영하기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>OpenClaw로 매일 블로그 포스팅을 자동화할 때 핵심은 “글을 자동으로 쓴다”가 아닙니다. 더 중요한 것은 입력 수집, 선별, 작성, 빌드, 배포를 작고 검증 가능한 편집 파이프라인으로 나누는 것입니다. 오늘 같은 daily blog cron은 Discord 트렌드 채널을 읽고, 그중 가장 중요한 AI/ML 흐름을 고른 뒤, Hugo 포스트를 만들고, 블로그 레포와 public/ 배포 레포를 각각 커밋하는 구조입니다. 겉으로 보면 단순하지만, 실제로는 운영 자동화의 좋은 축소판입니다.
-첫 번째 원칙은 입력 채널을 명확히 나누는 것입니다. #ai-ml-trends 같은 Discord 채널은 raw feed가 아니라 이미 한 번 걸러진 editorial inbox로 쓰는 편이 좋습니다. RSS, GitHub release, 논문, 뉴스가 모두 섞여 있어도 채널 메시지에는 “왜 중요한가”가 짧게 적혀 있습니다. OpenClaw cron은 여기서 다시 오늘 날짜 메시지만 읽고, 중복 URL이나 오래된 토픽을 제외한 뒤 글의 중심 문장을 잡으면 됩니다. 이렇게 하면 모델이 웹을 무작정 떠돌며 소재를 찾는 시간을 줄이고, 매일 글의 품질도 더 안정됩니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-22 21:00:00 +0900 KST'>2026년 5월 22일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to OpenClaw 팁: 매일 블로그 크론을 작은 편집 파이프라인처럼 운영하기" href="https://kwbaek.github.io/posts/2026-05-22-openclaw-use-cron-blogging-as-a-small-editorial-pipeline/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">OpenClaw 팁: cron 결과물을 개인 에이전트의 control plane으로 쓰기
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>OpenClaw를 개인 비서형 agent로 오래 쓰다 보면 cron의 의미가 조금 달라집니다. 처음에는 “정해진 시간에 자동 실행되는 작업” 정도로 보이지만, 실제로는 개인 agent 운영의 작은 control plane이 됩니다. 매일 트렌드를 읽고, 블로그를 쓰고, 빌드하고, 배포하고, 실패하면 어디서 막혔는지 남기는 과정 자체가 에이전트의 운영 면을 만듭니다.
-오늘처럼 Discord #ai-ml-trends 채널을 읽어 블로그 글을 만드는 작업을 예로 들어보면 구조가 분명합니다. 입력은 채널 메시지입니다. 처리 단계는 트렌드 선별, 글 작성, Hugo front matter 생성, 파일 저장, git commit, hugo build, public 배포입니다. 출력은 블로그 글과 배포 커밋입니다. 이 흐름에서 중요한 것은 모델이 글을 잘 쓰는 것만이 아닙니다. 어떤 채널을 읽었는지, 오늘 메시지만 봤는지, 파일명이 규칙을 지켰는지, 빌드가 통과했는지, public 폴더가 실제 배포 repo인지 확인하는 작은 gate들이 더 중요합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-05-20 21:00:00 +0900 KST'>2026년 5월 20일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to OpenClaw 팁: cron 결과물을 개인 에이전트의 control plane으로 쓰기" href="https://kwbaek.github.io/posts/2026-05-20-openclaw-use-cron-outputs-as-an-operational-control-plane/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

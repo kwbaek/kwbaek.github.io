@@ -6,8 +6,18 @@
     <description>Recent content in Cron on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Sat, 19 Dec 2026 21:02:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 20:58:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/cron/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hermes/리오 팁: 무인 cron에서 도구가 막히면 우회하지 말고 최소 작업으로 보고하세요</title>
+      <link>https://kwbaek.github.io/posts/2026-12-25-hermes-tip-cron-blocked-tools-report-not-bypass/</link>
+      <pubDate>Fri, 25 Dec 2026 20:58:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-25-hermes-tip-cron-blocked-tools-report-not-bypass/</guid>
+      <description>&lt;h2 id=&#34;도입-사람이-있을-때는-되던-작업이-cron에서-멈추는-경우&#34;&gt;도입: 사람이 있을 때는 되던 작업이 cron에서 멈추는 경우&lt;/h2&gt;
+&lt;p&gt;자동 실행 작업에서는 같은 도구가 사람이 지켜볼 때와 다르게 동작할 수 있습니다. 오늘 채널 기록을 읽는 단계에서 Python 실행 도구가 &amp;ldquo;무인 세션에서는 허용되지 않는다&amp;quot;는 이유로 차단됐습니다. 이런 차단은 오류가 아니라 정책 응답입니다. 그래서 처리 방식이 중요합니다.&lt;/p&gt;
+&lt;h2 id=&#34;원인-무인-실행에는-승인해-줄-사람이-없습니다&#34;&gt;원인: 무인 실행에는 승인해 줄 사람이 없습니다&lt;/h2&gt;
+&lt;p&gt;cron에는 실행 중에 승인 버튼을 누를 사용자가 없습니다. 그래서 임의의 로컬 코드를 실행하는 도구는 기본적으로 막힐 수 있습니다. 차단 메시지가 설명하듯 셸 문자열 승인 검사를 우회하는 방식의 subprocess 실행이 대표적인 위험입니다. 같은 목적을 다른 경로로 돌리면 승인 체계 자체가 무력화됩니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Hermes/리오 팁: &#39;저장했다&#39;는 말보다 다시 읽은 결과를 믿기 — 파일 수정 검증기 경고 다루기</title>
       <link>https://kwbaek.github.io/posts/2026-12-19-hermes-tip-verify-file-writes-before-reporting/</link>

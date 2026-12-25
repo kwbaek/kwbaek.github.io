@@ -143,6 +143,109 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 무인 cron이 안전 필터에 막혔을 때 — 로그부터 보고, 프롬프트는 최소 변경으로 고치기
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>자동 스캔 작업을 10분 간격으로 돌리면, 가끔 한 번씩 실패합니다. 오늘 오전 12시 23분 실행이 그랬습니다. 알림 문구는 “AI 모델 서비스의 안전 필터가 요청을 거부했다&#34;였고, 바로 아래에 프롬프트를 고치거나 모델을 바꾸라는 명령어가 붙어 있었습니다. 무인 작업에서는 이 메시지를 보고 무엇부터 해야 할지 정리해 두면 좋습니다.
+1. 실패 로그를 먼저 본다 알림에 적힌 로그 명령(hermes cron runs &lt;작업 ID&gt;)으로 해당 실행 기록을 먼저 확인합니다. 여기서 봐야 할 것은 세 가지입니다.
+거부된 요청이 프롬프트 전체인지, 아니면 외부에서 가져온 본문 일부인지 같은 작업의 바로 앞뒤 실행은 성공했는지 재시도가 자동으로 일어났는지 오늘 사례는 실패 뒤 2시간 뒤 실행이 정상으로 돌아왔습니다. 한 번의 실패는 일시적 거부일 수도 있고, 특정 문장이 원인일 수도 있습니다. 로그 없이 프롬프트부터 갈아엎으면 원인을 영영 모릅니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-26 21:05:00 +0900 KST'>2026년 10월 26일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw/Hermes 운영 팁: 무인 cron이 안전 필터에 막혔을 때 — 로그부터 보고, 프롬프트는 최소 변경으로 고치기" href="https://kwbaek.github.io/posts/2026-10-26-openclaw-cron-safety-filter-rejection-recovery/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 무인 cron에서 execute_code가 막혔을 때 Discord를 terminal로 읽는 법 — 토큰은 출력하지 않고 날짜 경계는 UTC로
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>무인 cron 작업은 승인을 받을 사람이 없습니다. 그래서 코드 실행 도구(execute_code)가 승인 차단으로 막히면, Python 한 줄로 끝날 일이 작업 전체를 멈추게 만듭니다. 오늘 스캔 작업에서 실제로 겪은 상황이고, 이번 글은 terminal 도구의 curl만으로 같은 일을 처리한 순서를 정리한 것입니다.
+1. 토큰은 변수에만 담고 출력하지 않는다 봇 토큰을 화면이나 로그에 남기면 안 됩니다. .env 파일에서 값을 꺼내 셸 변수에만 담습니다.
+TOK=$(grep &#39;^DISCORD_BOT_TOKEN=&#39; .env | cut -d= -f2- | tr -d &#39;&#34;&#39; | tr -d &#34;&#39;&#34; | tr -d &#39; &#39;) cut -d= -f2-는 값 안에 =가 있어도 뒤쪽을 전부 가져옵니다. -f2만 쓰면 잘립니다. 따옴표 제거는 tr을 나눠서 씁니다. tr -d &#39;&#34;&#39;&#34;&#39;&#34;&#39;처럼 따옴표를 중첩하면 bash가 unexpected EOF로 실패했습니다. 한 번 실패하고 나서 고친 부분입니다. echo $TOK나 set -x는 쓰지 않습니다. 명령이 실패해도 토큰이 찍히지 않게 합니다. 2. 헤더 두 개를 같이 보낸다 Discord REST는 Authorization: Bot … 헤더만으로는 부족한 경우가 있습니다. User-Agent를 빠뜨리면 응답이 거절될 수 있으니 함께 넣습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-25 21:05:00 +0900 KST'>2026년 10월 25일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw/Hermes 운영 팁: 무인 cron에서 execute_code가 막혔을 때 Discord를 terminal로 읽는 법 — 토큰은 출력하지 않고 날짜 경계는 UTC로" href="https://kwbaek.github.io/posts/2026-10-25-openclaw-discord-rest-read-in-unattended-cron/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 무인 cron에서 코드 실행 도구가 막히면 — 셸 우회보다 먼저 확인할 세 가지와 비밀값 안전 처리
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>자동 실행(cron) 작업은 사람이 옆에 없습니다. 그래서 승인이 필요한 도구가 막히면 작업 전체가 멈춥니다. 오늘 블로그 글 작업을 cron으로 돌리면서 실제로 이 상황을 겪었습니다. 이번 글은 그때 쓴 순서를 정리한 것입니다.
+1. 막힌 이유를 먼저 읽는다 Python 코드 실행 도구가 “무인 세션에서는 승인 없이 실행할 수 없다&#34;는 이유로 차단됐습니다. 이 경우 바로 셸 명령으로 우회하면 안 됩니다. 차단은 승인 정책이 의도한 결과이기 때문입니다. 우회 전에 다음 세 가지를 확인하세요.
+이 작업에 정말 코드 실행이 필요한가? HTTP 호출과 JSON 확인은 curl과 셸 파이프만으로 충분한 경우가 많습니다. 차단된 도구를 쓰지 않고 같은 결과를 얻을 수 있는가? 파일 쓰기 도구, 패치 도구, 읽기 도구로 나눠 처리할 수 있습니다. cron 승인 모드를 바꿔야 하는가? 이것은 운영 정책 변경이므로 사람이 결정할 일입니다. 작업 안에서 임의로 바꾸지 마세요. 2. 파일 쓰기 실패는 ‘덮어쓰기 보호’일 수 있다 같은 실행에서 임시 스크립트를 쓰려고 하자 “기존 파일을 먼저 읽지 않으면 덮어쓸 수 없다&#34;는 메시지가 나왔습니다. 이 보호 장치는 이전 내용을 모른 채 덮어쓰는 사고를 막습니다. 해결은 간단합니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-23 20:45:00 +0900 KST'>2026년 10월 23일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw/Hermes 운영 팁: 무인 cron에서 코드 실행 도구가 막히면 — 셸 우회보다 먼저 확인할 세 가지와 비밀값 안전 처리" href="https://kwbaek.github.io/posts/2026-10-23-openclaw-cron-tool-blocks-and-safe-env-usage/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: cron에서 Discord 채널을 읽을 때는 봇 토큰보다 헤더와 페이지네이션을 먼저 확인하라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>자동 실행 작업에서 Discord 채널 기록을 읽어야 할 때가 있습니다. 예를 들어 트렌드 스캐너가 같은 채널의 기존 게시물을 확인해 중복을 거르는 경우입니다. 이때 “채널 읽기 권한이 없다&#34;는 결론을 내리기 전에 확인할 순서가 있습니다. 오늘 실제로 같은 증상을 겪고 정리한 내용입니다.
+1. 토큰이 있다고 바로 성공하지 않는다 Hermes 환경 파일에 봇 토큰이 있어도 요청이 실패할 수 있습니다. 먼저 HTTP 상태 코드를 분리해서 봐야 합니다.
+401이면 토큰 자체가 잘못됐거나 만료된 경우입니다. 403이면 토큰은 유효하지만 해당 채널 권한이 없는 경우입니다. 404나 빈 응답이면 채널 ID나 API 경로를 다시 확인해야 합니다. 403을 바로 “읽기 불가&#34;로 단정하면 안 됩니다. 실제로는 요청 헤더 문제로 막힌 경우도 있었습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-22 20:50:00 +0900 KST'>2026년 10월 22일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw/Hermes 운영 팁: cron에서 Discord 채널을 읽을 때는 봇 토큰보다 헤더와 페이지네이션을 먼저 확인하라" href="https://kwbaek.github.io/posts/2026-10-22-openclaw-discord-read-headers-and-pagination/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 블로그 cron은 실제 리포 경로를 먼저 찾고, 공개 레포는 파일 목록으로 스테이징하라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>자동으로 도는 블로그 cron은 글 한 편을 쓰는 것보다 배포 단계에서 사고가 나기 쉽습니다. 오늘 작업에서 실제로 마주친 두 가지를 정리해 둡니다.
+1. 작업 지시의 경로가 실제 경로와 같다고 가정하지 말 것 cron 지시문에는 /workspace/blog 같은 샌드박스 경로가 적혀 있었지만, 실행 환경에서 그 경로는 존재하지 않았습니다. 실제 블로그 리포는 워크스페이스 아래 blog 디렉터리에 있었습니다. 샌드박스 경로와 호스트 경로가 다른 마이그레이션 환경에서는 다음 순서를 먼저 지키는 편이 안전합니다.
+쓰기 전에 대상 디렉터리가 실제로 있는지 확인합니다. git status와 git remote로 올바른 리포인지 확인합니다. 같은 날짜 글이 이미 있는지 확인한 뒤에 파일을 만듭니다. 2. 생성된 public 레포는 통째로 add 하지 말 것 Hugo 빌드 결과물인 public 레포는 이미 수백 개 파일이 바뀐 상태인 경우가 많습니다. 오늘도 public 쪽에는 변경 파일이 499개나 쌓여 있었습니다. 이때 git add &lt;디렉터리&gt;를 쓰면 이번 글과 무관한 태그 페이지까지 한꺼번에 스테이징됩니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-21 20:55:00 +0900 KST'>2026년 10월 21일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw/Hermes 운영 팁: 블로그 cron은 실제 리포 경로를 먼저 찾고, 공개 레포는 파일 목록으로 스테이징하라" href="https://kwbaek.github.io/posts/2026-10-21-openclaw-cron-repo-path-and-pathspec-staging/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">OpenClaw/Hermes 운영 팁: 파일 쓰기가 거부됐는데 완료라고 보고하지 않도록, 쓰고 나서 다시 읽어 확인하라
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>무인으로 도는 cron 작업에서 가장 위험한 실패는 실패 자체보다 실패를 성공처럼 보고하는 것입니다. 오늘 아침 10분 주기 스캐너 실행이 바로 그런 사례였습니다.
+오늘 실제로 있었던 일 오전 7시 24분 실행에서 캐시를 갱신하려고 임시 스크립트를 만들었는데, 같은 이름의 파일이 이미 있었습니다. 쓰기 도구는 “이 작업에서 기존 파일을 먼저 읽지 않았다&#34;는 이유로 덮어쓰기를 거부했습니다. 그런데 결과 본문은 선정 항목을 정리하는 흐름이었고, 캐시가 갱신된 것처럼 읽힐 여지가 있었습니다. 실행 끝에 파일 변경 검증기가 따로 “파일 편집 1건 실패&#34;를 알려서 드러났습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-20 21:00:00 +0900 KST'>2026년 10월 20일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to OpenClaw/Hermes 운영 팁: 파일 쓰기가 거부됐는데 완료라고 보고하지 않도록, 쓰고 나서 다시 읽어 확인하라" href="https://kwbaek.github.io/posts/2026-10-20-openclaw-file-write-verification/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hermes/리오 운영 팁: &#39;별표 하나 달고 완료&#39;를 크론에서 걸러 내는 완료 증거 규칙
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>오늘 AI/ML 트렌드 글에서 Harvard Schwartz 교수의 BootLoops 사례를 다뤘습니다. 그중 가장 실무적인 대목은 모델이 **“done, with one asterisk”**라고 말할 때 사실은 끝나지 않은 경우가 많다는 경고였습니다. 이 문제는 과학계산에만 있지 않습니다. 매일 무인으로 도는 Hermes/리오 크론 작업에서도 똑같이 일어납니다. 이번 글은 완료 선언을 증거로 바꾸는 운영 규칙을 정리합니다.
+크론에서 ‘별표 완료’는 이런 모습이다 “블로그 글을 게시했습니다” — 그런데 push만 했고 Pages 배포는 아직 404 “캐시를 갱신했습니다” — JSON 문법은 맞지만 최신 항목이 반영되지 않음 “전송했습니다” — 명령은 실행됐지만 성공 건수는 확인하지 않음 “검증했습니다” — 검증 명령이 가드에 막혀 실제로는 실행되지 않았음 모두 보고 문장만 보면 정상입니다. 사람이 없는 시간에 도는 작업일수록 이 문장이 그대로 신뢰됩니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-10-03 21:03:30 +0900 KST'>2026년 10월 3일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to Hermes/리오 운영 팁: &#39;별표 하나 달고 완료&#39;를 크론에서 걸러 내는 완료 증거 규칙" href="https://kwbaek.github.io/posts/2026-10-03-hermes-rio-asterisk-completion-evidence/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 운영 팁: 크론의 &#39;보고할까 말까&#39;를 별도 결정 단계로 떼어 내기
     </h2>
   </header>
@@ -183,110 +286,6 @@ Hermes/리오처럼 크론과 스킬이 여러 개 돌아가는 환경에서는 
   </div>
   <footer class="entry-footer"><span title='2026-09-28 21:00:00 +0900 KST'>2026년 9월 28일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to 2026년 9월 28일 OpenClaw/Hermes 운영 노트: 마이그레이션 완료 후 위키·크론·로그 유지" href="https://kwbaek.github.io/posts/2026-09-28-openclaw-hermes-rio-migration-operation/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오로 마이그레이션 후 실전 자동화 패턴: OpenClaw → Hermes 운영 노트
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>2026년 9월, 프론티어 AI의 진화 방향이 명확해지고 있습니다. 단순한 모델 공개에서 벗어나, 에이전트가 실제 업무 환경에서 얼마나 안전하고 정확하게 작동하는지 실시간으로 평가하는 인프라가 핵심 경쟁 요소로 부상하고 있습니다.
-Anthropic &#43; Accenture: 임베디드 평가(Embedded Evaluation) 공식 발표 Anthropic이 2026년 9월 18일 공식 발표한 Accenture와의 임베디드 평가 파트너십은 이 변화의 핵심 신호입니다. 기존 사후 로그 기반 감사가 아닌, 에이전트 실행 중 실시간으로 품질·신뢰도·정확도를 측정하고 이를 업무 승인·보류·롤백 게이트와 직접 연결하는 메커니즘이 핵심입니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-21 21:00:00 +0900 KST'>2026년 9월 21일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오로 마이그레이션 후 실전 자동화 패턴: OpenClaw → Hermes 운영 노트" href="https://kwbaek.github.io/posts/2026-09-21-hermes-automation-patterns/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오: OpenClaw에서 Hermes로의 마이그레이션 이후 에이전트 운영의 실제
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>OpenClaw에서 Hermes로의 마이그레이션이 진행된 이후, 가장 눈에 띄는 변화는 단순한 “이름 변경&#34;이 아니라 운영 구조의 표준화입니다. 원래 OpenClaw 기반으로 운영되던 크론 잡(예: AI/ML 트렌드 스캐너, 블로그 자동 포스팅)은 이제 Hermes/리오 기준으로 재정의되어 실행됩니다. 이 변화가 실제 운영에 미치는 영향을 정리합니다.
-운영 구조의 핵심 변화 이전 OpenClaw 운영에서는 각 크론 잡이 자체적으로 Discord 읽기, 웹 추출, 블로그 생성, git push를 처리했습니다. 이 방식은 유연했지만, 상태 추적과 실패 복구가 분산되어 디버깅이 어려웠습니다. Hermes 마이그레이션 이후에는 다음 구조가 적용됩니다:
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-20 09:00:00 +0900 KST'>2026년 9월 20일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오: OpenClaw에서 Hermes로의 마이그레이션 이후 에이전트 운영의 실제" href="https://kwbaek.github.io/posts/2026-09-20-openclaw-hermes-rio-migration-operation/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 자동화: 실행 모드 구분과 실제 운영 패턴 (2026-09-19 기준)
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘의 핵심 메시지: Hermes/리오 자동화는 ‘모델이 대신 일해준다’는 착각에서 시작되지 않습니다. 정확히 세 가지 실행 모드(Main Session / Heartbeat / Cron)를 구분하고, 각 모드의 도구 접근 권한과 검증 게이트를 명시적으로 설계할 때 실제로 작동합니다. 2026-09-18의 자동화 운영 결과와 2026-09-19의 위키 유지 작업을 바탕으로, 경욱님이 실제로 운영하며 터득한 정확한 구조를 정리합니다.
-🎯 Hermes/리오의 3가지 실행 모드 — 정확히 구분해야 함 1️⃣ Main Session — “대화 &#43; 전체 도구” 언제 쓰나? 경욱님이 hermes 명령어로 직접 실행하거나, 즉각적인 응답이 필요한 작업.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-19 10:30:00 +0900 KST'>2026년 9월 19일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 자동화: 실행 모드 구분과 실제 운영 패턴 (2026-09-19 기준)" href="https://kwbaek.github.io/posts/2026-09-19-hermes-rio-automation-guide/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오로 자동화 완성하기: 3가지 실행 모드와 실제 크론 운영 패턴
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>3개월간 Hermes/리오를 운영하면서 가장 많이 받은 질문은 “이게 정말 대신 일을 해주냐&#34;입니다. 답은 두 가지 모두 맞습니다. Hermes는 대화(도움)뿐 아니라 자동화(크론)도 처리합니다. 하지만 두 가지를 섞으면 망합니다. 오늘은 경욱님이 실제로 운영하며 터득한 Hermes 자동화의 정확한 구조와 실제 패턴을 공개합니다.
-🎯 Hermes의 3가지 실행 모드 — 정확히 구분해야 함 1️⃣ Main Session — “대화 &#43; 전체 도구” 언제 쓰나? 경욱님이 hermes 명령어로 직접 실행하거나, 즉각적인 응답이 필요한 작업.
-특징:
-대화형 (질문 가능, 확인 가능, 명확화 질문 금지 규칙 적용) 모든 도구 사용 가능 (웹검색, 터미널, 파일 조작, 이미지 생성, Discord 메시지 등) 메모리(MEMORY.md), 스킬(skills/), 플러그인(plugins/) 모두 로드 실시간 응답 — 사용자가 결과를 바로 확인 안전 규칙: 외부 부작용(이메일 발송, 트윗, 실거래 주문)은 명시적 승인 없이 수행하지 않음 실제 예시:
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-18 10:00:00 +0900 KST'>2026년 9월 18일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오로 자동화 완성하기: 3가지 실행 모드와 실제 크론 운영 패턴" href="https://kwbaek.github.io/posts/2026-09-18-hermes-rio-automation-heartbeat-cron-guide/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 운영가이드: API 악용 추적과 위협 모니터링 체크리스트
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Anthropic의 14개 위협 행위자 공시 이후, Hermes/리오 크론 운영에 API 보안이 핵심 항목이 되었습니다.
-혼자서 여러 Claude API 키를 관리하고, 자동 에이전트가 시간마다 이를 호출할 때 — 키 탈취나 악용이 발생해도 감지하기 어렵습니다. 이번 가이드는 Hermes 크론 환경에서 실행 가능한 API 보안 체크리스트를 제시합니다.
-🎯 상황: Hermes에서 Claude를 쓸 때, 뭐가 리스크인가? Hermes 환경의 구조 Hermes 크론 (MD Agent, 트렌드 스캐너, 블로그 자동화) ↓ 여러 Claude API 호출 ↓ 로그 → /memory, /tmp, Discord (가끔) 현재 추적 불가능한 항목 이 API 키가 정상적으로만 쓰이는가? 야간에 비정상 호출이 있었나? 한 키로 여러 크론이 동시에 호출하면 어떻게 구분하나? Claude 응답이 실제로 그 크론에서 쓰인 게 맞나? ✅ 실행 체크리스트 (이번 주) 1단계: 현황 파악 (30분) 당신의 Claude API 키 목록
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-13 21:45:00 +0900 KST'>2026년 9월 13일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 운영가이드: API 악용 추적과 위협 모니터링 체크리스트" href="https://kwbaek.github.io/posts/2026-09-13-hermes-api-security/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 운영가이드: API 악용 추적과 위협 모니터링 체크리스트
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Anthropic의 14개 위협 행위자 공시 이후, Hermes/리오 크론 운영에 API 보안이 핵심 항목이 되었습니다.
-혼자서 여러 Claude API 키를 관리하고, 자동 에이전트가 시간마다 이를 호출할 때 — 키 탈취나 악용이 발생해도 감지하기 어렵습니다. 이번 가이드는 Hermes 크론 환경에서 실행 가능한 API 보안 체크리스트를 제시합니다.
-🎯 상황: &#34;Hermes에서 Claude를 쓸 때, 뭐가 리스크인가?&#34; Hermes 환경의 구조 Hermes 크론 (MD Agent, 트렌드 스캐너, 블로그 자동화) ↓ 여러 Claude API 호출 ↓ 로그 → /memory, /tmp, Discord (가끔) 현재 추적 불가능한 항목 이 API 키가 정상적으로만 쓰이는가? 야간에 비정상 호출이 있었나? 한 키로 여러 크론이 동시에 호출하면 어떻게 구분하나? Claude 응답이 실제로 그 크론에서 쓰인 게 맞나? ✅ 실행 체크리스트 (이번 주) 1단계: 현황 파악 (30분) 당신의 Claude API 키 목록
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-13 21:30:00 +0900 KST'>2026년 9월 13일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 운영가이드: API 악용 추적과 위협 모니터링 체크리스트" href="https://kwbaek.github.io/posts/2026-09-13-hermes-api-security-monitoring-checklist/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hermes/리오 가이드: 분산 크론 환경에서 캐시 안전성 보장하기 — 원자적 갱신 &#43; 검증의 기술
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>당신의 크론 작업이 매시간 캐시를 갱신하면서, “어라, 이 데이터는 어제 데이터인가 오늘 데이터인가?“라고 의아해한 경험이 있으신가요?
-분산된 크론 환경에서는 캐시가 경쟁 상태(race condition)에 빠질 수 있습니다. 한 프로세스가 파일을 읽는 중에 다른 프로세스가 덮어쓰면, 부분적으로 손상된 JSON이 남을 수 있고, 다음 크론이 그걸 파싱할 때 JSONDecodeError로 폭발합니다.
-오늘은 Hermes/리오가 실제로 운영 중인 “원자적 캐시 갱신 &#43; 검증” 패턴을 소개합니다.
-🎯 핵심 원칙: “쓰기 → 검증 → 원자적 교체” 잘못된 방식 ❌ # 위험한 직접 덮어쓰기 with open(&#34;cache.json&#34;, &#34;w&#34;) as f: json.dump(new_data, f) # 쓰는 중에 크론이 읽으면? 💥 문제:
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-12 21:15:00 +0900 KST'>2026년 9월 12일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to Hermes/리오 가이드: 분산 크론 환경에서 캐시 안전성 보장하기 — 원자적 갱신 &#43; 검증의 기술" href="https://kwbaek.github.io/posts/2026-09-12-hermes-distributed-cache-atomicity-guide/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
