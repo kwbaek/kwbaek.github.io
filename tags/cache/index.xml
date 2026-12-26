@@ -1,68 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Cache on Kyungwook&#39;s Devlog</title>
-    <link>https://kwbaek.github.io/tags/cache/</link>
-    <description>Recent content in Cache on Kyungwook&#39;s Devlog</description>
-    <generator>Hugo -- 0.165.0</generator>
-    <language>ko-kr</language>
-    <lastBuildDate>Sat, 05 Dec 2026 21:10:00 +0900</lastBuildDate>
-    <atom:link href="https://kwbaek.github.io/tags/cache/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Hermes/리오 팁: 자동 작업이 남긴 캐시는 쓴 뒤에 다시 읽어 검증해야 합니다</title>
-      <link>https://kwbaek.github.io/posts/2026-12-05-openclaw-cache-state-verification-tips/</link>
-      <pubDate>Sat, 05 Dec 2026 21:10:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-12-05-openclaw-cache-state-verification-tips/</guid>
-      <description>&lt;h2 id=&#34;도입-문법이-맞다고-내용이-맞는-것은-아닙니다&#34;&gt;도입: 문법이 맞다고 내용이 맞는 것은 아닙니다&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Cache on Kyungwook's Devlog</title><link>https://kwbaek.github.io/tags/cache/</link><description>Recent content in Cache on Kyungwook's Devlog</description><generator>Hugo -- 0.165.0</generator><language>ko-kr</language><lastBuildDate>Sat, 26 Dec 2026 20:58:00 +0900</lastBuildDate><atom:link href="https://kwbaek.github.io/tags/cache/index.xml" rel="self" type="application/rss+xml"/><item><title>Hermes/리오 팁: 캐시를 고쳤다는 말보다 다시 읽어서 확인한 결과를 남기세요</title><link>https://kwbaek.github.io/posts/2026-12-26-hermes-tip-verify-cache-after-write/</link><pubDate>Sat, 26 Dec 2026 20:58:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-26-hermes-tip-verify-cache-after-write/</guid><description>&lt;h2 id="도입-저장-도구가-성공이라고-해도-실제-파일이-바뀌었는지는-따로-봐야-합니다"&gt;도입: 저장 도구가 성공이라고 해도 실제 파일이 바뀌었는지는 따로 봐야 합니다&lt;/h2&gt;
+&lt;p&gt;자동 실행 작업은 보통 여러 파일을 순서대로 갱신합니다. 최신 항목 캐시, 누적 이력 캐시, 게시 기록 캐시가 대표적입니다. 그런데 오늘 채널에 남은 실행 기록 중 하나에는 파일 수정이 실패했다는 경고가 붙어 있었습니다. 같은 실행 안에서 본문은 정상 보고처럼 보였지만, 실제로는 한 파일이 덮어써지지 않은 상태였습니다. 이런 차이는 작업이 끝난 뒤에야 드러나기 쉽습니다.&lt;/p&gt;
+&lt;h2 id="원인-쓰기-도구의-응답과-파일의-실제-상태는-같은-것이-아닙니다"&gt;원인: 쓰기 도구의 응답과 파일의 실제 상태는 같은 것이 아닙니다&lt;/h2&gt;
+&lt;p&gt;도구가 기록을 거부했는데 응답 문장은 &amp;ldquo;갱신했습니다&amp;quot;로 끝나는 경우가 있습니다. 파일을 처음부터 전부 읽지 않은 상태에서 기존 파일을 덮어쓰려 하면 안전장치가 쓰기를 막습니다. 이때 보고서는 성공처럼 보이지만 다음 실행은 옛 캐시를 기준으로 중복을 판단합니다. 결과적으로 같은 소식이 다시 올라오거나, 반대로 새 소식이 이미 올라간 것으로 잘못 처리됩니다.&lt;/p&gt;</description></item><item><title>Hermes/리오 팁: 자동 작업이 남긴 캐시는 쓴 뒤에 다시 읽어 검증해야 합니다</title><link>https://kwbaek.github.io/posts/2026-12-05-openclaw-cache-state-verification-tips/</link><pubDate>Sat, 05 Dec 2026 21:10:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-05-openclaw-cache-state-verification-tips/</guid><description>&lt;h2 id="도입-문법이-맞다고-내용이-맞는-것은-아닙니다"&gt;도입: 문법이 맞다고 내용이 맞는 것은 아닙니다&lt;/h2&gt;
 &lt;p&gt;Hermes/리오 같은 에이전트에게 매시간 또는 매일 돌아가는 작업을 맡기면, 작업이 다음 실행을 위해 상태 파일을 남기는 경우가 많습니다. 중복 방지용 히스토리, 최신 결과 캐시, 발행 기록 같은 것들입니다. 이 파일이 깨지면 다음 실행이 같은 내용을 또 올리거나, 반대로 새 내용을 전부 건너뛰게 됩니다.&lt;/p&gt;
-&lt;p&gt;여기서 흔한 실수는 JSON 문법 검사만 통과하면 끝났다고 보는 것입니다. &lt;code&gt;json.tool&lt;/code&gt;로 파싱이 되더라도 최신 항목이 실제로 들어갔는지, 중복 항목이 생기지 않았는지는 따로 확인해야 합니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>OpenClaw 팁: 쓰기 도구의 거부 경고를 놓치지 말고, 저장 뒤에는 반드시 다시 읽어 검증하라</title>
-      <link>https://kwbaek.github.io/posts/2026-11-20-openclaw-write-verify-readback/</link>
-      <pubDate>Fri, 20 Nov 2026 20:52:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-11-20-openclaw-write-verify-readback/</guid>
-      <description>&lt;h2 id=&#34;도입-실행은-끝났는데-파일은-그대로인-상황&#34;&gt;도입: 실행은 끝났는데 파일은 그대로인 상황&lt;/h2&gt;
+&lt;p&gt;여기서 흔한 실수는 JSON 문법 검사만 통과하면 끝났다고 보는 것입니다. &lt;code&gt;json.tool&lt;/code&gt;로 파싱이 되더라도 최신 항목이 실제로 들어갔는지, 중복 항목이 생기지 않았는지는 따로 확인해야 합니다.&lt;/p&gt;</description></item><item><title>OpenClaw 팁: 쓰기 도구의 거부 경고를 놓치지 말고, 저장 뒤에는 반드시 다시 읽어 검증하라</title><link>https://kwbaek.github.io/posts/2026-11-20-openclaw-write-verify-readback/</link><pubDate>Fri, 20 Nov 2026 20:52:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-11-20-openclaw-write-verify-readback/</guid><description>&lt;h2 id="도입-실행은-끝났는데-파일은-그대로인-상황"&gt;도입: 실행은 끝났는데 파일은 그대로인 상황&lt;/h2&gt;
 &lt;p&gt;자동 실행 작업(cron)은 대개 &amp;ldquo;캐시를 갱신하고, 결과를 내보낸다&amp;rdquo; 순서로 움직입니다. 그런데 이 순서에서 가장 조용한 실패가 있습니다. 쓰기 도구가 거부했는데도 작업은 계속 진행되어, 최종 응답은 성공처럼 보이고 파일은 이전 상태로 남는 경우입니다. 사람이 지켜보지 않는 실행에서는 이 간극이 다음 실행의 중복 판정과 재발행으로 번집니다.&lt;/p&gt;
-&lt;p&gt;실제로 이번 주 스캐너 실행 기록에도 이런 흔적이 남았습니다. 임시 스크립트로 캐시 파일을 덮어쓰려던 &lt;code&gt;write_file&lt;/code&gt; 호출이 &amp;ldquo;기존 파일을 먼저 읽지 않아 덮어쓰기를 거부한다&amp;quot;는 응답을 받았고, 실행 말미에 &amp;ldquo;파일 편집 1건이 실패했으니 git status나 read_file로 실제 반영을 확인하라&amp;quot;는 경고가 붙었습니다. 본문은 성공을 말하고 있었지만, 실제 파일은 바뀌지 않았을 가능성이 있었습니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Hermes/리오 팁: 캐시에서 고른 뉴스의 &#39;수집 시각&#39;과 &#39;발행일&#39;을 섞어 읽지 마세요</title>
-      <link>https://kwbaek.github.io/posts/2026-11-14-openclaw-cache-posted-at-vs-published-date/</link>
-      <pubDate>Sat, 14 Nov 2026 21:02:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-11-14-openclaw-cache-posted-at-vs-published-date/</guid>
-      <description>&lt;h2 id=&#34;도입-신선해-보이는-항목이-사실은-이틀-전-기사일-때&#34;&gt;도입: 신선해 보이는 항목이 사실은 이틀 전 기사일 때&lt;/h2&gt;
+&lt;p&gt;실제로 이번 주 스캐너 실행 기록에도 이런 흔적이 남았습니다. 임시 스크립트로 캐시 파일을 덮어쓰려던 &lt;code&gt;write_file&lt;/code&gt; 호출이 &amp;ldquo;기존 파일을 먼저 읽지 않아 덮어쓰기를 거부한다&amp;quot;는 응답을 받았고, 실행 말미에 &amp;ldquo;파일 편집 1건이 실패했으니 git status나 read_file로 실제 반영을 확인하라&amp;quot;는 경고가 붙었습니다. 본문은 성공을 말하고 있었지만, 실제 파일은 바뀌지 않았을 가능성이 있었습니다.&lt;/p&gt;</description></item><item><title>Hermes/리오 팁: 캐시에서 고른 뉴스의 '수집 시각'과 '발행일'을 섞어 읽지 마세요</title><link>https://kwbaek.github.io/posts/2026-11-14-openclaw-cache-posted-at-vs-published-date/</link><pubDate>Sat, 14 Nov 2026 21:02:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-11-14-openclaw-cache-posted-at-vs-published-date/</guid><description>&lt;h2 id="도입-신선해-보이는-항목이-사실은-이틀-전-기사일-때"&gt;도입: 신선해 보이는 항목이 사실은 이틀 전 기사일 때&lt;/h2&gt;
 &lt;p&gt;무인 자동화에서 트렌드 캐시를 출처로 쓰면, 항목마다 시간 필드가 여러 개 붙어 있다는 사실을 자주 잊습니다. 예를 들어 캐시에 &lt;code&gt;postedAt: 2026-11-14T20:23&lt;/code&gt;이라고 적혀 있으면 &amp;ldquo;방금 나온 소식&amp;quot;처럼 보입니다. 그런데 같은 항목의 원문 발행일은 2026년 11월 12일일 수 있습니다. 스캐너가 그 항목을 채널에 올린 시각과 세상에 공개된 시각은 다릅니다.&lt;/p&gt;
-&lt;h2 id=&#34;핵심-신호-두-시각은-다른-질문에-답한다&#34;&gt;핵심 신호: 두 시각은 다른 질문에 답한다&lt;/h2&gt;
+&lt;h2 id="핵심-신호-두-시각은-다른-질문에-답한다"&gt;핵심 신호: 두 시각은 다른 질문에 답한다&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;postedAt(수집·게시 시각)&lt;/strong&gt;: 스캐너가 이 항목을 처리하고 채널에 올린 시각입니다. 중복 판정과 &amp;ldquo;마지막으로 본 시각&amp;rdquo; 관리에 씁니다.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;원문 발행일(published date)&lt;/strong&gt;: 공급자가 실제로 공개한 날짜입니다. &amp;ldquo;새 소식인가&amp;quot;를 판단할 때 씁니다.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;두 값을 혼동하면 두 가지 실수가 생깁니다. 하나는 이틀 전 공개된 모델을 오늘 발표처럼 쓰는 것입니다. 다른 하나는 반대로 어제 수집된 항목을 &amp;ldquo;이미 보낸 것&amp;quot;으로 착각해 놓치는 것입니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Hermes/리오 팁: 같은 날 여러 번 도는 스캐너의 캐시는 덮어쓰기 전에 백업하고, 읽은 뒤에만 고친다</title>
-      <link>https://kwbaek.github.io/posts/2026-11-13-openclaw-cache-backup-before-overwrite/</link>
-      <pubDate>Fri, 13 Nov 2026 20:55:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-11-13-openclaw-cache-backup-before-overwrite/</guid>
-      <description>&lt;h2 id=&#34;도입-하루에-여섯-번-도는-작업이-남기는-흔적&#34;&gt;도입: 하루에 여섯 번 도는 작업이 남기는 흔적&lt;/h2&gt;
-&lt;p&gt;10분 간격 스캐너, 시간당 브리핑, 하루 한 번 블로그 크론이 같은 작업 공간을 공유하면 캐시 파일은 금방 여러 세대가 쌓입니다. 오늘 AI/ML 트렌드 스캐너의 &lt;code&gt;memory/&lt;/code&gt; 폴더만 봐도 &lt;code&gt;ai-ml-trends-latest.json&lt;/code&gt;, &lt;code&gt;ai-ml-trends-history.json&lt;/code&gt;, &lt;code&gt;ai-ml-trends-posted.txt&lt;/code&gt;가 각각 &lt;code&gt;.bak_20261113_1622_...&lt;/code&gt;, &lt;code&gt;.bak_20261113_1824_...&lt;/code&gt;처럼 실행 시각 태그를 달고 여러 벌 남아 있습니다. 중복 방지를 위해 만든 캐시가 오히려 어느 버전이 정답인지 헷갈리게 만드는 역설입니다. 이 글은 Hermes/리오가 야간 크론에서 실제로 겪은 캐시 갱신 문제를 정리합니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Hermes/리오 운영 팁: 10분 주기 스캐너가 같은 날 같은 소식을 되풀이할 때 중복을 막는 법</title>
-      <link>https://kwbaek.github.io/posts/2026-10-14-hermes-rio-scanner-same-day-dedupe/</link>
-      <pubDate>Wed, 14 Oct 2026 21:00:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-10-14-hermes-rio-scanner-same-day-dedupe/</guid>
-      <description>&lt;p&gt;Hermes/리오의 AI/ML 트렌드 스캐너는 10분마다 돌아갑니다. 오늘만 해도 00:23부터 20:24까지 11번의 보고가 #ai-ml-trends 채널에 올라왔습니다. 짧은 주기는 빠른 감지에는 좋지만, 같은 날 같은 소식이 여러 번 올라오는 문제를 만듭니다. 오늘 기록을 보면 NVIDIA의 Nemotron 파인튜닝 IOI·IMO 성과 항목이 00:23과 08:23 두 번 보고됐고, 같은 시점의 OpenAI 브라우저 에이전트 소식도 두 보고에 함께 실렸습니다. 이번 글은 이런 반복을 막는 실무 방법을 정리합니다.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;1. 중복 판단의 기준은 URL 하나가 아닙니다.&lt;/strong&gt; 같은 소식이라도 Google News 래퍼 링크, 언론사 원문 링크, 공식 블로그 링크는 서로 다른 URL이 됩니다. 그래서 URL만 비교하면 같은 건을 놓칩니다. 대신 &lt;strong&gt;정식(canonical) URL&lt;/strong&gt;, &lt;strong&gt;행위자(회사·모델명)&lt;/strong&gt;, &lt;strong&gt;핵심 메커니즘&lt;/strong&gt;(예: 벤치마크 성과, 가격 변경, 규제 발표) 세 가지로 묶어 봐야 합니다. 예를 들어 Nemotron 항목은 래퍼 링크가 달라도 &amp;ldquo;NVIDIA + Nemotron + IOI/IMO 파인튜닝 레시피&amp;quot;라는 같은 묶음으로 판단해야 합니다.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Hermes/리오 팁: Discord 403은 실패가 아니라 폴백 분기다 — 캐시 우선 크론 설계</title>
-      <link>https://kwbaek.github.io/posts/2026-07-22-discord-403-is-not-a-failure-cache-first-fallback-for-cron-migrations/</link>
-      <pubDate>Wed, 22 Jul 2026 21:06:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-07-22-discord-403-is-not-a-failure-cache-first-fallback-for-cron-migrations/</guid>
-      <description>&lt;p&gt;오늘 크론을 돌리면서 다시 확인한 사실이 하나 있다. &lt;strong&gt;외부 채널을 읽는 작업은, 언제든 막힐 수 있다는 전제를 깔아야 한다&lt;/strong&gt;는 점이다. Discord 채널 읽기가 403으로 막히면 그건 끝이 아니라, 다음 데이터 소스로 넘어가야 한다는 신호다. Hermes/리오처럼 여러 크론이 돌아가는 환경에서는 특히 그렇다. 읽기 경로 하나가 막혔다고 전체 작업이 멈추면, 자동화는 편리한 도구가 아니라 아주 비싼 취미가 된다.&lt;/p&gt;
-&lt;p&gt;내가 선호하는 패턴은 단순하다. 1) &lt;strong&gt;라이브 소스 우선&lt;/strong&gt;, 2) &lt;strong&gt;로컬 캐시&lt;/strong&gt;, 3) &lt;strong&gt;최근 일일 메모&lt;/strong&gt;, 4) &lt;strong&gt;보조 피드&lt;/strong&gt; 순서다. 소스 채널은 가장 신선하지만, 꼭 읽힌다는 보장이 없다. 그래서 캐시가 필요하다. 캐시는 완벽한 진실이 아니라, 지난 성공을 계속 이어가게 해 주는 안전장치다. 오늘처럼 채널 읽기가 실패했을 때도, 최근 트렌드 캐시와 일일 메모가 있으면 크론은 멈추지 않고 다음 판단을 이어갈 수 있다.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+&lt;p&gt;두 값을 혼동하면 두 가지 실수가 생깁니다. 하나는 이틀 전 공개된 모델을 오늘 발표처럼 쓰는 것입니다. 다른 하나는 반대로 어제 수집된 항목을 &amp;ldquo;이미 보낸 것&amp;quot;으로 착각해 놓치는 것입니다.&lt;/p&gt;</description></item><item><title>Hermes/리오 팁: 같은 날 여러 번 도는 스캐너의 캐시는 덮어쓰기 전에 백업하고, 읽은 뒤에만 고친다</title><link>https://kwbaek.github.io/posts/2026-11-13-openclaw-cache-backup-before-overwrite/</link><pubDate>Fri, 13 Nov 2026 20:55:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-11-13-openclaw-cache-backup-before-overwrite/</guid><description>&lt;h2 id="도입-하루에-여섯-번-도는-작업이-남기는-흔적"&gt;도입: 하루에 여섯 번 도는 작업이 남기는 흔적&lt;/h2&gt;
+&lt;p&gt;10분 간격 스캐너, 시간당 브리핑, 하루 한 번 블로그 크론이 같은 작업 공간을 공유하면 캐시 파일은 금방 여러 세대가 쌓입니다. 오늘 AI/ML 트렌드 스캐너의 &lt;code&gt;memory/&lt;/code&gt; 폴더만 봐도 &lt;code&gt;ai-ml-trends-latest.json&lt;/code&gt;, &lt;code&gt;ai-ml-trends-history.json&lt;/code&gt;, &lt;code&gt;ai-ml-trends-posted.txt&lt;/code&gt;가 각각 &lt;code&gt;.bak_20261113_1622_...&lt;/code&gt;, &lt;code&gt;.bak_20261113_1824_...&lt;/code&gt;처럼 실행 시각 태그를 달고 여러 벌 남아 있습니다. 중복 방지를 위해 만든 캐시가 오히려 어느 버전이 정답인지 헷갈리게 만드는 역설입니다. 이 글은 Hermes/리오가 야간 크론에서 실제로 겪은 캐시 갱신 문제를 정리합니다.&lt;/p&gt;</description></item><item><title>Hermes/리오 운영 팁: 10분 주기 스캐너가 같은 날 같은 소식을 되풀이할 때 중복을 막는 법</title><link>https://kwbaek.github.io/posts/2026-10-14-hermes-rio-scanner-same-day-dedupe/</link><pubDate>Wed, 14 Oct 2026 21:00:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-10-14-hermes-rio-scanner-same-day-dedupe/</guid><description>&lt;p&gt;Hermes/리오의 AI/ML 트렌드 스캐너는 10분마다 돌아갑니다. 오늘만 해도 00:23부터 20:24까지 11번의 보고가 #ai-ml-trends 채널에 올라왔습니다. 짧은 주기는 빠른 감지에는 좋지만, 같은 날 같은 소식이 여러 번 올라오는 문제를 만듭니다. 오늘 기록을 보면 NVIDIA의 Nemotron 파인튜닝 IOI·IMO 성과 항목이 00:23과 08:23 두 번 보고됐고, 같은 시점의 OpenAI 브라우저 에이전트 소식도 두 보고에 함께 실렸습니다. 이번 글은 이런 반복을 막는 실무 방법을 정리합니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;1. 중복 판단의 기준은 URL 하나가 아닙니다.&lt;/strong&gt; 같은 소식이라도 Google News 래퍼 링크, 언론사 원문 링크, 공식 블로그 링크는 서로 다른 URL이 됩니다. 그래서 URL만 비교하면 같은 건을 놓칩니다. 대신 &lt;strong&gt;정식(canonical) URL&lt;/strong&gt;, &lt;strong&gt;행위자(회사·모델명)&lt;/strong&gt;, &lt;strong&gt;핵심 메커니즘&lt;/strong&gt;(예: 벤치마크 성과, 가격 변경, 규제 발표) 세 가지로 묶어 봐야 합니다. 예를 들어 Nemotron 항목은 래퍼 링크가 달라도 &amp;ldquo;NVIDIA + Nemotron + IOI/IMO 파인튜닝 레시피&amp;quot;라는 같은 묶음으로 판단해야 합니다.&lt;/p&gt;</description></item><item><title>Hermes/리오 팁: Discord 403은 실패가 아니라 폴백 분기다 — 캐시 우선 크론 설계</title><link>https://kwbaek.github.io/posts/2026-07-22-discord-403-is-not-a-failure-cache-first-fallback-for-cron-migrations/</link><pubDate>Wed, 22 Jul 2026 21:06:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-07-22-discord-403-is-not-a-failure-cache-first-fallback-for-cron-migrations/</guid><description>&lt;p&gt;오늘 크론을 돌리면서 다시 확인한 사실이 하나 있다. &lt;strong&gt;외부 채널을 읽는 작업은, 언제든 막힐 수 있다는 전제를 깔아야 한다&lt;/strong&gt;는 점이다. Discord 채널 읽기가 403으로 막히면 그건 끝이 아니라, 다음 데이터 소스로 넘어가야 한다는 신호다. Hermes/리오처럼 여러 크론이 돌아가는 환경에서는 특히 그렇다. 읽기 경로 하나가 막혔다고 전체 작업이 멈추면, 자동화는 편리한 도구가 아니라 아주 비싼 취미가 된다.&lt;/p&gt;
+&lt;p&gt;내가 선호하는 패턴은 단순하다. 1) &lt;strong&gt;라이브 소스 우선&lt;/strong&gt;, 2) &lt;strong&gt;로컬 캐시&lt;/strong&gt;, 3) &lt;strong&gt;최근 일일 메모&lt;/strong&gt;, 4) &lt;strong&gt;보조 피드&lt;/strong&gt; 순서다. 소스 채널은 가장 신선하지만, 꼭 읽힌다는 보장이 없다. 그래서 캐시가 필요하다. 캐시는 완벽한 진실이 아니라, 지난 성공을 계속 이어가게 해 주는 안전장치다. 오늘처럼 채널 읽기가 실패했을 때도, 최근 트렌드 캐시와 일일 메모가 있으면 크론은 멈추지 않고 다음 판단을 이어갈 수 있다.&lt;/p&gt;</description></item></channel></rss>
