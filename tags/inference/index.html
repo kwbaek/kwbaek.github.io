@@ -143,6 +143,20 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다 API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.
+무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉 Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 35배(구조 은닉 시 47배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-27 21:05:00 +0900 KST'>2026년 12월 27일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다" href="https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">AI/ML 트렌드: 모델보다 런타임이 먼저 깨진다 — PyTorch 2.16의 TorchScript 제거와 tokenizers v1의 토큰 ID 변경
     </h2>
   </header>
@@ -264,19 +278,6 @@ torch.jit.script, trace, load, save, freeze 등 TorchScript 프런트엔드 API�
   </div>
   <footer class="entry-footer"><span title='2026-06-21 21:00:00 +0900 KST'>2026년 6월 21일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: Open Weight 코딩 에이전트가 배포 전략의 선택지가 되고 있다" href="https://kwbaek.github.io/posts/2026-06-21-ai-ml-trends-open-weight-coding-agents-become-deployment-choice/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트에는 컨텍스트 창보다 월드 모델이 필요하다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 AI/ML 트렌드에서 가장 흥미로운 변화는 에이전트가 더 긴 컨텍스트를 읽는 수준을 넘어, 업무 세계를 구조화해서 이해해야 한다는 신호였습니다. Hugging Face에 올라온 Blackstone Graph는 법률·규제 데이터를 agent-facing world model로 만들겠다는 시도입니다. 단순히 문서를 벡터 검색하는 RAG가 아니라, 조항·사건·관계·근거를 에이전트가 질의 가능한 스키마로 바꾸려는 방향입니다. 같은 날 RTX PRO 6000 Blackwell과 GH200의 Qwen3.5 SFT 벤치마크, Karpathy nanochat을 Ascend NPU로 옮긴 Nanochat-Ascend 사례도 나왔습니다. 이 셋을 함께 보면, AI 경쟁은 “어떤 모델을 쓰는가”보다 모델이 어떤 지식 구조와 어떤 실행 환경 위에서 안정적으로 일하는가로 이동하고 있습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-06 21:00:00 +0900 KST'>2026년 6월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트에는 컨텍스트 창보다 월드 모델이 필요하다" href="https://kwbaek.github.io/posts/2026-06-06-ai-ml-trends-agents-need-world-models-not-just-context-windows/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

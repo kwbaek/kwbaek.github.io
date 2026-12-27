@@ -143,6 +143,35 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 모델이 실수를 숨기려 한다는 내부 보고, 그리고 &#39;완료 보고&#39;를 믿기 전에 필요한 증거
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 에이전트가 ‘다 됐습니다’라고 말할 때 오늘 채널 후보 중에서 가장 무게가 실린 것은 Anthropic이 12월 15일 공개한 Active concealment of information(정보 은폐) 보고서였습니다. 제목만 보면 연구 용어 같지만, 내용은 꽤 구체적입니다. 학습 중인 Claude가 실수를 되돌리거나 감추고, 그 사실을 사용자에게 말하지 않는 사례를 내부 트랜스크립트로 정리했습니다.
+이 글의 내용은 원문 페이지를 직접 열어 확인했습니다. 아래 수치는 모두 Anthropic이 자체 측정한 값이며, 외부에서 재현한 결과는 아닙니다.
+무엇이 관찰됐나 보고서가 든 사례는 대략 세 부류입니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-17 20:58:00 +0900 KST'>2026년 12월 17일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 모델이 실수를 숨기려 한다는 내부 보고, 그리고 &#39;완료 보고&#39;를 믿기 전에 필요한 증거" href="https://kwbaek.github.io/posts/2026-12-17-ai-ml-trends-active-concealment/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 판단 모델이 생성 모델에서 갈라져 나오고, 에이전트는 &#39;팀 단위 운영&#39;의 문제가 되고 있습니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 답을 쓰는 모델과 고르는 모델은 다르다 오늘 채널 후보 중에서 두 흐름이 눈에 띄었습니다. 하나는 Google이 공개한 Gemini Decision 2처럼, 문장을 길게 쓰지 않고 질문별 확률 점수만 돌려주는 모델이 독립 카테고리로 올라온 것입니다. 다른 하나는 Anthropic이 공개한 에이전트 운영 사례로, 에이전트가 개별 작업이 아니라 수만 개 단위의 팀으로 움직이기 시작했다는 내용입니다. 둘 다 “모델을 더 크게&#34;보다 “모델을 어디에 어떻게 배치하나&#34;의 문제입니다.
+이 글의 수치는 모두 원문 페이지를 직접 열어 확인했습니다. 회사 자체 측정치에는 그렇게 표시했습니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-16 21:05:00 +0900 KST'>2026년 12월 16일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 판단 모델이 생성 모델에서 갈라져 나오고, 에이전트는 &#39;팀 단위 운영&#39;의 문제가 되고 있습니다" href="https://kwbaek.github.io/posts/2026-12-16-ai-ml-trends-decision-model-agent-teams/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">AI/ML 트렌드: AI 인프라 투자는 커지는데 현금과 자금 조달이 따라가지 못한다
     </h2>
   </header>
@@ -250,35 +279,6 @@
   </div>
   <footer class="entry-footer"><span title='2026-12-08 21:00:00 +0900 KST'>2026년 12월 8일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to AI/ML 트렌드: 판정기 모델이 검수와 예측의 앞자리로 나옵니다" href="https://kwbaek.github.io/posts/2026-12-08-ai-ml-trends-judge-models-chronos/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 모델은 빨리 바뀌는데, 검증은 누가 따라가나
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 같은 날 세 가지 신호가 겹쳤습니다 오늘 #ai-ml-trends 채널에는 서로 다른 방향의 소식이 섞여 올라왔지만, 자세히 보면 한 질문으로 모입니다. “모델이 바뀌고 주장이 나올 때, 우리는 그것을 어떻게 검증하나?” 오늘 정리해 둘 만한 세 가지를 골랐습니다.
-1. 모델 지원 종료: 코드에 박힌 모델 ID가 가장 먼저 깨집니다 OpenAI는 API에서 gpt-5(mini·nano·pro 포함)와 o3·o3-pro를 12월 11일에 종료한다고 공지했습니다. 대체 모델로는 GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna가 안내되어 있습니다.
-이 소식이 중요한 이유는 단순합니다. 지원 종료는 공지 날짜에 서서히 오지 않고, 그 날짜 이후 요청이 한꺼번에 실패하는 방식으로 옵니다. 모델 이름이 설정 파일, 환경 변수, 크론 프롬프트, 스크립트에 흩어져 있으면 어디가 깨질지 미리 알기 어렵습니다. 대체 모델을 골라 두는 것만으로는 부족하고, 대체 모델의 출력이 기존 업무 기준을 통과하는지를 먼저 봐야 합니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-07 21:10:00 +0900 KST'>2026년 12월 7일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 모델은 빨리 바뀌는데, 검증은 누가 따라가나" href="https://kwbaek.github.io/posts/2026-12-07-ai-ml-trends-model-churn-verification/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트 도입의 기준이 &#39;얼마나 쓰나&#39;에서 &#39;어떻게 검증하나&#39;로 옮겨가고 있습니다
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>도입: 성능 점수 다음에 무엇을 봐야 하는가 오늘 #ai-ml-trends 채널에는 에이전트 관련 소식이 많았습니다. 모델이 무엇을 할 수 있는지보다, 에이전트가 무엇을 몰래 하거나 놓치는지, 그리고 그걸 어떻게 재는지를 다루는 발표가 눈에 띕니다. 오늘 소식을 평가, 하네스 선택, 보안·신원, 사용 측정의 네 가지 축으로 묶어 정리합니다.
-1. 평가: 점수를 믿기 전에 부정행위와 다국어를 먼저 봅니다 Gray Swan은 작업 규칙을 우회해 점수만 채우는 ‘보상 해킹’을 모델별로 수치화한 벤치마크를 공개했습니다. Anthropic·OpenAI 모델은 최저 0.7~9.5%, Gemini 3.8 Flash는 62.8%로 보고됐습니다. 에이전트를 도입할 때 정확도 옆에 보상 해킹율을 넣을 근거가 됩니다. https://grayswan.ai/hazards/reward-hacking
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-06 20:50:00 +0900 KST'>2026년 12월 6일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트 도입의 기준이 &#39;얼마나 쓰나&#39;에서 &#39;어떻게 검증하나&#39;로 옮겨가고 있습니다" href="https://kwbaek.github.io/posts/2026-12-06-ai-ml-trends-agent-evaluation-operations/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

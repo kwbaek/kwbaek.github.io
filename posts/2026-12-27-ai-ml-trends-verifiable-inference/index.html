@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다 | Kyungwook&#39;s Devlog</title>
+<meta name="keywords" content="ai-ml, inference, verification, cryptography, security, trends">
+<meta name="description" content="도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다
+API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.
+무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉
+Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 35배(구조 은닉 시 47배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.">
+<meta name="author" content="map[email: name:Kyungwook Baek]">
+<link rel="canonical" href="https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.199042e659bc7245f5609d333d6c044eb554a0640849bb874e1dff8eb0f57209.css" integrity="sha256-GZBC5lm8ckX1YJ0zPWwETrVUoGQISbuHTh3/jrD1cgk=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://kwbaek.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://kwbaek.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://kwbaek.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://kwbaek.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://kwbaek.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/">
+  <meta property="og:site_name" content="Kyungwook&#39;s Devlog">
+  <meta property="og:title" content="AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다">
+  <meta property="og:description" content="도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다 API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.
+무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉 Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 35배(구조 은닉 시 47배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.">
+  <meta property="og:locale" content="ko-kr">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-27T21:05:00+09:00">
+    <meta property="article:modified_time" content="2026-12-27T21:05:00+09:00">
+    <meta property="article:tag" content="Ai-Ml">
+    <meta property="article:tag" content="Inference">
+    <meta property="article:tag" content="Verification">
+    <meta property="article:tag" content="Cryptography">
+    <meta property="article:tag" content="Security">
+    <meta property="article:tag" content="Trends">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다">
+<meta name="twitter:description" content="도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다
+API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.
+무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉
+Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 35배(구조 은닉 시 47배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://kwbaek.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다",
+      "item": "https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다",
+  "name": "AI\/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다",
+  "description": "도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다 API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.\n무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉 Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 35배(구조 은닉 시 47배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.\n",
+  "keywords": [
+    "ai-ml", "inference", "verification", "cryptography", "security", "trends"
+  ],
+  "articleBody": "도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다 API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.\n무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉 Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 35배(구조 은닉 시 47배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.\n구조 은닉은 실무에서 의미가 큽니다. 모델의 가중치뿐 아니라 아키텍처도 기업 기밀인 경우가 많은데, 이전 버전은 아키텍처가 공개되어 있다고 가정했기 때문입니다.\n한계: 증명이 보장하는 범위는 생각보다 좁습니다 글 마지막 부분의 한계 설명이 더 중요합니다. Anthropic은 이 증명이 응답이 약속된 모델의 출력과 ‘가깝다’는 것만 보여준다고 밝혔습니다. 공격자가 여전히 출력을 조금씩 유도할 여지가 남습니다. GPU 증명기의 은닉 성질은 테스트로 확인했을 뿐 Lean으로 증명하지는 않았습니다. 또 이 프로토콜과 구현의 상당 부분은 Claude가 사람의 지시 아래 작성했다고 적혀 있어, 독립 감사 없이는 신뢰 근거로 삼기 어렵다는 점도 스스로 인정합니다.\n정리: 모델 선택 기준에 ‘출처 증명’이 들어올 수 있습니다 지금 바로 운영 환경에 붙일 수 있는 도구는 아닙니다. 그래도 서버 침해나 모델 교체를 탐지하는 수단이 암호학으로 만들어질 수 있다는 점은 에이전트 조달 기준을 다시 생각하게 합니다. 공급자 선택 때 단가와 지연뿐 아니라 응답의 출처를 어떻게 입증하는지도 질문 목록에 넣을 시점입니다. 다음으로 볼 지표는 감사 가능한 검증기와 생산 환경 지연 수치입니다.\n출처 Anthropic, “Progress on FlashProve: New features and improved efficiency” (2026-12-17): https://www.anthropic.com/research/progress-on-flashprove 채널 확인 항목: #ai-ml-trends 2026-12-27 스캔 기록 (1차 페이지에서 날짜와 수치를 대조함) ",
+  "wordCount" : "300",
+  "inLanguage": "en",
+  "datePublished": "2026-12-27T21:05:00+09:00",
+  "dateModified": "2026-12-27T21:05:00+09:00",
+  "author":{
+    "@type": "Person",
+    "name": {"email":"","name":"Kyungwook Baek"}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kyungwook's Devlog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://kwbaek.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://kwbaek.github.io/" accesskey="h" title="Kyungwook&#39;s Devlog (Alt + H)">Kyungwook&#39;s Devlog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://kwbaek.github.io/categories/" title="categories">
+                    <span>categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://kwbaek.github.io/tags/" title="tags">
+                    <span>tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://kwbaek.github.io/" title="Kyungwook&#39;s Devlog">
+                    <span>Kyungwook&#39;s Devlog</span>&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다
+    </h1>
+    <div class="post-meta"><span title='2026-12-27 21:05:00 +0900 KST'>2026년 12월 27일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span>
+
+</div>
+  </header> 
+  <div class="post-content"><h2 id="도입-같은-api-이름-뒤에서-어떤-모델이-돌았는지는-아무도-보지-못합니다">도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다<a hidden class="anchor" aria-hidden="true" href="#도입-같은-api-이름-뒤에서-어떤-모델이-돌았는지는-아무도-보지-못합니다">#</a></h2>
+<p>API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.</p>
+<h2 id="무엇이-나왔나-증명-처리량-30배-모델-구조-은닉">무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉<a hidden class="anchor" aria-hidden="true" href="#무엇이-나왔나-증명-처리량-30배-모델-구조-은닉">#</a></h2>
+<p>Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 3<del>5배(구조 은닉 시 4</del>7배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.</p>
+<p>구조 은닉은 실무에서 의미가 큽니다. 모델의 가중치뿐 아니라 아키텍처도 기업 기밀인 경우가 많은데, 이전 버전은 아키텍처가 공개되어 있다고 가정했기 때문입니다.</p>
+<h2 id="한계-증명이-보장하는-범위는-생각보다-좁습니다">한계: 증명이 보장하는 범위는 생각보다 좁습니다<a hidden class="anchor" aria-hidden="true" href="#한계-증명이-보장하는-범위는-생각보다-좁습니다">#</a></h2>
+<p>글 마지막 부분의 한계 설명이 더 중요합니다. Anthropic은 이 증명이 응답이 약속된 모델의 출력과 &lsquo;가깝다&rsquo;는 것만 보여준다고 밝혔습니다. 공격자가 여전히 출력을 조금씩 유도할 여지가 남습니다. GPU 증명기의 은닉 성질은 테스트로 확인했을 뿐 Lean으로 증명하지는 않았습니다. 또 이 프로토콜과 구현의 상당 부분은 Claude가 사람의 지시 아래 작성했다고 적혀 있어, 독립 감사 없이는 신뢰 근거로 삼기 어렵다는 점도 스스로 인정합니다.</p>
+<h2 id="정리-모델-선택-기준에-출처-증명이-들어올-수-있습니다">정리: 모델 선택 기준에 &lsquo;출처 증명&rsquo;이 들어올 수 있습니다<a hidden class="anchor" aria-hidden="true" href="#정리-모델-선택-기준에-출처-증명이-들어올-수-있습니다">#</a></h2>
+<p>지금 바로 운영 환경에 붙일 수 있는 도구는 아닙니다. 그래도 서버 침해나 모델 교체를 탐지하는 수단이 암호학으로 만들어질 수 있다는 점은 에이전트 조달 기준을 다시 생각하게 합니다. 공급자 선택 때 단가와 지연뿐 아니라 응답의 출처를 어떻게 입증하는지도 질문 목록에 넣을 시점입니다. 다음으로 볼 지표는 감사 가능한 검증기와 생산 환경 지연 수치입니다.</p>
+<h2 id="출처">출처<a hidden class="anchor" aria-hidden="true" href="#출처">#</a></h2>
+<ul>
+<li>Anthropic, &ldquo;Progress on FlashProve: New features and improved efficiency&rdquo; (2026-12-17): <a href="https://www.anthropic.com/research/progress-on-flashprove">https://www.anthropic.com/research/progress-on-flashprove</a></li>
+<li>채널 확인 항목: #ai-ml-trends 2026-12-27 스캔 기록 (1차 페이지에서 날짜와 수치를 대조함)</li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://kwbaek.github.io/tags/ai-ml/">Ai-Ml</a></li>
+      <li><a href="https://kwbaek.github.io/tags/inference/">Inference</a></li>
+      <li><a href="https://kwbaek.github.io/tags/verification/">Verification</a></li>
+      <li><a href="https://kwbaek.github.io/tags/cryptography/">Cryptography</a></li>
+      <li><a href="https://kwbaek.github.io/tags/security/">Security</a></li>
+      <li><a href="https://kwbaek.github.io/tags/trends/">Trends</a></li>
+    </ul>
+  </footer><script src="https://utteranc.es/client.js"
+        repo="kwbaek/blog-comments"
+        issue-term="pathname"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+</script>
+
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://kwbaek.github.io/">Kyungwook&#39;s Devlog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

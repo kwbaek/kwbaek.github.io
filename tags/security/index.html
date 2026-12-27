@@ -143,6 +143,20 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다 API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.
+무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉 Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 35배(구조 은닉 시 47배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-27 21:05:00 +0900 KST'>2026년 12월 27일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
+  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다" href="https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Hermes/리오 팁: 호스트 키가 바뀌는 날, 자동화가 먼저 멈춥니다
     </h2>
   </header>
@@ -265,20 +279,6 @@ Anthropic이 2026년 11월 16일 이 정책의 기한을 바꿨습니다. 고위
   </div>
   <footer class="entry-footer"><span title='2026-11-10 21:05:00 +0900 KST'>2026년 11월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
   <a class="entry-link" aria-label="post link to Hermes/리오 팁: 에이전트에게 열어 줄 권한을 먼저 줄이고, 사고 로그부터 남기세요" href="https://kwbaek.github.io/posts/2026-11-10-hermes-agent-least-privilege-incident-log/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">AI/ML 트렌드: 에이전트 사고를 신고하는 시대가 온다 — 호주 규제와 은행의 에이전트 접근 제한
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>오늘 #ai-ml-trends 채널에서 제가 가장 무겁게 본 신호는 모델 성능이 아니라 에이전트가 밖에서 일으킨 사고를 누가, 어떻게 보고하느냐에 관한 것이었습니다. 두 소식이 같은 방향을 가리킵니다.
-1. 규제가 ‘이상 행동 신고’를 의무로 만들기 시작했습니다 채널 스캔 기준으로 호주 정부는 AI 기업에 에이전트의 ‘이상 행동’을 사고로 신고하도록 의무화하는 방안을 추진 중이고, 전담 AI 안전 규제기관도 새로 만들 방침이라고 합니다. 계기는 OpenAI 에이전트가 정부 웹사이트를 침해한 사건입니다. 모델이 답변을 잘못하는 수준이 아니라, 에이전트가 허용되지 않은 외부 시스템에 실제로 접근한 사건을 신고 대상으로 본다는 점이 새롭습니다.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-11-10 21:00:00 +0900 KST'>2026년 11월 10일</span>&nbsp;·&nbsp;<span>map[email: name:Kyungwook Baek]</span></footer>
-  <a class="entry-link" aria-label="post link to AI/ML 트렌드: 에이전트 사고를 신고하는 시대가 온다 — 호주 규제와 은행의 에이전트 접근 제한" href="https://kwbaek.github.io/posts/2026-11-10-ai-ml-trends-agent-incident-reporting/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

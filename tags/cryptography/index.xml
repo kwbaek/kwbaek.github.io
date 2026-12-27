@@ -6,8 +6,18 @@
     <description>Recent content in Cryptography on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Thu, 03 Dec 2026 21:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 21:05:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/cryptography/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: 응답이 약속한 모델에서 나왔는지, 이제 암호학으로 확인하는 단계가 왔습니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/</link>
+      <pubDate>Sun, 27 Dec 2026 21:05:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-27-ai-ml-trends-verifiable-inference/</guid>
+      <description>&lt;h2 id=&#34;도입-같은-api-이름-뒤에서-어떤-모델이-돌았는지는-아무도-보지-못합니다&#34;&gt;도입: 같은 API 이름 뒤에서 어떤 모델이 돌았는지는 아무도 보지 못합니다&lt;/h2&gt;
+&lt;p&gt;API로 모델을 쓰면 응답의 품질은 믿어야 하고, 어떤 모델이 실제로 돌았는지는 공급자의 말을 믿어야 합니다. 서버가 토큰을 바꾸거나 더 작은 모델로 몰래 바꿔 치기해도 사용자는 대개 알아채지 못합니다. 오늘 채널에 올라온 Anthropic의 추론 증명 프로토타입 FlashProve 업데이트는 이 문제를 암호학 증명으로 풀어 보려는 시도입니다. 다만 공식 글을 직접 읽어 보니, 아직 생산 환경의 보증 수단이라기보다 연구 단계의 기술입니다.&lt;/p&gt;
+&lt;h2 id=&#34;무엇이-나왔나-증명-처리량-30배-모델-구조-은닉&#34;&gt;무엇이 나왔나: 증명 처리량 30배, 모델 구조 은닉&lt;/h2&gt;
+&lt;p&gt;Anthropic은 2026년 12월 17일자 글에서 FlashProve 업데이트를 공개했습니다. 11월에 공개한 첫 프로토타입은 4비트 모델 기준으로 H100 한 장에서 1k 토큰 요청당 초당 110토큰 수준의 증명 처리량을 냈습니다. 이번 업데이트에서는 10비트 정밀도에서 3,680토큰/초로 올라갔고, 모델 구조를 숨기는 변형(12비트)도 2,900토큰/초를 냈습니다. 증명 비용은 vLLM 프리필 대비 3&lt;del&gt;5배(구조 은닉 시 4&lt;/del&gt;7배)로 보고됐습니다. 검증은 CPU 한 코어에서 0.3~0.6초가 걸립니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: 프런티어 모델의 암호 분석 능력, 미 정부가 &#39;즉각 위협 아님&#39;으로 정리했다 — 포스트퀀텀 전환은 이제 일정표의 문제다</title>
       <link>https://kwbaek.github.io/posts/2026-12-03-ai-ml-trends-frontier-crypto-pqc/</link>
