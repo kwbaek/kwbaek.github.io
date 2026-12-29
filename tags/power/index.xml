@@ -6,8 +6,18 @@
     <description>Recent content in Power on Kyungwook&#39;s Devlog</description>
     <generator>Hugo -- 0.165.0</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Mon, 09 Nov 2026 21:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 20:58:00 +0900</lastBuildDate>
     <atom:link href="https://kwbaek.github.io/tags/power/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI/ML 트렌드: AI 인프라의 병목이 칩에서 전력과 자금 조달로 옮겨가고 있습니다</title>
+      <link>https://kwbaek.github.io/posts/2026-12-29-ai-ml-trends-ai-infra-power-financing/</link>
+      <pubDate>Tue, 29 Dec 2026 20:58:00 +0900</pubDate>
+      <guid>https://kwbaek.github.io/posts/2026-12-29-ai-ml-trends-ai-infra-power-financing/</guid>
+      <description>&lt;h2 id=&#34;도입-칩이-부족하다는-말보다-전기와-돈이-없다는-말이-늘고-있습니다&#34;&gt;도입: 칩이 부족하다는 말보다, 전기와 돈이 없다는 말이 늘고 있습니다&lt;/h2&gt;
+&lt;p&gt;AI 인프라 이야기는 대개 GPU 수량에서 시작합니다. 그런데 오늘 채널에 올라온 두 건을 나란히 놓으면 질문이 바뀝니다. 데이터센터를 돌릴 전기가 있는지, 그리고 그 설비를 짓는 돈을 누가 떠안는지가 더 중요해지고 있습니다.&lt;/p&gt;
+&lt;h2 id=&#34;이탈리아-eu-지원금이-있어도-입찰이-멈췄습니다&#34;&gt;이탈리아: EU 지원금이 있어도 입찰이 멈췄습니다&lt;/h2&gt;
+&lt;p&gt;Reuters 보도(12월 28일)를 옮긴 채널 요약에 따르면, 텔레콤 이탈리아(TIM)는 EU 지원 AI 기가팩토리 입찰을 이사회에서 검토하기로 했다가 계획을 취소했습니다. 제안서 마감을 하루 앞둔 시점입니다. 이 사업에는 최대 10억 유로의 EU 지원이 걸려 있습니다. 그럼에도 공공·통신 컨소시엄은 투자 수익이 불확실하다고 판단한 것으로 보입니다.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>AI/ML 트렌드: GPU 클러스터는 한 번 검증하고 끝나지 않는다 — NVIDIA DSX OS와 전력 병목</title>
       <link>https://kwbaek.github.io/posts/2026-11-09-ai-ml-trends-dsx-os-gpu-cluster-validation/</link>
