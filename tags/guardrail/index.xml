@@ -1,22 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Guardrail on Kyungwook&#39;s Devlog</title>
-    <link>https://kwbaek.github.io/tags/guardrail/</link>
-    <description>Recent content in Guardrail on Kyungwook&#39;s Devlog</description>
-    <generator>Hugo -- 0.165.0</generator>
-    <language>ko-kr</language>
-    <lastBuildDate>Wed, 23 Dec 2026 21:05:00 +0900</lastBuildDate>
-    <atom:link href="https://kwbaek.github.io/tags/guardrail/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>AI/ML 트렌드: 에이전트가 행동하기 직전에 검문소가 생기고 있습니다</title>
-      <link>https://kwbaek.github.io/posts/2026-12-23-ai-ml-trends-agent-action-gate/</link>
-      <pubDate>Wed, 23 Dec 2026 21:05:00 +0900</pubDate>
-      <guid>https://kwbaek.github.io/posts/2026-12-23-ai-ml-trends-agent-action-gate/</guid>
-      <description>&lt;h2 id=&#34;도입-입력을-거르던-방어가-실행-직전으로-옮겨-갑니다&#34;&gt;도입: 입력을 거르던 방어가 실행 직전으로 옮겨 갑니다&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Guardrail on Kyungwook's Devlog</title><link>https://kwbaek.github.io/tags/guardrail/</link><description>Recent content in Guardrail on Kyungwook's Devlog</description><generator>Hugo -- 0.165.0</generator><language>ko-kr</language><lastBuildDate>Wed, 30 Dec 2026 20:50:00 +0900</lastBuildDate><atom:link href="https://kwbaek.github.io/tags/guardrail/index.xml" rel="self" type="application/rss+xml"/><item><title>AI/ML 트렌드: 에이전트 governance의 무게중심이 사후 로그에서 실행 전 판정으로 옮겨가고 있습니다</title><link>https://kwbaek.github.io/posts/2026-12-30-ai-ml-trends-agent-action-gate/</link><pubDate>Wed, 30 Dec 2026 20:50:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-30-ai-ml-trends-agent-action-gate/</guid><description>&lt;h2 id="도입-같은-질문이-두-방향에서-동시에-나왔습니다"&gt;도입: 같은 질문이 두 방향에서 동시에 나왔습니다&lt;/h2&gt;
+&lt;p&gt;오늘 #ai-ml-trends 채널에는 에이전트 관련 소식이 여러 건 올라왔습니다. 그중 두 가지를 나란히 놓으면 질문 하나가 보입니다. 에이전트가 행동하기 전에 누가, 어떤 기준으로 멈출 수 있는가입니다.&lt;/p&gt;
+&lt;p&gt;하나는 코딩 에이전트의 도구 실행 경계입니다. 다른 하나는 공공기관 전화 상담에서 AI 에이전트가 건 전화를 받는 쪽의 경계입니다. 서로 다른 세계의 이야기지만, 둘 다 사고가 난 뒤 로그를 뒤지는 방식에서 벗어나 행동 직전에 판정을 넣는 방향으로 움직이고 있습니다.&lt;/p&gt;</description></item><item><title>AI/ML 트렌드: 에이전트가 행동하기 직전에 검문소가 생기고 있습니다</title><link>https://kwbaek.github.io/posts/2026-12-23-ai-ml-trends-agent-action-gate/</link><pubDate>Wed, 23 Dec 2026 21:05:00 +0900</pubDate><guid>https://kwbaek.github.io/posts/2026-12-23-ai-ml-trends-agent-action-gate/</guid><description>&lt;h2 id="도입-입력을-거르던-방어가-실행-직전으로-옮겨-갑니다"&gt;도입: 입력을 거르던 방어가 실행 직전으로 옮겨 갑니다&lt;/h2&gt;
 &lt;p&gt;에이전트 보안을 이야기할 때 가장 익숙한 그림은 입력 필터입니다. 사용자 문장이나 웹 페이지에 공격 문구가 들어 있는지 보고, 답변이 위험한지 한 번 더 봅니다. 그런데 에이전트는 답변만 하지 않고 명령을 실행하고, 링크를 열고, 파일을 고칩니다. 그래서 오늘 나온 소식들은 공통적으로 같은 질문을 던집니다. 도구가 실제로 움직이기 직전에 누가 멈춰 세울 수 있는가입니다.&lt;/p&gt;
-&lt;h2 id=&#34;사례-1-google-deepmind의-실행-전-감시-에이전트&#34;&gt;사례 1: Google DeepMind의 실행 전 감시 에이전트&lt;/h2&gt;
-&lt;p&gt;DeepMind는 에이전트가 도구를 호출하기 직전에 명령과 링크를 검사하는 보안 감시 에이전트를 공개했습니다. 대부분의 판정은 규칙 기반 코드가 처리하고, 애매한 경우에만 AI가 개입하도록 설계했습니다. 매 호출마다 큰 모델을 돌리지 않아도 된다는 점에서 운영 비용을 따져 볼 만한 구조입니다.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+&lt;h2 id="사례-1-google-deepmind의-실행-전-감시-에이전트"&gt;사례 1: Google DeepMind의 실행 전 감시 에이전트&lt;/h2&gt;
+&lt;p&gt;DeepMind는 에이전트가 도구를 호출하기 직전에 명령과 링크를 검사하는 보안 감시 에이전트를 공개했습니다. 대부분의 판정은 규칙 기반 코드가 처리하고, 애매한 경우에만 AI가 개입하도록 설계했습니다. 매 호출마다 큰 모델을 돌리지 않아도 된다는 점에서 운영 비용을 따져 볼 만한 구조입니다.&lt;/p&gt;</description></item></channel></rss>
